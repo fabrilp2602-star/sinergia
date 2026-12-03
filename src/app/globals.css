@@ -1,0 +1,252 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   TOKENS SEMANTICOS DUALES (MODO CLARO + MODO OSCURO NEON GLASS + FOOTER OSCURO)
+   Definidos directamente en globals.css para garantizar carga en Tailwind v4
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Superficies modo claro (marfil arquitectonico + cristal nitido) */
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #edf0f5;
+  --bg-surface-elevated: rgba(255, 255, 255, 0.88);
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-nav-scrolled: rgba(255, 255, 255, 0.96);
+  --border-nav-scrolled: rgba(15, 23, 42, 0.14);
+  --shadow-nav-scrolled: 0 10px 30px -10px rgba(15, 23, 42, 0.14);
+
+  /* Tipografia modo claro (WCAG AA/AAA) */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  /* Bordes, sombras y reticula blueprint */
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --grid-line: rgba(15, 23, 42, 0.05);
+  --grid-line-strong: rgba(15, 23, 42, 0.1);
+  --glass-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+  --neon-glow-tech: 0 0 0 1px rgba(2, 132, 199, 0.2), 0 10px 30px -10px rgba(2, 132, 199, 0.18);
+  --neon-glow-ai: 0 0 0 1px rgba(99, 102, 241, 0.22), 0 10px 30px -10px rgba(99, 102, 241, 0.18);
+
+  /* Acentos tecnologicos con contraste accesible */
+  --accent-tech: #0284c7;
+  --accent-tech-soft: rgba(2, 132, 199, 0.09);
+  --accent-cyan: #0891b2;
+  --accent-energy: #059669;
+  --accent-energy-soft: rgba(5, 150, 105, 0.09);
+  --accent-ai: #4f46e5;
+  --accent-ai-soft: rgba(79, 70, 229, 0.09);
+
+  /* CTA primario */
+  --btn-primary-bg: #0f172a;
+  --btn-primary-fg: #f8fafc;
+  --btn-primary-hover: #1e293b;
+
+  /* Foco accesible */
+  --focus-ring: #0284c7;
+
+  /* Footer siempre oscuro (invariante en ambos modos) */
+  --footer-bg: #060911;
+  --footer-surface: #0d121f;
+  --footer-border: rgba(148, 163, 184, 0.16);
+  --footer-text: #f4f5f7;
+  --footer-text-secondary: #98a2b3;
+  --footer-text-muted: #667085;
+}
+
+.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Superficies modo oscuro (obsidiana tecnica + vidrio ahumado neon) */
+  --bg-canvas: #060911;
+  --bg-surface: #0d1220;
+  --bg-surface-muted: #131a2c;
+  --bg-surface-elevated: rgba(17, 24, 39, 0.82);
+  --bg-glass: rgba(13, 18, 32, 0.72);
+  --bg-nav-scrolled: rgba(13, 21, 38, 0.95);
+  --border-nav-scrolled: rgba(56, 189, 248, 0.28);
+  --shadow-nav-scrolled: 0 12px 36px -8px rgba(0, 0, 0, 0.72);
+
+  /* Tipografia modo oscuro con compensacion optica */
+  --text-primary: #f4f7fb;
+  --text-secondary: #a8b3c7;
+  --text-muted: #7b88a1;
+
+  /* Bordes, glassmorphism y brillo neon controlado */
+  --border-subtle: rgba(148, 163, 184, 0.15);
+  --border-strong: rgba(56, 189, 248, 0.34);
+  --grid-line: rgba(56, 189, 248, 0.06);
+  --grid-line-strong: rgba(56, 189, 248, 0.14);
+  --glass-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.65);
+  --neon-glow-tech: 0 0 0 1px rgba(56, 189, 248, 0.32), 0 0 28px -8px rgba(56, 189, 248, 0.35);
+  --neon-glow-ai: 0 0 0 1px rgba(129, 140, 248, 0.34), 0 0 28px -8px rgba(129, 140, 248, 0.34);
+
+  /* Acentos neon controlados */
+  --accent-tech: #38bdf8;
+  --accent-tech-soft: rgba(56, 189, 248, 0.12);
+  --accent-cyan: #22d3ee;
+  --accent-energy: #34d399;
+  --accent-energy-soft: rgba(52, 211, 153, 0.12);
+  --accent-ai: #818cf8;
+  --accent-ai-soft: rgba(129, 140, 248, 0.13);
+
+  /* CTA primario */
+  --btn-primary-bg: #f4f7fb;
+  --btn-primary-fg: #060911;
+  --btn-primary-hover: #e2e8f0;
+
+  /* Foco accesible */
+  --focus-ring: #38bdf8;
+}
+
+/* Base documental y accesibilidad */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark body {
+  letter-spacing: 0.008em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Superficies Glassmorphism + Blueprint */
+.glass-panel {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--glass-shadow);
+}
+
+header[data-scrolled="true"] {
+  background-color: var(--bg-nav-scrolled);
+  border-bottom: 1px solid var(--border-nav-scrolled);
+  box-shadow: var(--shadow-nav-scrolled);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+.neon-card-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--neon-glow-tech);
+}
+
+/* Atmosfera luminosa fluida (sin cuadricula estatica tipo PDF) */
+.blueprint-grid {
+  background-image:
+    radial-gradient(circle at 20% 18%, var(--accent-tech-soft), transparent 46%),
+    radial-gradient(circle at 82% 24%, var(--accent-ai-soft), transparent 44%);
+}
+
+.blueprint-grid-fine {
+  background-image:
+    radial-gradient(circle at 50% 0%, var(--accent-tech-soft), transparent 62%);
+}
+
+/* Principios Emil Kowalski: feedback tactil rapido (<200ms), ease-out, sin scale(0) */
+.tactile-press {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tactile-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@keyframes blueprint-dash {
+  from {
+    stroke-dashoffset: 44;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes popover-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.blueprint-flow-line {
+  stroke-dasharray: 6 5;
+  animation: blueprint-dash 1.3s linear infinite;
+}
+
+.blueprint-flow-line-paused {
+  stroke-dasharray: 4 4;
+  animation: none;
+}
+
+.kowalski-popover {
+  animation: popover-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .blueprint-flow-line {
+    animation: none !important;
+  }
+}

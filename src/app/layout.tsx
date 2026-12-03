@@ -1,0 +1,117 @@
+import type { Metadata, Viewport } from 'next';
+import { DM_Sans, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import type { ReactNode } from 'react';
+import { ThemeProvider } from '@/components/ui/ThemeProvider';
+import { MotionProvider } from '@/components/motion/MotionProvider';
+import { AdminAuthProvider } from '@/components/admin/AdminAuthContext';
+import { PageShell } from '@/components/layout/PageShell';
+import { siteConfig } from '@/lib/site-config';
+import './globals.css';
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.baseUrl),
+  title: {
+    default: siteConfig.defaultTitle,
+    template: siteConfig.titleTemplate,
+  },
+  description: siteConfig.defaultDescription,
+  icons: {
+    icon: '/favicon.svg',
+  },
+  openGraph: {
+    title: siteConfig.defaultTitle,
+    description: siteConfig.defaultDescription,
+    url: siteConfig.baseUrl,
+    siteName: siteConfig.brandName,
+    locale: siteConfig.locale,
+    type: 'website',
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: 'SinergIA Tech — De la idea al sistema. Del sistema al crecimiento.',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.defaultTitle,
+    description: siteConfig.defaultDescription,
+    images: [siteConfig.ogImage],
+  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f7f9' },
+    { media: '(prefers-color-scheme: dark)', color: '#060911' },
+  ],
+};
+
+const themeInitScript = `
+(function () {
+  try {
+    var stored = window.localStorage.getItem('sinergia-theme');
+    var isDark = stored
+      ? stored === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var root = document.documentElement;
+    root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    root.style.colorScheme = isDark ? 'dark' : 'light';
+    if (isDark) {
+      root.classList.add('dark');
+      root.classList.remove('light');
+    } else {
+      root.classList.remove('dark');
+      root.classList.add('light');
+    }
+  } catch (e) {}
+})();
+`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html
+      lang="es"
+      suppressHydrationWarning
+      className={`${plusJakartaSans.variable} ${dmSans.variable} ${jetBrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="antialiased">
+        <ThemeProvider>
+          <MotionProvider>
+            <AdminAuthProvider>
+              <PageShell>{children}</PageShell>
+            </AdminAuthProvider>
+          </MotionProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

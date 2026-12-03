@@ -1,0 +1,50 @@
+/* Animaciones ligeras basadas en transform, opacity y stroke-dashoffset */
+
+@keyframes blueprint-dash {
+  from {
+    stroke-dashoffset: 44;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes subtle-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.blueprint-flow-line {
+  stroke-dasharray: 6 5;
+  animation: blueprint-dash 1.3s linear infinite;
+}
+
+.blueprint-flow-line-paused {
+  stroke-dasharray: 4 4;
+  animation: none;
+}
+
+.reveal-enter {
+  animation: subtle-rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .blueprint-flow-line {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SinergIA Tech",
+  "description": "Sitio corporativo tecnológico de SinergIA Tech: diseño, ingeniería de software, automatización e inteligencia artificial aplicada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
