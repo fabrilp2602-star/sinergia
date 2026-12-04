@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'motion/react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { brandContent } from '@/content/brand';
 import { LinkButton } from '@/components/ui/Button';
@@ -12,61 +11,27 @@ const HERO_HIGHLIGHTS = [
   'Pagos en Ecuador (Banco Pichincha / PayPhone) e internacionales (Stripe)',
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.04 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
-
 export function HeroCopy() {
   const { hero } = brandContent;
 
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="flex flex-col justify-center"
-    >
-      <motion.p
-        variants={itemVariants}
-        className="font-mono text-xs font-medium tracking-wide text-[var(--accent-tech)]"
-      >
+    <div className="flex flex-col justify-center">
+      <p className="font-mono text-xs font-medium tracking-wide text-[var(--accent-tech)]">
         {hero.eyebrow}
-      </motion.p>
+      </p>
 
-      <motion.h1
-        variants={itemVariants}
-        className="mt-4 font-[family-name:var(--font-display)] text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-tight text-[var(--text-primary)]"
-      >
+      <h1 className="mt-4 font-[family-name:var(--font-display)] text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-tight text-[var(--text-primary)]">
         <span className="block">{hero.headlineLine1}</span>
         <span className="block bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 bg-clip-text text-transparent dark:from-cyan-300 dark:via-sky-400 dark:to-indigo-400">
           {hero.headlineLine2}
         </span>
-      </motion.h1>
+      </h1>
 
-      <motion.p
-        variants={itemVariants}
-        className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
-      >
+      <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
         {hero.subtitle}
-      </motion.p>
+      </p>
 
-      <motion.div
-        variants={itemVariants}
-        className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
-      >
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <LinkButton
           href={hero.primaryCta.href}
           size="lg"
@@ -83,9 +48,9 @@ export function HeroCopy() {
         >
           {hero.secondaryCta.label}
         </LinkButton>
-      </motion.div>
+      </div>
 
-      <motion.ul variants={itemVariants} className="mt-6 space-y-2">
+      <ul className="mt-6 space-y-2">
         {HERO_HIGHLIGHTS.map((line) => (
           <li
             key={line}
@@ -98,12 +63,9 @@ export function HeroCopy() {
             <span>{line}</span>
           </li>
         ))}
-      </motion.ul>
+      </ul>
 
-      <motion.div
-        variants={itemVariants}
-        className="mt-6 border-t border-[var(--border-subtle)] pt-4"
-      >
+      <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
         <Link
           href={hero.entryLink.href}
           className="group inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)]"
@@ -114,7 +76,7 @@ export function HeroCopy() {
             aria-hidden="true"
           />
         </Link>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }

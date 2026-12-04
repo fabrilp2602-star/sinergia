@@ -38,6 +38,7 @@ export function EcosystemMap() {
         />
 
         {/* Controles interactivos de categoria */}
+        <div hidden>
         <div
           role="tablist"
           aria-label="Filtrar unidades del ecosistema por categoría"
@@ -70,6 +71,7 @@ export function EcosystemMap() {
           {filteredEntries.map((entry) => (
             <EcosystemNode key={entry.id} entry={entry} />
           ))}
+        </div>
         </div>
 
         <p className="mt-6 max-w-3xl text-xs leading-relaxed text-[var(--text-muted)]">

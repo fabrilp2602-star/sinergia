@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   Bot,
   Loader2,
-  MessageSquare,
   Send,
   Sparkles,
   UserPlus,
@@ -304,21 +303,6 @@ export function SinergiaChatbot({
         </div>
       )}
 
-      {/* Boton flotante desktop (en movil lo abre el boton central IA 24/7 de MobileBottomNav) */}
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-        aria-label={open ? 'Cerrar asistente IA' : 'Abrir asistente IA de SinergIA Tech'}
-        className="tactile-press hidden md:inline-flex min-h-[48px] items-center gap-2.5 rounded-full border border-[var(--accent-tech)]/40 bg-[var(--btn-primary-bg)] px-4 py-2.5 text-sm font-medium text-[var(--btn-primary-fg)] shadow-[var(--neon-glow-tech)] hover:bg-[var(--btn-primary-hover)] cursor-pointer"
-      >
-        {open ? (
-          <X className="h-4 w-4" aria-hidden="true" />
-        ) : (
-          <MessageSquare className="h-4 w-4 text-sky-400" aria-hidden="true" />
-        )}
-        <span>{open ? 'Cerrar chat' : 'Asistente IA'}</span>
-      </button>
     </div>
   );
 }

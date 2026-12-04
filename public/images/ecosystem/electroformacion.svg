@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="electroNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E2A6B" />
+      <stop offset="100%" stop-color="#07173F" />
+    </linearGradient>
+    <linearGradient id="electroGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD34D" />
+      <stop offset="100%" stop-color="#FFC107" />
+    </linearGradient>
+    <filter id="electroGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Círculo Base / Escudo Eléctrico -->
+  <circle cx="50" cy="50" r="46" fill="url(#electroNavyGrad)" stroke="#FFC107" stroke-width="3" />
+
+  <!-- Anillo orbital interno sutil -->
+  <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255, 193, 7, 0.25)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+  <!-- Rayo de Alta Tensión Icónico -->
+  <path d="M55 16 L25 54 L47 54 L39 84 L75 42 L52 42 Z" fill="url(#electroGoldGrad)" filter="url(#electroGlow)" />
+
+  <!-- Detalles Técnicos de Precisión (Bornes/Puntos) -->
+  <circle cx="50" cy="10" r="2.5" fill="#FFC107" />
+  <circle cx="90" cy="50" r="2.5" fill="#FFC107" />
+  <circle cx="50" cy="90" r="2.5" fill="#FFC107" />
+  <circle cx="10" cy="50" r="2.5" fill="#FFC107" />
+</svg>

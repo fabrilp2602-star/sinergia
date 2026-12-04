@@ -4,14 +4,14 @@ export const serviceCapabilities: ServiceCapability[] = [
   {
     id: 'experiencias-digitales',
     index: '01',
-    title: 'Páginas y experiencias digitales',
-    shortTitle: 'Experiencias digitales',
+    title: 'Aplicaciones web y experiencias digitales',
+    shortTitle: 'Aplicaciones web',
     problem:
       'Empresas y proyectos con una oferta sólida pero sin un sitio claro, rápido o responsive que explique su propuesta y capture oportunidades.',
     deliverable:
       'Sitio institucional o landing de conversión en arquitectura moderna, accesible y lista para crecer.',
     summary:
-      'Construimos sitios con dirección de arte precisa, velocidad de carga real y estructura preparada para evolucionar junto al negocio.',
+      'Diseñamos y desarrollamos aplicaciones web, sitios y experiencias digitales con dirección de arte precisa, velocidad real y estructura preparada para evolucionar junto al negocio.',
     details: [
       'Arquitectura de información enfocada en claridad comercial y lectura rápida.',
       'Diseño responsive real pensado para móvil, tablet y pantallas amplias.',

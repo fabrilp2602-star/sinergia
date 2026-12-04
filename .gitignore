@@ -11,3 +11,5 @@ coverage/
 .aistudio/
 public/assets/aistudio/
 .vercel/
+
+.vercel

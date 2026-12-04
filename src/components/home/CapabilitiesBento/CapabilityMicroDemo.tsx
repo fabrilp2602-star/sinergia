@@ -81,41 +81,18 @@ function WebViewportDemo() {
 }
 
 function AutomationPipelineDemo() {
-  const [step, setStep] = useState<number>(2);
-  const steps = ['Disparador', 'Validación', 'Acción'];
+  const [question, setQuestion] = useState('');
+  const [sent, setSent] = useState(false);
 
   return (
     <div className="mt-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[11px] text-[var(--text-muted)]">
-          Secuencia operativa
-        </span>
-        <button
-          type="button"
-          onClick={() => setStep((prev) => (prev + 1) % steps.length)}
-          className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
-        >
-          Avanzar etapa
-        </button>
-      </div>
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        {steps.map((label, idx) => {
-          const active = idx <= step;
-          return (
-            <div
-              key={label}
-              className={cn(
-                'rounded-md border px-2 py-2 text-center font-mono text-[11px] transition-colors',
-                active
-                  ? 'border-[var(--accent-energy)] bg-[var(--accent-energy-soft)] text-[var(--text-primary)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
-              )}
-            >
-              {label}
-            </div>
-          );
-        })}
-      </div>
+      <p className="text-xs font-semibold text-[var(--text-primary)]">Haznos una pregunta</p>
+      <p className="mt-1 text-xs text-[var(--text-secondary)]">Ejemplo: una consulta puede activar un registro y una alerta para el equipo.</p>
+      <form className="mt-3 flex flex-wrap gap-2" onSubmit={(event) => { event.preventDefault(); if (question.trim()) setSent(true); }}>
+        <input aria-label="Pregunta de ejemplo" value={question} onChange={(event) => { setQuestion(event.target.value); setSent(false); }} placeholder="¿Cuánto cuesta una página web?" className="min-w-0 flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--text-primary)]" />
+        <button className="rounded-md bg-[var(--btn-primary-bg)] px-3 py-2 text-xs text-[var(--btn-primary-fg)]">Probar</button>
+      </form>
+      {sent && <p role="status" className="mt-3 text-xs text-[var(--text-secondary)]">Ejemplo simulado: consulta recibida → registro en CRM → aviso al equipo. No se ha enviado ningún mensaje.</p>}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 
-const MODEL_NAME = 'gemini-4-hydrogen';
+// Modelo estable de producción. Se puede cambiar mediante variable sin exponerla al cliente.
+const MODEL_NAME = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash';
 
 const SYSTEM_PROMPT = `Eres el asistente comercial y técnico oficial de SinergIA Tech (sinergia.ing).
 Responde siempre en español latinoamericano natural, claro, honesto, conciso y profesional.

@@ -20,7 +20,7 @@ export function SiteFooter() {
       aria-label="Pie de página"
       className="border-t border-[var(--footer-border)] bg-[var(--footer-bg)] text-[var(--footer-text)]"
     >
-      <Container className="py-16">
+      <Container className="py-9 sm:py-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex rounded-md">
@@ -51,7 +51,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-[var(--footer-border)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-[var(--footer-border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-[var(--footer-text-muted)]">
             © {currentYear} {siteConfig.brandName}. Sitio institucional tecnológico del ecosistema SinergIA.
           </p>

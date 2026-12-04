@@ -23,7 +23,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 };
 
 const baseStyles =
-  'tactile-press inline-flex items-center justify-center gap-2 rounded-lg whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
+  'tactile-press inline-flex max-w-full items-center justify-center gap-2 rounded-lg text-center whitespace-normal sm:whitespace-nowrap cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

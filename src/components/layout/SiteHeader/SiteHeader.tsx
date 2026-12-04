@@ -73,7 +73,7 @@ export function SiteHeader() {
           scrolled ? 'py-2.5' : 'border-b border-transparent bg-transparent py-4'
         )}
       >
-        <Container className="flex items-center justify-between gap-6">
+        <Container className="flex min-w-0 items-center justify-between gap-2 sm:gap-6">
           {/* Zona 1: Marca en una sola linea */}
           <Link
             href="/"
@@ -123,7 +123,7 @@ export function SiteHeader() {
               size="sm"
               className="hidden md:inline-flex"
             >
-              Cuéntanos tu proyecto
+              <span className="lg:hidden">Contacto</span><span className="hidden lg:inline">Cuéntanos tu proyecto</span>
             </LinkButton>
             <button
               type="button"

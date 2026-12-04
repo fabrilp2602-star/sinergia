@@ -9,8 +9,18 @@ import { Reveal } from '@/components/motion/Reveal';
 import { ProjectVisualBlueprint } from './ProjectVisualBlueprint';
 import { isSafeExternalUrl } from '@/lib/utils';
 
+const projectImages: Record<string, string> = {
+  'energy-engine': '/images/projects/energyengine.webp',
+  electroformacion: '/images/projects/electroformacion.png',
+  smileglow: '/images/projects/smileglow.jpg',
+};
+
 export function FeaturedProjects() {
-  const projects = getFeaturedProjects();
+  const projects = getFeaturedProjects().slice(0, 2);
+  const references = [
+    { name: 'Nexo Talento', href: 'https://www.nexotalento.com', image: '/images/ecosystem/nexotalento.png', description: 'Plataforma independiente dedicada al talento y las oportunidades profesionales.' },
+    { name: 'Modulares GM', href: 'https://www.modularesgm.com', image: '/images/ecosystem/modulares.png', description: 'Marca independiente especializada en diseño, construcción y mobiliario.' },
+  ];
 
   return (
     <section
@@ -39,10 +49,15 @@ export function FeaturedProjects() {
           {projects.map((project, idx) => (
             <Reveal key={project.slug} delayMs={idx * 45}>
               <article className="flex h-full flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-[border-color] duration-150 hover:border-[var(--border-strong)] sm:p-6">
-                <ProjectVisualBlueprint
+                {projectImages[project.slug] ? (
+                  <div className="relative overflow-hidden rounded-lg border border-[var(--border-subtle)] aspect-[16/10] bg-[var(--bg-surface-muted)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={projectImages[project.slug]} alt={`Imagen del proyecto ${project.name}`} className="h-full w-full object-cover" loading="lazy" />
+                  </div>
+                ) : <ProjectVisualBlueprint
                   variant={project.previewVariant}
                   title={project.name}
-                />
+                />}
 
                 <div className="mt-5 flex flex-1 flex-col">
                   <MetaLine
@@ -84,6 +99,18 @@ export function FeaturedProjects() {
                 </div>
               </article>
             </Reveal>
+          ))}
+          {references.map((reference) => (
+            <article key={reference.name} className="flex h-full flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+              <div className="flex aspect-[16/10] items-center justify-center rounded-lg bg-white p-10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={reference.image} alt={`Logo de ${reference.name}`} className="max-h-32 max-w-[75%] object-contain" />
+              </div>
+              <p className="mt-5 font-mono text-xs text-[var(--accent-tech)]">Marca independiente</p>
+              <h3 className="mt-2.5 text-xl font-semibold text-[var(--text-primary)]">{reference.name}</h3>
+              <p className="mt-2.5 flex-1 text-sm text-[var(--text-secondary)]">{reference.description}</p>
+              <a className="mt-5 border-t border-[var(--border-subtle)] pt-4 text-sm font-medium text-[var(--text-primary)]" href={reference.href} target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a>
+            </article>
           ))}
         </div>
       </Container>

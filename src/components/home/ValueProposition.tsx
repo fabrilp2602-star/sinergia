@@ -10,7 +10,7 @@ export function ValueProposition() {
     <section
       id="que-resolvemos"
       aria-labelledby="titulo-que-resolvemos"
-      className="border-b border-[var(--border-subtle)] py-20 sm:py-24"
+      className="section-inverse border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-20 sm:py-24"
     >
       <Container>
         <Reveal>

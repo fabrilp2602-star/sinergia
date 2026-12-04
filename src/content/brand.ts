@@ -59,7 +59,7 @@ export const brandContent = {
         index: '05',
         title: 'Una plataforma propia que exige diseño e ingeniería',
         description:
-          'Arquitectamos aplicaciones web a medida con foco en legibilidad, accesibilidad, rendimiento y mantenibilidad.',
+          'Diseñamos y desarrollamos aplicaciones web a medida con foco en legibilidad, accesibilidad, rendimiento y mantenibilidad.',
       },
       {
         index: '06',

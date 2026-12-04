@@ -86,13 +86,13 @@ export function MobileBottomNav({ chatOpen, onToggleChat }: MobileBottomNavProps
                   : { duration: 2.6, repeat: Infinity, ease: 'easeOut' }
               }
               aria-expanded={chatOpen}
-              aria-label={chatOpen ? 'Cerrar asistente IA 24/7' : 'Abrir asistente IA 24/7'}
+              aria-label={chatOpen ? 'Cerrar opciones de contacto' : 'Abrir opciones de contacto'}
               className="relative -mt-7 flex h-14 w-14 items-center justify-center rounded-full border-2 border-cyan-300/60 bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 text-slate-950 shadow-[0_8px_24px_rgba(34,211,238,0.45)] cursor-pointer"
             >
               <Bot className="h-6 w-6 stroke-[2.2]" aria-hidden="true" />
             </motion.button>
             <span className="mt-1 font-mono text-[10px] font-semibold tracking-tight text-[var(--accent-tech)] whitespace-nowrap">
-              IA 24/7
+              Ayuda
             </span>
           </div>
 

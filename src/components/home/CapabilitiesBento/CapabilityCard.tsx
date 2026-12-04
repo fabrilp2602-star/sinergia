@@ -10,8 +10,9 @@ interface CapabilityCardProps {
 export function CapabilityCard({ capability, className }: CapabilityCardProps) {
   return (
     <article
+      data-capability={capability.index}
       className={cn(
-        'flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-[border-color] duration-150 hover:border-[var(--border-strong)]',
+        'capability-color flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-[border-color,transform,box-shadow] duration-150 hover:border-[var(--border-strong)]',
         className
       )}
     >

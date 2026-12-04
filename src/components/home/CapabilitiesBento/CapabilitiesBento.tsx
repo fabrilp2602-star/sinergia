@@ -31,7 +31,7 @@ export function CapabilitiesBento() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {serviceCapabilities.map((capability, idx) => (
+          {[...serviceCapabilities.slice(0, 4), serviceCapabilities[5], serviceCapabilities[4]].map((capability, idx) => (
             <Reveal
               key={capability.id}
               delayMs={idx * 45}
@@ -39,7 +39,7 @@ export function CapabilitiesBento() {
                 capability.featuredSpan === 'wide' ? 'lg:col-span-7' : 'lg:col-span-5'
               }
             >
-              <CapabilityCard capability={capability} className="h-full" />
+              <CapabilityCard capability={{ ...capability, index: String(idx + 1).padStart(2, '0') }} className="h-full" />
             </Reveal>
           ))}
         </div>

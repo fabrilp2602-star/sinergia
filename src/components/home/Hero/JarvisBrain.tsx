@@ -104,7 +104,7 @@ interface Particle {
   alpha: number;
 }
 
-export function JarvisBrain() {
+export function JarvisBrain({ staticMode = false }: { staticMode?: boolean }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const activeIndexRef = useRef(0);
@@ -115,12 +115,12 @@ export function JarvisBrain() {
 
   // Auto-rotacion suave del foco para que el cerebro se sienta vivo
   useEffect(() => {
-    if (paused) return;
+    if (paused || staticMode) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % BRAIN_NODES.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, staticMode]);
 
   // Red neuronal animada en Canvas 2D (60fps GPU-friendly, respeta reduced-motion)
   useEffect(() => {
@@ -256,7 +256,7 @@ export function JarvisBrain() {
 
       // Particulas orbitales flotantes
       for (const p of particles) {
-        if (!reducedMotion) {
+        if (!reducedMotion && !staticMode) {
           p.angle += p.speed;
         }
         const x = cx + Math.cos(p.angle) * p.orbit;
@@ -276,7 +276,7 @@ export function JarvisBrain() {
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      if (!reducedMotion) {
+      if (!reducedMotion && !staticMode) {
         tick += 1;
         rafId = window.requestAnimationFrame(draw);
       }
@@ -286,7 +286,7 @@ export function JarvisBrain() {
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [staticMode]);
 
   return (
     <div
@@ -306,8 +306,8 @@ export function JarvisBrain() {
         {/* Marca central dentro del nucleo */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <motion.div
-            animate={{ scale: [1, 1.05, 1] }}
-            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+            animate={staticMode ? undefined : { scale: [1, 1.05, 1] }}
+            transition={staticMode ? undefined : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
             className="flex flex-col items-center text-center"
           >
             <span className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-[var(--accent-tech)]">
@@ -343,8 +343,8 @@ export function JarvisBrain() {
                   setPaused(true);
                   setActiveIndex(index);
                 }}
-                whileHover={{ scale: 1.07 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={staticMode ? undefined : { scale: 1.07 }}
+                whileTap={staticMode ? undefined : { scale: 0.95 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 28 }}
                 aria-pressed={isActive}
                 aria-label={`Explorar ${node.label}`}
@@ -372,10 +372,10 @@ export function JarvisBrain() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeNode.id}
-            initial={{ opacity: 0, y: 6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4, scale: 0.98 }}
-            transition={{ duration: 0.13, ease: [0.16, 1, 0.3, 1] }}
+            initial={staticMode ? false : { opacity: 0, y: 6, scale: 0.98 }}
+            animate={staticMode ? undefined : { opacity: 1, y: 0, scale: 1 }}
+            exit={staticMode ? undefined : { opacity: 0, y: -4, scale: 0.98 }}
+            transition={staticMode ? undefined : { duration: 0.13, ease: [0.16, 1, 0.3, 1] }}
             className="glass-panel rounded-2xl border border-[var(--border-strong)] p-4 sm:p-5"
           >
             <div className="flex items-start justify-between gap-3">

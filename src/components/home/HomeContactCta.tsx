@@ -11,7 +11,7 @@ export function HomeContactCta() {
     >
       <Container>
         <Reveal>
-          <div className="flex flex-col justify-between gap-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 sm:p-12 lg:flex-row lg:items-center">
+          <div className="contrast-panel flex flex-col justify-between gap-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 sm:p-12 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-medium text-[var(--accent-tech)]">
                 Siguiente paso

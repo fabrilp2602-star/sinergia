@@ -31,15 +31,7 @@ export function ThemeToggle({ className, showLabel = false }: ThemeToggleProps) 
       ) : (
         <Moon className="h-4 w-4 shrink-0 text-sky-700" aria-hidden="true" />
       )}
-      {showLabel ? (
-        <span className="text-xs font-medium whitespace-nowrap">
-          {isDark ? 'Modo claro' : 'Modo oscuro'}
-        </span>
-      ) : (
-        <span className="hidden text-xs font-medium whitespace-nowrap lg:inline">
-          {isDark ? 'Claro' : 'Oscuro'}
-        </span>
-      )}
+      {showLabel && <span className="sr-only">{label}</span>}
     </button>
   );
 }
