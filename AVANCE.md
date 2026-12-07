@@ -192,3 +192,10 @@
 **Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
 **Próximos pasos:** Verificar en navegador los breakpoints finales y conectar credenciales reales de IA/Meta por separado.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\layout\SiteHeader\SiteHeader.tsx, C:\dev\proyectos\sinergia-tech\src\components\layout\SiteHeader\MobileMenu.tsx, C:\dev\proyectos\sinergia-tech\src\components\ai\SinergiaChatbot.tsx, C:\dev\proyectos\sinergia-tech\src\components\home\BrandBand.tsx, C:\dev\proyectos\sinergia-tech\src\content\ecosystem.ts, C:\dev\proyectos\sinergia-tech\src\content\projects.ts, C:\dev\proyectos\sinergia-tech\src\app\proyectos\components\ProjectCard.tsx, C:\dev\proyectos\sinergia-tech\src\components\home\FeaturedProjects\FeaturedProjects.tsx.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se eliminaron las variantes móviles de capturas y el carrusel/catalogo usa únicamente las capturas de escritorio que permanecen en `public/images/projects`, preservando la imagen completa con `object-contain`.
+**Resultado:** No quedan referencias en código a las capturas móviles eliminadas. Lint, build y diff check pasan.
+**Skills usadas/modificadas:** registrar-avance, modularidad-archivos.
+**Próximos pasos:** Confirmar visualmente el carrusel en el navegador y continuar con la preparación de publicidad cuando IA, Meta y pagos tengan credenciales operativas.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\home\FeaturedProjects\SmallCarousel.tsx, C:\dev\proyectos\sinergia-tech\src\app\proyectos\components\ProjectCard.tsx.

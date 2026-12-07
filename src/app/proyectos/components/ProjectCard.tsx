@@ -5,11 +5,11 @@ import { MetaLine } from '@/components/ui/MetaLine';
 import { ProjectVisualBlueprint } from '@/components/home/FeaturedProjects/ProjectVisualBlueprint';
 import { isSafeExternalUrl } from '@/lib/utils';
 
-const projectImages: Record<string, { desktop: string; mobile?: string }> = {
-  'energy-engine': { desktop: '/images/projects/energy-capture.png' },
-  electroformacion: { desktop: '/images/projects/electro-local-capture.png', mobile: '/images/projects/electro-mobile.png' },
-  vermilion: { desktop: '/images/projects/vermilion-live-desktop.png', mobile: '/images/projects/vermilion-live-mobile.png' },
-  'nexo-talento': { desktop: '/images/projects/nexo-capture.png', mobile: '/images/projects/nexo-mobile.jpg' },
+const projectImages: Record<string, string> = {
+  'energy-engine': '/images/projects/energy-capture.png',
+  electroformacion: '/images/projects/electro-local-capture.png',
+  vermilion: '/images/projects/vermilion-live-desktop.png',
+  'nexo-talento': '/images/projects/nexo-capture.png',
 };
 
 export function ProjectCard({ project }: { project: ProjectItem }) {
@@ -18,9 +18,8 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
       {projectImages[project.slug] ? (
         <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
           <picture>
-            {projectImages[project.slug].mobile && <source media="(max-width: 767px)" srcSet={projectImages[project.slug].mobile} />}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projectImages[project.slug].desktop} alt={`Captura real de ${project.name} en escritorio`} className="h-full w-full object-cover object-top" loading="lazy" />
+            <img src={projectImages[project.slug]} alt={`Captura real de ${project.name} en escritorio`} className="h-full w-full object-contain object-top" loading="lazy" />
           </picture>
           <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] text-slate-200 backdrop-blur">Vista real</span>
         </div>

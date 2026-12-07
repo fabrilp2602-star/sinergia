@@ -4,10 +4,10 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
 const items = [
-  { name: 'Electroformación', image: '/images/projects/electro-local-capture.png', mobileImage: '/images/projects/electro-mobile.png', interest: 'sitio-corporativo' },
-  { name: 'Vermilion', image: '/images/projects/vermilion-live-desktop.png', mobileImage: '/images/projects/vermilion-live-mobile.png', interest: 'sitio-corporativo' },
+  { name: 'Electroformación', image: '/images/projects/electro-local-capture.png', interest: 'sitio-corporativo' },
+  { name: 'Vermilion', image: '/images/projects/vermilion-live-desktop.png', interest: 'sitio-corporativo' },
   { name: 'EnergyEngine', image: '/images/projects/energy-capture.png', interest: 'software-medida' },
-  { name: 'Nexo Talento', image: '/images/projects/nexo-capture.png', mobileImage: '/images/projects/nexo-mobile.jpg', interest: 'sitio-corporativo' },
+  { name: 'Nexo Talento', image: '/images/projects/nexo-capture.png', interest: 'sitio-corporativo' },
 ];
 
 interface SmallCarouselProps {
@@ -49,7 +49,7 @@ export function SmallCarousel({ embedded = false }: SmallCarouselProps) {
     {embedded ? (
       <div className="mb-6">
         <p className="font-mono text-xs font-medium text-[var(--accent-tech)]">Ejemplos reales</p>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Proyectos del ecosistema que muestran cómo se ve una presencia digital bien construida en escritorio y teléfono.</p>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Proyectos del ecosistema mostrados con las mismas capturas reales en cualquier pantalla.</p>
       </div>
     ) : (
       <SectionHeading eyebrow="Proyectos e iniciativas" title="Proyectos de nuestro ecosistema" description="Marcas independientes y proyectos que forman parte de nuestra experiencia." />
@@ -59,11 +59,8 @@ export function SmallCarousel({ embedded = false }: SmallCarouselProps) {
         {[0, 1, 2].map((copy) => items.map((item) => <div key={`${copy}-${item.name}`} className="w-full md:w-1/3 shrink-0 snap-start snap-always px-1" aria-hidden={copy !== 1}>
           <article className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <div className="flex h-44 items-center justify-center overflow-hidden bg-slate-900 sm:h-52">
-              <picture className="h-full w-full">
-                {item.mobileImage ? <source media="(max-width: 767px)" srcSet={item.mobileImage} /> : null}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.image} alt={`Vista real del inicio de ${item.name}`} className="h-full w-full object-cover object-top" />
-              </picture>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.image} alt={`Vista real del inicio de ${item.name}`} className="h-full w-full object-contain object-top" />
             </div>
             <div className="p-4"><h3 className="text-base font-semibold text-[var(--text-primary)]">{item.name}</h3><a href={`/contacto?interes=${item.interest}`} tabIndex={copy === 1 ? 0 : -1} className="mt-2 inline-block text-xs font-semibold text-[var(--accent-tech)]">Consultar este proyecto ↗</a></div>
           </article>
