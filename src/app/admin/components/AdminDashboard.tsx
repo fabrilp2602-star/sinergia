@@ -62,9 +62,9 @@ export function AdminDashboard() {
 
   const statusItems = [
     {
-      name: 'Gemini IA (Chatbot + Formulario + WhatsApp)',
-      ready: integrations.geminiConfigured,
-      detail: integrations.geminiConfigured ? 'API Key activa en servidor' : 'Requiere GEMINI_API_KEY',
+      name: 'IA (Gemini + NVIDIA + Grok)',
+      ready: integrations.aiConfigured,
+      detail: integrations.aiConfigured ? 'Pool de IA activo en servidor' : 'Requiere claves de IA en Secrets',
     },
     {
       name: 'WhatsApp Business Cloud API',

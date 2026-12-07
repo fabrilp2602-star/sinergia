@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Gauge, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Code2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const products = [
@@ -37,7 +37,7 @@ export function ServicesHeroVisual() {
         </div>
 
         <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-          <div className="relative aspect-[1.7] overflow-hidden bg-[var(--bg-surface-muted)]">
+          <div className="relative aspect-[1.45] overflow-hidden bg-[var(--bg-surface-muted)]">
             <Image key={activeProduct.image} src={activeProduct.image} alt={`Captura real de ${activeProduct.name}`} fill priority={activeIndex === 0} sizes="(min-width: 1024px) 420px, 90vw" className="object-cover object-top" />
             <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-sm"><span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: activeProduct.accent }} />Captura real</span>
           </div>
@@ -62,10 +62,6 @@ export function ServicesHeroVisual() {
           </div>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"><Gauge className="h-4 w-4 text-[var(--accent-energy)]" aria-hidden="true" /><p className="mt-2 text-xs font-semibold text-[var(--text-primary)]">Rendimiento</p><p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)]">Rápido, responsive y listo para crecer.</p></div>
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"><Sparkles className="h-4 w-4 text-[var(--accent-ai)]" aria-hidden="true" /><p className="mt-2 text-xs font-semibold text-[var(--text-primary)]">IA aplicada</p><p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)]">Asistentes que responden y ayudan de verdad.</p></div>
-        </div>
       </div>
     </div>
   );

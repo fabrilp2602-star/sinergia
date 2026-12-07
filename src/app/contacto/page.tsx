@@ -56,10 +56,8 @@ export default async function ContactoPage({ searchParams }: ContactoPageProps) 
                 <h2 className="mt-2 font-[family-name:var(--font-display)] text-base font-semibold text-[var(--text-primary)]">
                   Configuración centralizada
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  El correo corporativo, teléfono y redes oficiales se publicarán aquí una vez confirmados en la configuración del dominio{' '}
-                  <span className="font-mono text-xs text-[var(--text-primary)]">sinergia.ing</span>.
-                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Si prefieres hablar directamente, escríbenos o llama al número oficial.</p>
+                <a href="tel:+593958839655" className="mt-3 inline-block font-mono text-sm text-[var(--accent-tech)] hover:underline">+593 95 883 9655</a>
               </div>
             </aside>
           </div>

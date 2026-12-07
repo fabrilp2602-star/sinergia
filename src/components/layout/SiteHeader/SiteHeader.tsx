@@ -11,14 +11,23 @@ import { LinkButton } from '@/components/ui/Button';
 import { ThemeToggle } from './ThemeToggle';
 import { MobileMenu } from './MobileMenu';
 import { cn } from '@/lib/utils';
+import { siteConfig } from '@/lib/site-config';
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const [darkTheme, setDarkTheme] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const readTheme = () => {
+      setDarkTheme(document.documentElement.classList.contains('dark') || document.documentElement.dataset.theme === 'dark');
+    };
+    readTheme();
+    const themeObserver = new MutationObserver(readTheme);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+
     const updateScroll = () => {
       const y = Math.max(
         window.scrollY || 0,
@@ -49,11 +58,14 @@ export function SiteHeader() {
     }
 
     return () => {
+      themeObserver.disconnect();
       window.removeEventListener('scroll', updateScroll);
       document.removeEventListener('scroll', updateScroll, true);
       observer?.disconnect();
     };
   }, [pathname]);
+
+  const darkHero = pathname === '/nosotros' && darkTheme;
 
   useEffect(() => {
     setMobileOpen(false);
@@ -69,24 +81,27 @@ export function SiteHeader() {
       <header
         data-scrolled={scrolled ? 'true' : 'false'}
         className={cn(
-          'fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,padding,box-shadow] duration-200 ease-out',
-          scrolled ? 'py-2.5' : 'border-b border-transparent bg-transparent py-4'
+          'fixed inset-x-0 top-0 z-[60] border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,padding,box-shadow] duration-200 ease-out',
+          darkHero
+            ? 'border-white/10 bg-[#09131f]/90 text-white shadow-[0_12px_34px_rgba(0,0,0,0.16)]'
+            : 'border-[var(--border-nav)] bg-[var(--bg-nav)]',
+          scrolled ? 'py-2.5 shadow-[var(--shadow-nav)]' : 'py-3.5'
         )}
       >
-        <Container className="flex min-w-0 items-center justify-between gap-2 sm:gap-6">
+        <Container className="flex min-h-10 min-w-0 items-center justify-between gap-3 sm:gap-6">
           {/* Zona 1: Marca en una sola linea */}
           <Link
             href="/"
             aria-label="SinergIA Tech — Ir al inicio"
-            className="rounded-md py-1"
+            className="shrink-0 rounded-md py-1 focus-visible:outline-offset-4"
           >
-            <Logo />
+            <Logo tone={darkHero ? 'dark-surface' : 'auto'} />
           </Link>
 
           {/* Zona 2: Enlaces principales concisos */}
           <nav
             aria-label="Navegación principal"
-            className="hidden items-center gap-6 md:flex"
+            className="hidden items-center gap-5 lg:gap-7 md:flex"
           >
             {primaryNavigation.map((item) => {
               const active =
@@ -97,10 +112,14 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150',
-                    active
-                      ? 'text-[var(--text-primary)]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    'relative shrink-0 whitespace-nowrap rounded-md px-1 py-1.5 text-sm font-medium transition-colors duration-150',
+                    darkHero
+                      ? active
+                        ? 'text-white'
+                        : 'text-white/70 hover:text-white'
+                      : active
+                        ? 'text-[var(--text-primary)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   )}
                 >
                   {item.label}
@@ -117,13 +136,16 @@ export function SiteHeader() {
 
           {/* Zona 3: Selector de tema siempre activo + CTA principal */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <ThemeToggle />
+            <ThemeToggle
+              className={darkHero ? 'border-white/15 bg-white/10 text-white hover:border-white/25 hover:bg-white/15' : undefined}
+            />
             <LinkButton
-              href="/contacto"
+              href={siteConfig.contactChannels.whatsapp}
+              external
               size="sm"
               className="hidden md:inline-flex"
             >
-              <span className="lg:hidden">Contacto</span><span className="hidden lg:inline">Cuéntanos tu proyecto</span>
+              <span className="lg:hidden">WhatsApp</span><span className="hidden lg:inline">Escríbenos por WhatsApp</span>
             </LinkButton>
             <button
               type="button"

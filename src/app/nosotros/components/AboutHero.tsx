@@ -17,7 +17,7 @@ export function AboutHero() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">SinergIA / Origin system</p>
-            <h1 className="mt-5 max-w-3xl font-[family-name:var(--font-display)] text-[clamp(3rem,7vw,6.4rem)] font-semibold leading-[0.94] tracking-[-0.06em]">
+            <h1 className="mt-5 max-w-3xl font-[family-name:var(--font-display)] text-[clamp(2.5rem,5vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
               Tecnología con criterio.
               <span className="mt-2 block bg-gradient-to-r from-teal-300 via-cyan-300 to-violet-300 bg-clip-text text-transparent">Diseño con intención.</span>
             </h1>

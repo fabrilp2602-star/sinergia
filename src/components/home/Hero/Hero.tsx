@@ -6,7 +6,8 @@ export function Hero() {
   return (
     <section
       aria-label="Presentación de SinergIA Tech"
-      className="relative overflow-hidden border-b border-[var(--border-subtle)] pt-24 pb-16 sm:pt-28 sm:pb-22"
+      data-contact-zone="hero"
+      className="relative overflow-hidden border-b border-[var(--border-subtle)] pt-20 pb-10 sm:pt-24 sm:pb-14"
     >
       {/* Fondo estático para proteger LCP, estabilidad visual y métricas publicitarias. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -55,14 +56,18 @@ export function Hero() {
       </div>
 
       <Container className="relative">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-6">
             <HeroCopy />
           </div>
-          <div className="lg:col-span-6 flex items-center justify-center lg:pt-16">
-            <div className="group w-full max-w-[800px] lg:w-[115%] lg:max-w-none lg:shrink-0 rounded-2xl transition-[transform,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:scale-[1.015] motion-safe:hover:shadow-[0_20px_65px_rgba(35,196,220,0.22)]">
-              <Image src="/images/hero-dashboard-transparent.png" alt="Ilustración conceptual de un dashboard con CRM, inteligencia artificial y pagos; cifras de ejemplo" width={1672} height={941} priority className="w-full h-auto lg:aspect-[1672/1270] lg:h-auto lg:object-fill" />
-              <p className="mt-2 text-right text-xs text-[var(--text-secondary)]">Vista conceptual · Datos ilustrativos</p>
+          <div className="relative min-h-[360px] overflow-visible lg:col-span-6 lg:h-[410px] lg:min-h-0 lg:translate-y-12">
+            <div className="group relative left-0 top-0 w-full rounded-2xl transition-[transform,filter] duration-500 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:brightness-105 lg:w-full lg:max-w-[600px]">
+              <Image src="/images/hero-dashboard-transparent.png" alt="Ilustración conceptual de un dashboard con CRM, inteligencia artificial y pagos; cifras de ejemplo" width={1672} height={941} priority className="h-auto w-full object-contain object-left" />
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                <span className="absolute inset-y-[-20%] left-[-28%] w-[18%] rotate-[18deg] bg-white/20 blur-2xl transition-transform duration-1000 ease-out group-hover:translate-x-[760%]" />
+                <span className="absolute inset-0 rounded-2xl ring-1 ring-cyan-300/0 transition-[box-shadow] duration-500 group-hover:ring-cyan-300/35 group-hover:shadow-[0_0_45px_rgba(35,196,220,0.18)]" />
+              </span>
+              <p className="absolute -bottom-5 right-0 text-right text-xs text-[var(--text-secondary)]">Vista conceptual · Datos ilustrativos</p>
             </div>
           </div>
         </div>

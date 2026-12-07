@@ -13,8 +13,8 @@ export const brandContent = {
     subtitle:
       'Diseñamos y construimos sitios, plataformas y automatizaciones para personas y empresas que quieren avanzar con claridad.',
     primaryCta: {
-      label: 'Cuéntanos tu proyecto',
-      href: '/contacto',
+      label: 'Escríbenos por WhatsApp',
+      href: 'https://wa.me/593958839655?text=Hola%20SinergIA%20Tech%2C%20quiero%20consultar%20mi%20proyecto',
     },
     secondaryCta: {
       label: 'Explorar proyectos',

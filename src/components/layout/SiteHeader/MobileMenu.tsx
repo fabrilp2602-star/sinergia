@@ -8,6 +8,7 @@ import { LinkButton } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
 import { ThemeToggle } from './ThemeToggle';
 import { cn } from '@/lib/utils';
+import { siteConfig } from '@/lib/site-config';
 
 interface MobileMenuProps {
   open: boolean;
@@ -50,7 +51,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6 shadow-xl">
+      <div className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col border-l border-[var(--border-nav)] bg-[var(--bg-nav-solid)] p-6 shadow-2xl">
         <div className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
           <Link href="/" onClick={onClose} className="rounded-md">
             <Logo />
@@ -100,8 +101,8 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
 
         <div className="mt-auto flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-6">
           <ThemeToggle showLabel className="w-full justify-start px-3" />
-          <LinkButton href="/contacto" onClick={onClose} className="w-full">
-            Cuéntanos tu proyecto
+          <LinkButton href={siteConfig.contactChannels.whatsapp} external onClick={onClose} className="w-full">
+            Escribir por WhatsApp
           </LinkButton>
         </div>
       </div>

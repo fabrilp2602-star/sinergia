@@ -5,12 +5,15 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   Bot,
   Loader2,
+  MessageCircle,
+  PhoneCall,
   Send,
   Sparkles,
   UserPlus,
   X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { siteConfig } from '@/lib/site-config';
 
 interface ChatTurn {
   role: 'user' | 'assistant';
@@ -56,8 +59,26 @@ export function SinergiaChatbot({
   const [visitorName, setVisitorName] = useState('');
   const [visitorContact, setVisitorContact] = useState('');
   const [linkedLeadId, setLinkedLeadId] = useState<string | null>(null);
+  const [contactZoneBlocked, setContactZoneBlocked] = useState(false);
 
   const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const zones = Array.from(document.querySelectorAll<HTMLElement>('[data-contact-zone]'));
+    if (!zones.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const blocked = entries.some((entry) => entry.isIntersecting);
+        setContactZoneBlocked(blocked);
+        if (blocked && open) setOpen(false);
+      },
+      { threshold: 0.08 }
+    );
+    zones.forEach((zone) => observer.observe(zone));
+    return () => observer.disconnect();
+  }, [open]);
 
   useEffect(() => {
     if (open && listRef.current) {
@@ -128,7 +149,7 @@ export function SinergiaChatbot({
   };
 
   return (
-    <div className="fixed right-4 bottom-24 z-50 md:right-6 md:bottom-6">
+    <div className={cn('fixed right-4 bottom-24 z-50 transition-all duration-300 md:right-6 md:bottom-6', contactZoneBlocked && 'pointer-events-none translate-y-4 opacity-0')}>
       {open && (
         <div
           role="dialog"
@@ -233,6 +254,15 @@ export function SinergiaChatbot({
                 className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900 dark:text-amber-200"
               >
                 {error}
+                <a
+                  href={siteConfig.contactChannels.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1.5 font-semibold underline underline-offset-2"
+                >
+                  Continuar por WhatsApp
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </div>
             )}
 
@@ -259,6 +289,15 @@ export function SinergiaChatbot({
           <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-3">
             <div className="mb-2 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
               <div className="flex items-center gap-3">
+                <a
+                  href={siteConfig.contactChannels.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-emerald-600 underline hover:text-emerald-500 dark:text-emerald-300"
+                >
+                  WhatsApp
+                  <MessageCircle className="h-3 w-3" aria-hidden="true" />
+                </a>
                 <Link
                   href="/pagos"
                   onClick={() => setOpen(false)}
@@ -300,6 +339,27 @@ export function SinergiaChatbot({
               </button>
             </form>
           </div>
+        </div>
+      )}
+
+      {!open && !contactZoneBlocked && (
+        <div className="flex items-center gap-2">
+          <a
+            href="tel:+593958839655"
+            aria-label="Llamar a SinergIA Tech"
+            className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xl transition-colors hover:border-[var(--accent-tech)] hover:text-[var(--accent-tech)]"
+          >
+            <PhoneCall className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Abrir contacto de SinergIA Tech"
+            className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-full border border-cyan-300/40 bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-600 px-4 text-sm font-semibold text-slate-950 shadow-[0_8px_26px_rgba(34,211,238,0.35)] transition-transform hover:-translate-y-0.5"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Contacto
+          </button>
         </div>
       )}
 

@@ -18,6 +18,7 @@ export function SiteFooter() {
   return (
     <footer
       aria-label="Pie de página"
+      data-contact-zone="footer"
       className="border-t border-[var(--footer-border)] bg-[var(--footer-bg)] text-[var(--footer-text)]"
     >
       <Container className="py-9 sm:py-10">
@@ -32,6 +33,19 @@ export function SiteFooter() {
             <p className="mt-3 font-mono text-xs text-[var(--footer-text-muted)]">
               Dominio objetivo: {siteConfig.domain}
             </p>
+            {siteConfig.contactChannels.phone && (
+              <a href="tel:+593958839655" className="mt-2 inline-block text-sm text-[var(--footer-text-secondary)] hover:text-white">
+                {siteConfig.contactChannels.phone}
+              </a>
+            )}
+            <div className="mt-3 flex flex-wrap gap-3 text-xs font-medium">
+              <a href="tel:+593958839655" className="text-[#cbd5e1] underline-offset-4 hover:text-white hover:underline">
+                Llamar ahora
+              </a>
+              <a href={siteConfig.contactChannels.whatsapp} target="_blank" rel="noopener noreferrer" className="text-[#cbd5e1] underline-offset-4 hover:text-white hover:underline">
+                WhatsApp
+              </a>
+            </div>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <LinkButton href="/contacto" variant="dark-primary" size="sm">
                 <span>Iniciar conversación</span>

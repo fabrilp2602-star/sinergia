@@ -37,7 +37,7 @@ export interface AdminMetrics {
 }
 
 export interface AdminIntegrationsStatus {
-  geminiConfigured: boolean;
+  aiConfigured: boolean;
   whatsappConfigured: boolean;
   gateways: Array<{
     provider: 'payphone' | 'stripe';

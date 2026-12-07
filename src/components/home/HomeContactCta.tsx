@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { LinkButton } from '@/components/ui/Button';
 import { Reveal } from '@/components/motion/Reveal';
@@ -31,6 +31,10 @@ export function HomeContactCta() {
               <LinkButton href="/contacto" size="lg">
                 <span>Ir al formulario de contacto</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </LinkButton>
+              <LinkButton href="https://wa.me/593958839655?text=Hola%20SinergIA%20Tech%2C%20quiero%20consultar%20mi%20proyecto" external variant="secondary" size="lg">
+                <span>WhatsApp</span>
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
               <LinkButton href="/nosotros" variant="secondary" size="lg">
                 Conocer cómo pensamos

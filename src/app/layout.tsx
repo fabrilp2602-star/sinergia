@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.defaultDescription,
   icons: {
-    icon: '/favicon.svg',
+    icon: '/images/brand/sinergia-favicon.png',
   },
   openGraph: {
     title: siteConfig.defaultTitle,

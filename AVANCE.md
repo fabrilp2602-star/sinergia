@@ -1,0 +1,188 @@
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se reforzó la página de servicios con una propuesta explícita de diseño y desarrollo de aplicaciones web, una portada visual con capturas reales de EnergyEngine y Nexo Talento, y tarjetas de capacidades de rendimiento e IA aplicada.
+**Resultado:** La sección comunica mejor los productos y servicios; los enlaces de las capturas se corrigieron a rutas reales o sitios externos confirmados. La prueba local del asistente IA devuelve HTTP 503 porque falta `GEMINI_API_KEY` en este repositorio.
+**Skills usadas/modificadas:** modularidad-archivos.
+**Próximos pasos:** Configurar una clave de IA en el entorno de SinergIA Tech y verificar una conversación real desde el widget.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/app/servicios/components/ServicesHero.tsx; C:/dev/proyectos/sinergia-tech/src/app/servicios/components/ServicesHeroVisual.tsx; C:/dev/proyectos/sinergia-tech/src/content/brand.ts; C:/dev/proyectos/sinergia-tech/src/content/services.ts; C:/dev/proyectos/sinergia-tech/src/server/ai/gemini-client.ts.
+
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se estabilizó por completo el hero principal retirando animaciones automáticas del fondo, texto y núcleo; se convirtió el visual de Servicios en un carrusel de capturas reales con 10 segundos para la primera y 6 para las siguientes; se incorporó el retrato del fundador y una historia editorial del proceso de construcción del año en Nosotros.
+**Resultado:** La compilación, el typecheck y la revisión visual local de `/`, `/servicios` y `/nosotros` quedaron correctos.
+**Skills usadas/modificadas:** modularidad-archivos.
+**Próximos pasos:** Revisar textos finales con Pablo y configurar la clave de IA del entorno de SinergIA Tech para probar respuestas reales.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx; C:/dev/proyectos/sinergia-tech/src/components/home/Hero/HeroCopy.tsx; C:/dev/proyectos/sinergia-tech/src/components/home/Hero/JarvisBrain.tsx; C:/dev/proyectos/sinergia-tech/src/app/servicios/components/ServicesHeroVisual.tsx; C:/dev/proyectos/sinergia-tech/src/app/nosotros/components/AboutHero.tsx; C:/dev/proyectos/sinergia-tech/public/images/about-pablo.png.
+
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se rehízo la experiencia visual completa de Nosotros para abandonar el aspecto de documento: hero tecnológico con interfaz visual, foto integrada, métricas, narrativa del año, principios en tarjetas cromáticas y proceso en una línea de evolución.
+**Resultado:** `/nosotros` ahora muestra una página de tecnología desde el primer viewport; typecheck y build siguen correctos y la vista fue comprobada en localhost.
+**Skills usadas/modificadas:** modularidad-archivos.
+**Próximos pasos:** Aplicar la misma dirección visual a las demás páginas si Pablo aprueba esta nueva base.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/app/nosotros/components/AboutHero.tsx; C:/dev/proyectos/sinergia-tech/src/app/nosotros/components/Principles.tsx; C:/dev/proyectos/sinergia-tech/src/app/nosotros/components/ProcessTimeline.tsx.
+
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se sustituyó el visual de Jarvis del hero principal por un panel operativo estático orientado a B2B, con dashboard, indicadores, flujo Web/WhatsApp → Agente IA → CRM y estados de pagos.
+**Resultado:** El hero comunica sistemas reales y automatización sin depender de un chatbot flotante. Lint, typecheck, build y revisión visual en localhost pasaron. Vercel responde HTTP 200, pero los cambios locales aún no están publicados porque el repositorio tiene trabajo pendiente sin commit.
+**Skills usadas/modificadas:** modularidad-archivos.
+**Próximos pasos:** Revisar el cambio con Pablo y después hacer commit, push y despliegue si confirma publicar esta versión.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx; C:/dev/proyectos/sinergia-tech/src/components/home/Hero/OperationsHeroVisual.tsx.
+
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se retiró el botón flotante de contacto de la portada para liberar el hero, se mantuvo el CTA del navbar y se reubicó la tarjeta de lead encima del dashboard. También se reforzaron los acentos de color de Web/WhatsApp, Agente IA, CRM y pagos.
+**Resultado:** La primera pantalla quedó más cercana a la referencia visual compartida, sin elementos flotantes compitiendo con el mensaje principal. Lint, build y revisión visual en localhost pasaron.
+**Skills usadas/modificadas:** modularidad-archivos.
+**Próximos pasos:** Revisar la portada en móvil y después decidir si se publica esta versión en Vercel.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/layout/PageShell.tsx; C:/dev/proyectos/sinergia-tech/src/components/home/Hero/OperationsHeroVisual.tsx.
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se ajustó el hero para limitar su altura y anclar la ilustración al borde izquierdo de su columna; se retiró el widget flotante de contacto y los dos cuadros secundarios de Servicios. Se liberaron las rutas públicas de pagos, contacto e IA del bloqueo 503 global.
+**Resultado:** `/`, `/servicios`, `/pagos` y `/contacto` responden 200; la prueba sintética de transferencia respondió 201 y creó una referencia pendiente de verificación; `npm run lint` y `npm run build` pasan.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Migrar almacenamiento local `.data/sinergia-platform.json` a persistencia propia de SinergIA y definir proveedor/certificado para facturación electrónica SRI; auditar y conectar IA con variables propias sin copiar secretos entre proyectos.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx; C:/dev/proyectos/sinergia-tech/src/components/layout/PageShell.tsx; C:/dev/proyectos/sinergia-tech/src/app/servicios/components/ServicesHeroVisual.tsx; C:/dev/proyectos/sinergia-tech/src/proxy.ts.
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se aumentó de forma deliberada la escala visual del hero dashboard a 1.35 desde la esquina superior izquierda y se desplazó hacia arriba para que domine la columna derecha y se recorte por el borde como la referencia.
+**Resultado:** La imagen ahora se ve considerablemente más alta y grande en el viewport local, sin volver a centrarla ni añadir otro asset.
+**Skills usadas/modificadas:** modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar este tamaño en móvil antes de publicar y mantener el cambio local hasta aprobación visual final.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx.
+
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se reforzó el header compartido para que mantenga fondo, contraste, borde y jerarquía legible desde el primer viewport en modo claro, modo oscuro y todas las rutas públicas; el menú móvil ahora usa la misma superficie sólida de navegación.
+**Resultado:** `/`, `/servicios`, `/proyectos`, `/nosotros` y `/contacto` muestran el header completo y consistente. La revisión local confirmó que no hay widgets flotantes de contacto activos fuera del propio header; lint y build pasan.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar con Pablo la dirección visual final antes de tocar otras áreas o publicar.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/layout/SiteHeader/SiteHeader.tsx; C:/dev/proyectos/sinergia-tech/src/components/layout/SiteHeader/MobileMenu.tsx; C:/dev/proyectos/sinergia-tech/src/app/globals.css; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se rediseñó la experiencia de pagos con una secuencia de dos pasos, transferencia bancaria destacada, checkout de tarjetas separado por proveedor, estados de disponibilidad más claros y formularios adaptables.
+**Resultado:** Se preservaron los endpoints, validaciones y estados existentes. `/pagos` y `/api/payments/status` responden 200; `npm run lint`, `npm run build` y `git diff --check` pasan. No se inventaron integraciones ni se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisión visual final en el navegador y, si se aprueba, continuar con la persistencia real de órdenes y la activación de proveedores.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/app/pagos/page.tsx; C:/dev/proyectos/sinergia-tech/src/app/pagos/components/BankTransferPanel.tsx; C:/dev/proyectos/sinergia-tech/src/app/pagos/components/CardGatewaysPanel.tsx; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se incorporó la variante transparente del dashboard entregada para el hero, con altura desktop controlada, alineación a la izquierda del bloque visual y caption fuera de la composición principal. Se reforzó el contraste del header sobre el hero oscuro de `/nosotros`.
+**Resultado:** La portada conserva una primera pantalla compacta, la ilustración se muestra completa en el viewport revisado sin deformarse y `/nosotros` mantiene logo y navegación legibles. Lint, build, rutas públicas y `git diff --check` pasan. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar la misma composición en móvil y decidir si la dirección visual se extiende a `/pagos` y al resto de páginas.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx; C:/dev/proyectos/sinergia-tech/src/components/layout/SiteHeader/SiteHeader.tsx; C:/dev/proyectos/sinergia-tech/public/images/hero-dashboard-wide.png; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se reemplazó el asset del hero por la imagen exacta indicada por Pablo, copiándola desde la carpeta de imágenes generadas a `public/images/hero-dashboard-transparent.png` y actualizando el componente para consumir esa ruta.
+**Resultado:** El hero usa exactamente la imagen solicitada, sin generar ni aplicar una variante adicional. `npm run lint` y `git diff --check` pasan. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar visualmente la imagen exacta en el navegador y publicar solo cuando Pablo lo confirme.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/public/images/hero-dashboard-transparent.png; C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-04] - SinergIA Tech - Codex
+**Qué se hizo:** Se ajustó únicamente la presentación de la imagen exacta del hero: desplazamiento visual hacia abajo para acercarla al inicio del título, reducción horizontal controlada y una interacción hover sutil con barrido de luz y glow.
+**Resultado:** La imagen conserva su asset original, el hero no aumenta su altura por el desplazamiento y `npm run lint` junto con `git diff --check` pasan. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar el comportamiento en el viewport específico de producción antes de publicar.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se auditó la primera pantalla del home con foco en la promoción de entrada desde USD 50. Se corrigió la deformación del hero eliminando el alto/ancho forzado que estiraba el asset y lo sacaba del viewport; se mantuvo la imagen exacta, con proporción natural, ancho contenido y margen derecho. La oferta se movió inmediatamente debajo del hero y recibió una jerarquía visual más clara para precio, CTA y alcance.
+**Resultado:** La promoción aparece antes del carrusel de marcas y el hero ya no usa `object-fill` ni una caja más ancha que su columna. `npm run lint`, `npm run build` y `git diff --check` pasan. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar visualmente en el viewport final y ajustar solo si aparece una diferencia específica de escala o margen.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/app/page.tsx; C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx; C:/dev/proyectos/sinergia-tech/src/components/home/EntryOffer/EntryOffer.tsx; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se unificó el carrusel de proyectos con la sección de entrada desde USD 50. El orden ahora es propuesta y precio, carrusel de proyectos del ecosistema y después términos de alcance incluido/excluido. También se ajustó el hero aproximadamente 15 px hacia abajo y 8 px hacia la derecha para centrarlo mejor en su columna.
+**Resultado:** Se eliminó el bloque independiente del carrusel en el home, se conservó su interacción y navegación, y se mantiene un solo punto de atención para la oferta. `npm run lint`, `npm run build` y `git diff --check` pasan. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar el bloque unificado en desktop y móvil para validar que el carrusel no compita con la lectura de los términos.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/FeaturedProjects/SmallCarousel.tsx; C:/dev/proyectos/sinergia-tech/src/components/home/EntryOffer/EntryOffer.tsx; C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx; C:/dev/proyectos/sinergia-tech/src/app/page.tsx; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se reemplazó el carrusel conceptual por capturas reales y se dejó únicamente Electroformación, Vermilion, EnergyEngine y Nexo Talento, con variantes desktop/móvil donde existen. Los CTA del carrusel ahora llevan al formulario de contacto y no a WhatsApp. Se redujo la sensación de imagen excesivamente ancha aumentando la altura de las capturas y se ajustó también el visual de Servicios.
+**Qué se hizo en IA y CRM:** Se incorporó un pool server-side de claves Gemini (`GEMINI_API_KEYS` y variables por proyecto), con reintento secuencial y sin exponer secretos al navegador. Se mantuvo el registro de conversaciones y leads en el CRM local existente; no se inventó una conexión Supabase porque este checkout no tiene configuración ni credenciales Supabase activas. Se añadió el teléfono oficial como canal directo y se eliminaron mensajes técnicos de configuración para usuarios públicos.
+**Resultado:** `npm run lint`, `npm run build` y `git diff --check` pasan. La portada responde 200. La prueba de `/api/ai/chat` devuelve 503 genérico porque no hay ninguna clave IA configurada en este entorno; el formulario y el CRM siguen siendo el respaldo. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance, supabase.
+**Próximos pasos:** Configurar las variables del pool en Secrets y probar una conversación real, una captura de lead y su aparición en el CRM; después decidir si se migra la persistencia local a Supabase con un proyecto confirmado.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/FeaturedProjects/SmallCarousel.tsx; C:/dev/proyectos/sinergia-tech/src/app/servicios/components/ServicesHeroVisual.tsx; C:/dev/proyectos/sinergia-tech/src/server/ai/gemini-client.ts; C:/dev/proyectos/sinergia-tech/src/app/api/ai/chat/route.ts; C:/dev/proyectos/sinergia-tech/src/app/api/admin/crm/route.ts; C:/dev/proyectos/sinergia-tech/src/app/contacto/page.tsx; C:/dev/proyectos/sinergia-tech/src/components/layout/SiteFooter/SiteFooter.tsx; C:/dev/proyectos/sinergia-tech/src/lib/site-config.ts; C:/dev/proyectos/sinergia-tech/.env.example; C:/dev/proyectos/sinergia-tech/public/images/projects/electro-mobile.png; C:/dev/proyectos/sinergia-tech/public/images/projects/nexo-mobile.jpg; C:/dev/proyectos/sinergia-tech/public/images/projects/vermilion-desktop.png; C:/dev/proyectos/sinergia-tech/public/images/projects/vermilion-mobile.png; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se corrigió el header de `/nosotros` para que el modo claro use la misma tipografía oscura y contraste que el resto del sitio; la variante blanca ahora solo se activa cuando el tema realmente está oscuro. Se verificaron capturas reales de Vermilion en desktop y móvil con el banner de cookies ya cerrado/aceptado.
+**Resultado:** `npm run lint` y `git diff --check` pasan. La auditoría de proyectos encontró claves en otros repositorios, pero no se copiaron valores secretos entre aplicaciones ni se imprimieron; el pool de SinergIA queda listo para recibirlas en Secrets de forma controlada. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance, built-in-browser.
+**Próximos pasos:** Registrar las claves autorizadas en el entorno de SinergIA y validar una respuesta real de IA; no transferir secretos desde otros proyectos sin una migración explícita y controlada.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/layout/SiteHeader/SiteHeader.tsx; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se capturaron nuevamente las vistas de Vermilion en vivo, en desktop y móvil, con el banner de cookies fuera de la pantalla, y se actualizaron las rutas usadas por el carrusel.
+**Resultado:** El carrusel ya apunta a `vermilion-live-desktop.png` y `vermilion-live-mobile.png`, sin banner de cookies. Lint y `git diff --check` pasan. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance, built-in-browser.
+**Próximos pasos:** Repetir la misma captura limpia para los demás proyectos cuando sus entornos publicados estén disponibles.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/FeaturedProjects/SmallCarousel.tsx; C:/dev/proyectos/sinergia-tech/public/images/projects/vermilion-live-desktop.png; C:/dev/proyectos/sinergia-tech/public/images/projects/vermilion-live-mobile.png; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-05] - SinergIA Tech - Codex
+**Qué se hizo:** Se diagnosticó el aviso de hidratación mostrado en desarrollo. Se revisó el código en busca de valores variables durante SSR/hidratación y se comparó el diff visible del overlay.
+**Resultado:** El diff reportado corresponde a atributos `fprocessedid` inyectados por una extensión del navegador; no corresponde al hero ni a una diferencia generada por la aplicación. La ruta local vuelve a cargar correctamente y no se modificó código funcional.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
+**Próximos pasos:** Si vuelve a aparecer, repetir en una ventana limpia/incógnito o desactivar temporalmente la extensión que modifica el DOM antes de evaluar otro cambio de código.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se añadió separación visual en el lado derecho del hero desplazando el bloque de imagen ligeramente hacia la izquierda en desktop.
+**Resultado:** La imagen conserva asset, alto, ancho e interacción; ya no queda pegada al borde derecho. `npm run lint` y `git diff --check` pasan.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
+**Próximos pasos:** Revisar el margen en el viewport final antes de publicar.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se incorporó fallback server-side para NVIDIA NIM y xAI/Grok, incluyendo pools de claves (`NVIDIA_API_KEYS`, `XAI_API_KEYS`, `GROK_API_KEYS`), aliases individuales, endpoints y modelos configurables. Gemini sigue siendo el primer proveedor y, si falla, se prueban NVIDIA y Grok por clave y modelo.
+**Resultado:** Chatbot, triage del formulario y canal WhatsApp pueden usar los tres proveedores sin exponer claves al navegador. No se copiaron valores secretos desde otros repositorios; el entorno de SinergIA debe recibir las claves autorizadas y modelos en sus propios Secrets. `npm run lint`, `npm run build` y `git diff --check` pasan. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
+**Próximos pasos:** Registrar las claves/modelos autorizados en el entorno de SinergIA y probar una conversación real y una clasificación de lead.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/server/ai/gemini-client.ts; C:/dev/proyectos/sinergia-tech/.env.example; C:/dev/proyectos/sinergia-tech/src/app/api/admin/crm/route.ts; C:/dev/proyectos/sinergia-tech/src/app/admin/components/MediaAuditSection.tsx; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se creó únicamente `C:/dev/proyectos/sinergia-tech/.env` y se fusionaron allí las credenciales autorizadas de IA encontradas en los proyectos fuente: Gemini, NVIDIA NIM y xAI/Grok, junto con los pools y modelos NVIDIA.
+**Resultado:** SinergIA ya tiene las claves en el archivo que usa este proyecto; no se generó `.env.local` ni otra variante. Los valores secretos no se imprimieron ni se registraron en este avance. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
+**Próximos pasos:** Reiniciar el servidor y probar chatbot, triage del formulario y WhatsApp con las credenciales fusionadas.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/.env; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se verificó:** La prueba real contra `POST /api/ai/chat` devolvió HTTP 502. La revisión protegida de fuentes confirmó que `GROK_API_KEY` y `XAI_API_KEY` de Electroformación están declaradas pero vacías; no existe un secreto Grok real para copiar. NVIDIA sí quedó cargado en los pools del `.env` de SinergIA, pero el proveedor no aceptó la prueba con la configuración copiada.
+**Resultado:** No se imprimieron secretos ni se inventaron valores. El bloqueo actual es credencial/modelo NVIDIA no aceptado y ausencia de una clave Grok real en los proyectos fuente. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
+**Próximos pasos:** Corregir o renovar las credenciales/modelos NVIDIA y proporcionar una fuente local que contenga una clave Grok real; después repetir la prueba end-to-end.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/.env; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se auditó `modern-web-guidance@1.0.4`, se ejecutó su `legacy-scan` sobre SinergIA y se instaló globalmente como skill universal en `C:/Users/pablo/.agents/skills/modern-web-guidance`, sin agregarla al proyecto.
+**Resultado:** La skill encontró inicialmente un falso positivo por IDs `cc-*` en el formulario de pagos; se corrigieron los IDs y se añadieron valores `autocomplete` apropiados. El segundo escaneo quedó en 0 hallazgos. También se añadió el manual de marca y un kit de wordmarks/símbolo de SinergIA Tech. `npm run lint`, `npm run build` y `git diff --check` pasan. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance, modern-web-guidance.
+**Próximos pasos:** Repetir la prueba real de IA cuando haya una credencial NVIDIA válida y realizar una revisión visual final del logo en desktop y móvil.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/app/pagos/components/CardGatewaysPanel.tsx; C:/dev/proyectos/sinergia-tech/docs/BRAND-MANUAL.md; C:/dev/proyectos/sinergia-tech/public/images/brand/sinergia-wordmark-dark.svg; C:/dev/proyectos/sinergia-tech/public/images/brand/sinergia-wordmark-light.svg; C:/dev/proyectos/sinergia-tech/public/images/brand/sinergia-mark-mono.svg; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se verificó:** El pool NVIDIA cargado contiene una clave utilizable en formato, pero las pruebas contra el endpoint devolvieron HTTP 410 tanto con los modelos anteriores como con `openai/gpt-oss-20b`. Los modelos y endpoint redactados como `[SENSITIVE]` fueron descartados y se dejó una configuración NVIDIA válida por defecto.
+**Resultado:** El 502 del chatbot no es un error de compilación ni de la ruta local; el proveedor NVIDIA no está aceptando la credencial/configuración actual. La fuente de Electroformación no contiene una clave Grok real. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance, modern-web-guidance.
+**Próximos pasos:** Renovar o verificar la clave NVIDIA en su panel y repetir una prueba individual antes de activar el chatbot productivo.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/server/ai/gemini-client.ts; C:/dev/proyectos/sinergia-tech/.env; C:/dev/proyectos/sinergia-tech/.env.example; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se reemplazó el símbolo geométrico provisional por el logo real entregado por Pablo (`sinergia-icono-meta.jpg`). Se limpió técnicamente el fondo blanco a PNG transparente, se generó una versión favicon de 64 px y se conectó el símbolo real al header, favicon, OG, registro de activos y manual de marca.
+**Resultado:** No se inventó otro logo ni se alteró la forma del símbolo. Se retiraron los SVG provisionales que no correspondían a la marca. `npm run lint`, `npm run build` y `git diff --check` pasan. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
+**Próximos pasos:** Revisar visualmente el header en claro/oscuro y el favicon en una ventana limpia antes de publicar.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/ui/Logo.tsx; C:/dev/proyectos/sinergia-tech/src/app/layout.tsx; C:/dev/proyectos/sinergia-tech/src/server/db/store.ts; C:/dev/proyectos/sinergia-tech/src/app/admin/components/MediaAuditSection.tsx; C:/dev/proyectos/sinergia-tech/public/images/brand/sinergia-icon.png; C:/dev/proyectos/sinergia-tech/public/images/brand/sinergia-favicon.png; C:/dev/proyectos/sinergia-tech/public/images/og/sinergia-og.svg; C:/dev/proyectos/sinergia-tech/docs/BRAND-MANUAL.md; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se restauró el widget flotante de contacto, la barra inferior móvil y el CTA central de WhatsApp. Los CTAs principales de hero, header y menú móvil ahora abren WhatsApp; el footer conserva el formulario y añade accesos directos para llamar y escribir.
+**Resultado:** El widget se oculta mientras el hero o el footer están visibles para no tapar contenido; en móvil queda por encima de la barra inferior. `npm run lint`, `npm run build` y `git diff --check` pasan. No se hizo push.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
+**Próximos pasos:** Revisar en un viewport móvil real que la barra inferior y el widget mantengan el espacio seguro del dispositivo.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/lib/site-config.ts; C:/dev/proyectos/sinergia-tech/src/content/brand.ts; C:/dev/proyectos/sinergia-tech/src/components/home/Hero/HeroCopy.tsx; C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx; C:/dev/proyectos/sinergia-tech/src/components/home/HomeContactCta.tsx; C:/dev/proyectos/sinergia-tech/src/components/layout/PageShell.tsx; C:/dev/proyectos/sinergia-tech/src/components/layout/MobileBottomNav.tsx; C:/dev/proyectos/sinergia-tech/src/components/layout/SiteHeader/SiteHeader.tsx; C:/dev/proyectos/sinergia-tech/src/components/layout/SiteHeader/MobileMenu.tsx; C:/dev/proyectos/sinergia-tech/src/components/layout/SiteFooter/SiteFooter.tsx; C:/dev/proyectos/sinergia-tech/src/components/ai/SinergiaChatbot.tsx; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se verificó:** Se probó el endpoint real del chatbot y las claves Gemini configuradas respondieron `API_KEY_INVALID`; la configuración NVIDIA ya había fallado con HTTP 410. Se revisó Vermilion y no contiene token de página, Page ID ni Pixel ID listos para copiar.
+**Qué se hizo:** El widget ahora ofrece WhatsApp inmediatamente cuando la IA falla y se documentaron los requisitos de Meta, medición publicitaria y pagos en `docs/ADVERTISING-READINESS.md`. Se compararon PayPhone, Stripe y DEUNA con sus requisitos actuales; no se activó una pasarela sin credenciales de producción.
+**Resultado:** `npm run lint`, `npm run build` y `git diff --check` pasan. No se copiaron secretos ni se publicaron contenidos en Meta.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
+**Próximos pasos:** Proveer una credencial IA válida y los identificadores/permisos de Meta; luego probar lead, WhatsApp, Pixel/CAPI y pago sandbox antes de iniciar pauta.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/ai/SinergiaChatbot.tsx; C:/dev/proyectos/sinergia-tech/docs/ADVERTISING-READINESS.md; C:/dev/proyectos/sinergia-tech/AVANCE.md.

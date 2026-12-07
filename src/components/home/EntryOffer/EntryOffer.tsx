@@ -3,6 +3,7 @@ import { entryOfferContent } from '@/content/pricing';
 import { Container } from '@/components/ui/Container';
 import { LinkButton } from '@/components/ui/Button';
 import { Reveal } from '@/components/motion/Reveal';
+import { SmallCarousel } from '@/components/home/FeaturedProjects/SmallCarousel';
 
 export function EntryOffer() {
   const offer = entryOfferContent;
@@ -11,11 +12,12 @@ export function EntryOffer() {
     <section
       id="oferta-inicial"
       aria-labelledby="titulo-oferta-inicial"
-      className="blueprint-grid border-b border-[var(--border-subtle)] py-20 sm:py-24"
+      className="blueprint-grid border-b border-[var(--border-subtle)] py-14 sm:py-20"
     >
       <Container>
         <Reveal>
-          <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-10">
+          <div className="relative overflow-hidden rounded-2xl border border-[var(--accent-tech)]/45 bg-[linear-gradient(135deg,var(--bg-surface),var(--bg-surface-elevated))] p-6 shadow-[0_22px_70px_-32px_rgba(34,211,238,0.45)] sm:p-10">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl" />
             <div className="grid grid-cols-1 gap-8 border-b border-[var(--border-subtle)] pb-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
                 <p className="font-mono text-xs font-medium text-[var(--accent-energy)]">
@@ -33,7 +35,7 @@ export function EntryOffer() {
               </div>
 
               <div className="flex flex-col items-start lg:col-span-4 lg:items-end">
-                <p className="font-[family-name:var(--font-display)] text-3xl font-bold tabular-nums tracking-tight text-[var(--text-primary)]">
+                <p className="font-[family-name:var(--font-display)] text-4xl font-bold tabular-nums tracking-tight text-[var(--accent-tech)]">
                   {offer.priceLabel}
                 </p>
                 <p className="mt-1.5 text-xs text-[var(--text-muted)] lg:text-right">
@@ -47,6 +49,8 @@ export function EntryOffer() {
                 </div>
               </div>
             </div>
+
+            <SmallCarousel embedded />
 
             <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
               <div>

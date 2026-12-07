@@ -50,7 +50,7 @@ export function ContactSuccess({ result, onReset }: ContactSuccessProps) {
         <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-4 text-xs leading-relaxed text-[var(--text-secondary)]">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-tech)]" aria-hidden="true" />
           <p>
-            Tu consulta quedó guardada en el CRM. La respuesta automática personalizada con IA se activará en cuanto se configure <code className="font-mono">GEMINI_API_KEY</code> en el entorno del servidor.
+            Tu consulta quedó guardada en el CRM. El equipo puede continuar el seguimiento aunque la respuesta automática esté temporalmente fuera de servicio.
           </p>
         </div>
       )}

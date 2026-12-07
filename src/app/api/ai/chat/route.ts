@@ -61,7 +61,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            'El asistente de IA requiere configurar GEMINI_API_KEY en Settings > Secrets.',
+            'El asistente de IA está temporalmente fuera de servicio. Tu consulta puede continuar por el formulario de contacto.',
           code: 'GEMINI_NOT_CONFIGURED',
         },
         { status: 503 }
@@ -70,7 +70,7 @@ export async function POST(request: Request) {
     const rawMsg = err instanceof Error ? err.message : '';
     if (rawMsg.includes('403') || rawMsg.includes('API_KEY_INVALID')) {
       return NextResponse.json(
-        { error: 'Verifica tu GEMINI_API_KEY en Settings > Secrets.' },
+        { error: 'El asistente de IA está temporalmente fuera de servicio. Intenta nuevamente más tarde.' },
         { status: 502 }
       );
     }

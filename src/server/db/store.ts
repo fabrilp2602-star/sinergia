@@ -15,7 +15,7 @@ const DEFAULT_MEDIA_ASSETS: MediaAssetRecord[] = [
     id: 'media-brand-mark',
     title: 'Símbolo geométrico SinergIA Tech',
     type: 'image',
-    url: '/images/brand/sinergia-mark.svg',
+    url: '/images/brand/sinergia-icon.png',
     altText: 'Símbolo institucional de SinergIA Tech',
     brandUnit: 'SinergIA Tech',
     reviewStatus: 'aprobado',

@@ -23,6 +23,10 @@
   --bg-nav-scrolled: rgba(255, 255, 255, 0.96);
   --border-nav-scrolled: rgba(15, 23, 42, 0.14);
   --shadow-nav-scrolled: 0 10px 30px -10px rgba(15, 23, 42, 0.14);
+  --bg-nav: rgba(247, 250, 248, 0.9);
+  --bg-nav-solid: #f7faf8;
+  --border-nav: rgba(15, 23, 42, 0.12);
+  --shadow-nav: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
 
   /* Tipografia modo claro (WCAG AA/AAA) */
   --text-primary: #0f172a;
@@ -77,6 +81,10 @@ html[data-theme="dark"] {
   --bg-nav-scrolled: rgba(13, 21, 38, 0.95);
   --border-nav-scrolled: rgba(56, 189, 248, 0.28);
   --shadow-nav-scrolled: 0 12px 36px -8px rgba(0, 0, 0, 0.72);
+  --bg-nav: rgba(13, 21, 38, 0.88);
+  --bg-nav-solid: #0d1526;
+  --border-nav: rgba(148, 163, 184, 0.2);
+  --shadow-nav: 0 12px 36px -8px rgba(0, 0, 0, 0.72);
 
   /* Tipografia modo oscuro con compensacion optica */
   --text-primary: #f4f7fb;
@@ -241,8 +249,7 @@ div[id] {
 
 header[data-scrolled="true"] {
   background-color: var(--bg-nav-scrolled);
-  border-bottom: 1px solid var(--border-nav-scrolled);
-  box-shadow: var(--shadow-nav-scrolled);
+  border-bottom-color: var(--border-nav-scrolled);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
 }

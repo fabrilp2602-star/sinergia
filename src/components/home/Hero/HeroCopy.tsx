@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react';
 import { brandContent } from '@/content/brand';
 import { LinkButton } from '@/components/ui/Button';
 
@@ -34,11 +34,12 @@ export function HeroCopy() {
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <LinkButton
           href={hero.primaryCta.href}
+          external={hero.primaryCta.href.startsWith('http')}
           size="lg"
           className="w-full sm:w-auto rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 text-slate-950 font-semibold shadow-[0_10px_30px_-8px_rgba(34,211,238,0.5)] hover:brightness-105 hover:text-slate-950 border-0"
         >
           <span>{hero.primaryCta.label}</span>
-          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
         </LinkButton>
         <LinkButton
           href={hero.secondaryCta.href}

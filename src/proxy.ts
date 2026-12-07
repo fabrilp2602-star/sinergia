@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 
-// Public presentation: operational endpoints remain unavailable until backed by
-// persistent storage and production authentication.
+// Keep private operation routes closed, while allowing public contact, AI and
+// payment flows to reach their own validation/rate-limit handlers.
 export function proxy() {
   return new NextResponse('Servicio temporalmente no disponible.', { status: 503 });
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/login', '/pagos/:path*', '/api/admin/:path*', '/api/contact', '/api/ai/:path*', '/api/payments/:path*', '/api/webhooks/:path*'],
+  matcher: ['/admin/:path*', '/login', '/api/admin/:path*', '/api/webhooks/:path*'],
 };

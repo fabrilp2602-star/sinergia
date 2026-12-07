@@ -15,7 +15,8 @@ export const siteConfig = {
    */
   contactChannels: {
     email: null as string | null,
-    phone: null as string | null,
+    phone: '+593 95 883 9655' as string | null,
+    whatsapp: 'https://wa.me/593958839655?text=Hola%20SinergIA%20Tech%2C%20quiero%20consultar%20mi%20proyecto',
     location: null as string | null,
     social: [] as Array<{ label: string; href: string }>,
   },

@@ -9,6 +9,7 @@ import {
   patchPaymentVerify,
   runWhatsAppAiTest,
 } from '@/server/crm/handlers';
+import { hasAiConfiguration } from '@/server/ai/gemini-client';
 import { readDatabase } from '@/server/db/store';
 import { getPaymentGatewaysStatus } from '@/server/payments/providers';
 import { requireAdminAuth } from '@/server/security/auth';
@@ -52,7 +53,7 @@ export async function GET(request: Request) {
     mediaAssets: db.mediaAssets,
     auditLogs: db.auditLogs.slice(0, 80),
     integrations: {
-      geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+      aiConfigured: hasAiConfiguration(),
       whatsappConfigured: Boolean(
         process.env.WHATSAPP_VERIFY_TOKEN?.trim() &&
           process.env.WHATSAPP_APP_SECRET?.trim() &&

@@ -1,7 +1,6 @@
 import { Hero } from '@/components/home/Hero/Hero';
 import { ValueProposition } from '@/components/home/ValueProposition';
 import { CapabilitiesBento } from '@/components/home/CapabilitiesBento/CapabilitiesBento';
-import { SmallCarousel } from '@/components/home/FeaturedProjects/SmallCarousel';
 import { EcosystemMap } from '@/components/home/EcosystemMap/EcosystemMap';
 import { EntryOffer } from '@/components/home/EntryOffer/EntryOffer';
 import { Process } from '@/components/home/Process/Process';
@@ -20,11 +19,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <BrandBand />
       <EntryOffer />
+      <BrandBand />
       <ValueProposition />
       <CapabilitiesBento />
-      <SmallCarousel />
       <EcosystemMap />
       <Process />
       <HomeContactCta />

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { Check, CheckCircle2, Copy, Landmark, Loader2 } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, Copy, Landmark, Loader2, ReceiptText, ShieldCheck } from 'lucide-react';
 import { paymentsContent } from '@/content/payments';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
@@ -87,10 +87,18 @@ export function BankTransferPanel() {
 
   return (
     <section id="transferencia-pichincha" className="scroll-mt-24">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="mb-4 flex items-center gap-3">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-energy)] text-sm font-semibold text-slate-950">1</span>
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-energy)]">Opción recomendada en Ecuador</p>
+          <h2 className="mt-0.5 font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--text-primary)]">Transferencia bancaria</h2>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
         {/* Datos oficiales de la cuenta */}
         <div className="lg:col-span-5">
-          <div className="glass-panel rounded-2xl border border-[var(--border-subtle)] p-6 sm:p-7 dark:border-emerald-400/25">
+          <div className="relative overflow-hidden rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-500/[0.09] via-[var(--bg-surface)] to-[var(--bg-surface)] p-6 shadow-[0_18px_60px_rgba(16,185,129,0.08)] sm:p-7">
+            <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-emerald-400/10 blur-3xl" />
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[var(--accent-energy)]">
                 <Landmark className="h-4 w-4" aria-hidden="true" />
@@ -101,9 +109,9 @@ export function BankTransferPanel() {
               </span>
             </div>
 
-            <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--text-primary)]">
+            <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--text-primary)]">
               {bankTransfer.bankName}
-            </h2>
+            </h3>
 
             <div className="mt-5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4">
               <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
@@ -136,18 +144,19 @@ export function BankTransferPanel() {
               </p>
             </div>
 
-            <ol className="mt-6 space-y-2.5 text-sm text-[var(--text-secondary)]">
+            <ol className="mt-6 space-y-3 text-sm text-[var(--text-secondary)]">
               {bankTransfer.instructions.map((step, index) => (
                 <li key={step} className="flex items-start gap-2.5">
-                  <span className="mt-0.5 font-mono text-xs font-semibold text-[var(--accent-tech)]">
-                    0{index + 1}.
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--accent-tech)]/40 font-mono text-[10px] font-semibold text-[var(--accent-tech)]">
+                    {index + 1}
                   </span>
                   <span>{step}</span>
                 </li>
               ))}
             </ol>
 
-            <p className="mt-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <ShieldCheck className="mr-1.5 inline h-3.5 w-3.5 text-[var(--accent-energy)]" aria-hidden="true" />
               {bankTransfer.holderNote}
             </p>
           </div>
@@ -159,7 +168,7 @@ export function BankTransferPanel() {
             <div
               role="status"
               aria-live="polite"
-              className="glass-panel rounded-2xl border border-[var(--accent-energy)] p-6 sm:p-8"
+              className="relative overflow-hidden rounded-2xl border border-[var(--accent-energy)]/45 bg-gradient-to-br from-emerald-500/10 via-[var(--bg-surface)] to-[var(--bg-surface)] p-6 shadow-[0_18px_60px_rgba(16,185,129,0.08)] sm:p-8"
             >
               <div className="flex items-start gap-3">
                 <CheckCircle2
@@ -167,7 +176,7 @@ export function BankTransferPanel() {
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-mono text-xs font-medium text-[var(--accent-energy)]">
+                  <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[var(--accent-energy)]">
                     Registrado en ERP · Estado: Pendiente de verificación
                   </p>
                   <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--text-primary)]">
@@ -196,14 +205,21 @@ export function BankTransferPanel() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8"
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[0_18px_60px_rgba(15,23,42,0.12)] sm:p-8"
             >
-              <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--text-primary)]">
-                Registrar comprobante de transferencia
-              </h3>
-              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                Al enviarlo, se crea automáticamente una orden en el ERP vinculada a tu ficha del CRM para verificación bancaria.
-              </p>
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-tech-soft)] text-[var(--accent-tech)]">
+                  <ReceiptText className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--text-primary)]">
+                    Envía tu comprobante
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    Lo vincularemos a tu orden para revisión financiera.
+                  </p>
+                </div>
+              </div>
 
               {/* Planes rapidos */}
               <div className="mt-5">
@@ -217,7 +233,7 @@ export function BankTransferPanel() {
                       type="button"
                       onClick={() => selectPlan(plan.id)}
                       className={cn(
-                        'tactile-press rounded-lg border px-3 py-2.5 text-left transition-colors cursor-pointer',
+                        'tactile-press rounded-xl border px-3.5 py-3 text-left transition-all cursor-pointer',
                         selectedPlanId === plan.id
                           ? 'border-[var(--accent-tech)] bg-[var(--accent-tech-soft)]'
                           : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)]'
@@ -333,12 +349,13 @@ export function BankTransferPanel() {
                 </p>
               )}
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
+              <div className="mt-6 flex flex-col-reverse items-stretch justify-between gap-4 border-t border-[var(--border-subtle)] pt-5 sm:flex-row sm:items-center">
                 <p className="text-xs text-[var(--text-muted)]">
                   Estado inicial garantizado: <strong className="text-[var(--text-secondary)]">Pendiente de verificación</strong>
                 </p>
-                <Button type="submit" disabled={submitting}>
+                <Button type="submit" disabled={submitting} className="sm:min-w-[190px]">
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                  {!submitting && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
                   <span>{submitting ? 'Registrando en ERP...' : 'Registrar comprobante'}</span>
                 </Button>
               </div>

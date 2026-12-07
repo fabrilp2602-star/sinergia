@@ -4,18 +4,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 import {
-  Bot,
   Briefcase,
   CreditCard,
   FolderKanban,
+  MessageCircle,
   MessageSquare,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-interface MobileBottomNavProps {
-  chatOpen: boolean;
-  onToggleChat: () => void;
-}
+import { siteConfig } from '@/lib/site-config';
 
 const LEFT_ITEMS = [
   { href: '/servicios', label: 'Servicios', icon: Briefcase },
@@ -27,7 +23,7 @@ const RIGHT_ITEMS = [
   { href: '/contacto', label: 'Contacto', icon: MessageSquare },
 ];
 
-export function MobileBottomNav({ chatOpen, onToggleChat }: MobileBottomNavProps) {
+export function MobileBottomNav() {
   const pathname = usePathname() ?? '/';
 
   const renderTab = (item: { href: string; label: string; icon: typeof Briefcase }) => {
@@ -69,30 +65,22 @@ export function MobileBottomNav({ chatOpen, onToggleChat }: MobileBottomNavProps
         <div className="grid grid-cols-5 items-end">
           {LEFT_ITEMS.map(renderTab)}
 
-          {/* Boton central flotante elevado (Asistente IA 24/7) */}
+          {/* WhatsApp es la acción principal de contacto en móvil. */}
           <div className="flex flex-col items-center justify-end pb-1">
-            <motion.button
-              type="button"
-              onClick={onToggleChat}
+            <motion.a
+              href={siteConfig.contactChannels.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
               whileTap={{ scale: 0.92 }}
-              animate={
-                chatOpen
-                  ? { scale: 1.04 }
-                  : { boxShadow: ['0 0 0 0 rgba(34,211,238,0.45)', '0 0 0 12px rgba(34,211,238,0)', '0 0 0 0 rgba(34,211,238,0)'] }
-              }
-              transition={
-                chatOpen
-                  ? { duration: 0.2 }
-                  : { duration: 2.6, repeat: Infinity, ease: 'easeOut' }
-              }
-              aria-expanded={chatOpen}
-              aria-label={chatOpen ? 'Cerrar opciones de contacto' : 'Abrir opciones de contacto'}
-              className="relative -mt-7 flex h-14 w-14 items-center justify-center rounded-full border-2 border-cyan-300/60 bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 text-slate-950 shadow-[0_8px_24px_rgba(34,211,238,0.45)] cursor-pointer"
+              animate={{ boxShadow: ['0 0 0 0 rgba(34,211,238,0.45)', '0 0 0 12px rgba(34,211,238,0)', '0 0 0 0 rgba(34,211,238,0)'] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeOut' }}
+              aria-label="Abrir WhatsApp de SinergIA Tech"
+              className="relative -mt-7 flex h-14 w-14 items-center justify-center rounded-full border-2 border-cyan-300/60 bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 text-slate-950 shadow-[0_8px_24px_rgba(34,211,238,0.45)]"
             >
-              <Bot className="h-6 w-6 stroke-[2.2]" aria-hidden="true" />
-            </motion.button>
+              <MessageCircle className="h-6 w-6 stroke-[2.2]" aria-hidden="true" />
+            </motion.a>
             <span className="mt-1 font-mono text-[10px] font-semibold tracking-tight text-[var(--accent-tech)] whitespace-nowrap">
-              Ayuda
+              WhatsApp
             </span>
           </div>
 

@@ -6,7 +6,7 @@ import { useAdminData } from './AdminDataContext';
 import { Button } from '@/components/ui/Button';
 
 const ENV_VARS_CHECKLIST = [
-  { name: 'GEMINI_API_KEY', scope: 'Asistente IA (Chatbot, Formulario y WhatsApp)' },
+  { name: 'GEMINI_* / NVIDIA_* / XAI_* / GROK_*', scope: 'Pool de IA para Chatbot, Formulario y WhatsApp' },
   { name: 'ADMIN_PASSCODE', scope: 'Override opcional de contraseña Owner en servidor' },
   { name: 'SESSION_SECRET', scope: 'Firma HMAC-SHA256 de tokens Bearer administrativos' },
   { name: 'PAYPHONE_TOKEN / PAYPHONE_STORE_ID', scope: 'Pasarela tarjetas Ecuador (PayPhone)' },
@@ -20,7 +20,7 @@ const ENV_VARS_CHECKLIST = [
 export function MediaAuditSection() {
   const { data, mutate } = useAdminData();
   const [title, setTitle] = useState('');
-  const [url, setUrl] = useState('/images/brand/sinergia-mark.svg');
+  const [url, setUrl] = useState('/images/brand/sinergia-icon.png');
   const [altText, setAltText] = useState('');
   const [feedback, setFeedback] = useState<string | null>(null);
 

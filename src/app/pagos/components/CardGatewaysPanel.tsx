@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
-import { AlertCircle, ArrowUpRight, CreditCard, Globe2, Loader2, Shield } from 'lucide-react';
+import { AlertCircle, ArrowRight, CheckCircle2, CreditCard, Globe2, Loader2, Shield } from 'lucide-react';
 import { paymentsContent } from '@/content/payments';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
@@ -123,15 +123,17 @@ export function CardGatewaysPanel() {
     'mt-1.5 block w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-tech)] focus:outline-none';
 
   return (
-    <section id="pago-tarjetas" className="scroll-mt-24 pt-12">
-      <div className="mb-6">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
-          Pago con tarjeta de crédito / débito
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          Instalamos los adaptadores oficiales más económicos por región para evitar costos fijos innecesarios y procesar cobros en páginas alojadas certificadas PCI-DSS.
-        </p>
+    <section id="pago-tarjetas" className="scroll-mt-24 pt-16 sm:pt-20">
+      <div className="mb-4 flex items-center gap-3">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-tech)] text-sm font-semibold text-slate-950">2</span>
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-tech)]">Checkout alojado</p>
+          <h2 className="mt-0.5 font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--text-primary)]">Paga con tarjeta</h2>
+        </div>
       </div>
+      <p className="mb-6 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+        Selecciona la opción que corresponde a tu país. La tarjeta se procesa directamente en el sitio seguro del proveedor.
+      </p>
 
       {/* Comparativa interactiva de pasarelas */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -148,7 +150,7 @@ export function CardGatewaysPanel() {
                 setFeedback(null);
               }}
               className={cn(
-                'tactile-press rounded-2xl border p-6 text-left transition-all cursor-pointer',
+                'tactile-press rounded-2xl border p-5 text-left transition-all cursor-pointer sm:p-6',
                 isSelected
                   ? 'glass-panel border-[var(--accent-tech)] shadow-[var(--neon-glow-tech)]'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
@@ -167,7 +169,7 @@ export function CardGatewaysPanel() {
                       : 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300'
                   )}
                 >
-                  {readiness.configured ? 'Activa' : 'Pendiente de credenciales'}
+                  {readiness.configured ? 'Disponible' : 'En preparación'}
                 </span>
               </div>
 
@@ -175,6 +177,10 @@ export function CardGatewaysPanel() {
                 {gw.name}
               </h3>
               <p className="mt-1 font-mono text-xs text-[var(--text-primary)]">{gw.feeSummary}</p>
+              <div className="mt-4 flex items-center gap-1.5 text-xs text-[var(--accent-energy)]">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Checkout externo · sin guardar tarjeta</span>
+              </div>
               <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {gw.rationale}
               </p>
@@ -186,7 +192,7 @@ export function CardGatewaysPanel() {
       {/* Formulario de sesion de checkout */}
       <form
         onSubmit={handleCheckout}
-        className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8"
+        className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[0_18px_60px_rgba(15,23,42,0.12)] sm:p-8"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
           <div>
@@ -209,11 +215,10 @@ export function CardGatewaysPanel() {
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <div>
               <p className="font-medium">
-                Integración instalada y lista para producción (credenciales aún no cargadas).
+                Esta opción todavía no está habilitada para recibir pagos.
               </p>
               <p className="mt-1">
-                Variables requeridas en servidor:{' '}
-                <code className="font-mono">{selectedStatus.missingEnvVars.join(', ')}</code>. Mientras tanto, puedes pagar hoy mismo por{' '}
+                El checkout no se abrirá hasta completar la configuración del proveedor. Mientras tanto, puedes pagar hoy mismo por{' '}
                 <a href="#transferencia-pichincha" className="underline font-medium">
                   transferencia al Banco del Pichincha (cuenta 2204511945)
                 </a>
@@ -225,13 +230,14 @@ export function CardGatewaysPanel() {
 
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="cc-name" className="block text-sm font-medium text-[var(--text-primary)]">
+            <label htmlFor="payment-name" className="block text-sm font-medium text-[var(--text-primary)]">
               Nombre completo *
             </label>
             <input
-              id="cc-name"
+              id="payment-name"
               type="text"
               required
+              autoComplete="name"
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="Tu nombre o empresa"
@@ -239,13 +245,14 @@ export function CardGatewaysPanel() {
             />
           </div>
           <div>
-            <label htmlFor="cc-email" className="block text-sm font-medium text-[var(--text-primary)]">
+            <label htmlFor="payment-email" className="block text-sm font-medium text-[var(--text-primary)]">
               Correo para recibo *
             </label>
             <input
-              id="cc-email"
+              id="payment-email"
               type="email"
               required
+              autoComplete="email"
               value={customerEmail}
               onChange={(e) => setCustomerEmail(e.target.value)}
               placeholder="nombre@empresa.com"
@@ -256,29 +263,31 @@ export function CardGatewaysPanel() {
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="sm:col-span-2">
-            <label htmlFor="cc-concept" className="block text-sm font-medium text-[var(--text-primary)]">
+            <label htmlFor="payment-concept" className="block text-sm font-medium text-[var(--text-primary)]">
               Concepto del pago *
             </label>
             <input
-              id="cc-concept"
+              id="payment-concept"
               type="text"
               required
+              autoComplete="off"
               value={concept}
               onChange={(e) => setConcept(e.target.value)}
               className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="cc-amount" className="block text-sm font-medium text-[var(--text-primary)]">
+            <label htmlFor="payment-amount" className="block text-sm font-medium text-[var(--text-primary)]">
               Monto (USD) *
             </label>
             <input
-              id="cc-amount"
+              id="payment-amount"
               type="number"
               min="1"
               max="100000"
               step="0.01"
               required
+              autoComplete="transaction-amount"
               value={amountUsd}
               onChange={(e) => setAmountUsd(e.target.value)}
               className={inputClass}
@@ -300,12 +309,15 @@ export function CardGatewaysPanel() {
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-[var(--border-subtle)] pt-5">
+        <div className="mt-6 flex flex-col items-stretch justify-end gap-3 border-t border-[var(--border-subtle)] pt-5 sm:flex-row sm:items-center">
+          <p className="mr-auto text-xs text-[var(--text-muted)]">
+            Serás redirigido al checkout seguro de {provider === 'payphone' ? 'PayPhone' : 'Stripe'}.
+          </p>
           <Button type="submit" disabled={loading}>
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             ) : (
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             )}
             <span>
               {loading
