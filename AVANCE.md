@@ -220,3 +220,10 @@
 **Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
 **Próximos pasos:** Configurar `APP_URL=https://sinergia.ing` también en las variables de producción y rotar la clave Gemini expuesta en una captura.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\app\api\payments\checkout\route.ts.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se actualizaron en Vercel Production las variables `GEMINI_API_KEY` y `APP_URL=https://sinergia.ing`, y se redeployó el proyecto.
+**Resultado:** El deployment de producción quedó READY y `https://sinergia.ing/api/health` responde correctamente con `ok:true`. NVIDIA no se configuró porque devolvió HTTP 410 y Grok no tenía una clave funcional disponible.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
+**Próximos pasos:** Revocar y rotar cualquier clave Gemini expuesta en capturas; migrar los leads desde `.data` a persistencia durable antes de iniciar campañas publicitarias.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\AVANCE.md; variables de entorno Production en Vercel (sin secretos en Git).
