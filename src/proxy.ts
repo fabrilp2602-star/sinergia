@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 
-// Keep private operation routes closed, while allowing public contact, AI and
-// payment flows to reach their own validation/rate-limit handlers.
+// Let private pages and API handlers perform their own authentication. The
+// previous placeholder returned 503 for every matched route, making /admin,
+// /login and all admin/webhook endpoints unreachable in production.
 export function proxy() {
-  return new NextResponse('Servicio temporalmente no disponible.', { status: 503 });
+  return NextResponse.next();
 }
 
 export const config = {

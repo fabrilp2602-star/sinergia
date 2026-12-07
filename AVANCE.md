@@ -227,3 +227,10 @@
 **Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
 **Próximos pasos:** Revocar y rotar cualquier clave Gemini expuesta en capturas; migrar los leads desde `.data` a persistencia durable antes de iniciar campañas publicitarias.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\AVANCE.md; variables de entorno Production en Vercel (sin secretos en Git).
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se corrigió `src/proxy.ts`, que devolvía 503 para todas las rutas privadas y hacía inaccesibles `/login`, `/admin` y sus APIs. Se publicó la corrección en producción.
+**Resultado:** `/login` y `/admin` cargan; `/api/admin/crm` responde 401 sin sesión, como corresponde. Vercel contiene las variables administrativas, pero sus valores actuales son placeholders vacíos (`""`) y por eso `ADMIN_PASSCODE` todavía no activa el acceso.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Definir una contraseña administrativa real y completar las credenciales/IDs de Meta y TikTok antes de integrar sus eventos y campañas.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\proxy.ts; C:\dev\proyectos\sinergia-tech\AVANCE.md; deployment Production en Vercel.
