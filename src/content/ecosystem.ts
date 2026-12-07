@@ -124,18 +124,6 @@ export const ecosystemEntries: EcosystemEntry[] = [
     displayOnHome: true,
   },
   {
-    id: 'smileglow',
-    name: 'SmileGlow',
-    description:
-      'Proyecto relacionado con identidad propia y operación independiente en su dominio dedicado.',
-    category: 'Proyectos y aliados',
-    relationship: 'partner',
-    status: 'partner',
-    label: 'Proyecto relacionado · Sitio externo',
-    href: 'https://smileglo.sinergia.ing',
-    displayOnHome: true,
-  },
-  {
     id: 'nexo-talento',
     name: 'Nexo Talento',
     description:

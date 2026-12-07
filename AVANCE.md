@@ -186,3 +186,9 @@
 **Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
 **Próximos pasos:** Proveer una credencial IA válida y los identificadores/permisos de Meta; luego probar lead, WhatsApp, Pixel/CAPI y pago sandbox antes de iniciar pauta.
 **Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/ai/SinergiaChatbot.tsx; C:/dev/proyectos/sinergia-tech/docs/ADVERTISING-READINESS.md; C:/dev/proyectos/sinergia-tech/AVANCE.md.
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se retiró el botón de WhatsApp del header y menú móvil, se ocultó el widget flotante en celulares para dejar la barra inferior como único acceso principal, y se eliminó SmileGlow del ecosistema visible.
+**Resultado:** El catálogo de proyectos ahora muestra capturas reales de EnergyEngine, Electroformación, Vermilion y Nexo Talento, incluyendo vistas móviles cuando existen. Lint y build pasan correctamente.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Verificar en navegador los breakpoints finales y conectar credenciales reales de IA/Meta por separado.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\layout\SiteHeader\SiteHeader.tsx, C:\dev\proyectos\sinergia-tech\src\components\layout\SiteHeader\MobileMenu.tsx, C:\dev\proyectos\sinergia-tech\src\components\ai\SinergiaChatbot.tsx, C:\dev\proyectos\sinergia-tech\src\components\home\BrandBand.tsx, C:\dev\proyectos\sinergia-tech\src\content\ecosystem.ts, C:\dev\proyectos\sinergia-tech\src\content\projects.ts, C:\dev\proyectos\sinergia-tech\src\app\proyectos\components\ProjectCard.tsx, C:\dev\proyectos\sinergia-tech\src\components\home\FeaturedProjects\FeaturedProjects.tsx.

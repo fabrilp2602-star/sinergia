@@ -4,7 +4,6 @@ const brands = [
   { name: 'Nexo Talento', image: '/images/ecosystem/nexotalento.png', href: 'https://www.nexotalento.com', style: 'nexo' },
   { name: 'Modulares GM', image: '/images/ecosystem/modulares.png', href: 'https://www.modularesgm.com', style: 'modulares' },
   { name: 'Vermilion', image: '/images/ecosystem/vermilion.png', href: 'https://vermilionroutes.com', style: 'vermilion' },
-  { name: 'SmileGlow', image: '/images/ecosystem/smileglow.webp', href: 'https://smileglo.sinergia.ing', style: 'smile' },
 ];
 
 export function BrandBand() {
@@ -22,7 +21,6 @@ export function BrandBand() {
                     <img src={brand.image} alt="" loading="lazy" />
                     {brand.style === 'nexo' ? <span><strong>NEXO</strong> <b>TALENTO</b><small>Contactamos talento con oportunidades</small></span> :
                       brand.style === 'modulares' ? <span>MODULARES GM<small>Diseño · Construcción · Mobiliario</small></span> :
-                      brand.style === 'smile' ? <span>smileglow<small>LABORATORIO DENTAL</small></span> :
                       brand.style === 'electro' ? <span>ELECTRO <b>FORMACIÓN</b></span> :
                       brand.style === 'energy' ? <span>EnergyEngine</span> : null}
                   </a>

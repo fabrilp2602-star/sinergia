@@ -7,11 +7,9 @@ import { Menu } from 'lucide-react';
 import { primaryNavigation } from '@/content/navigation';
 import { Container } from '@/components/ui/Container';
 import { Logo } from '@/components/ui/Logo';
-import { LinkButton } from '@/components/ui/Button';
 import { ThemeToggle } from './ThemeToggle';
 import { MobileMenu } from './MobileMenu';
 import { cn } from '@/lib/utils';
-import { siteConfig } from '@/lib/site-config';
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -139,14 +137,6 @@ export function SiteHeader() {
             <ThemeToggle
               className={darkHero ? 'border-white/15 bg-white/10 text-white hover:border-white/25 hover:bg-white/15' : undefined}
             />
-            <LinkButton
-              href={siteConfig.contactChannels.whatsapp}
-              external
-              size="sm"
-              className="hidden md:inline-flex"
-            >
-              <span className="lg:hidden">WhatsApp</span><span className="hidden lg:inline">Escríbenos por WhatsApp</span>
-            </LinkButton>
             <button
               type="button"
               onClick={() => setMobileOpen(true)}

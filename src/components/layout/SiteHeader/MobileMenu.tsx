@@ -4,11 +4,9 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { primaryNavigation } from '@/content/navigation';
-import { LinkButton } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
 import { ThemeToggle } from './ThemeToggle';
 import { cn } from '@/lib/utils';
-import { siteConfig } from '@/lib/site-config';
 
 interface MobileMenuProps {
   open: boolean;
@@ -101,9 +99,6 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
 
         <div className="mt-auto flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-6">
           <ThemeToggle showLabel className="w-full justify-start px-3" />
-          <LinkButton href={siteConfig.contactChannels.whatsapp} external onClick={onClose} className="w-full">
-            Escribir por WhatsApp
-          </LinkButton>
         </div>
       </div>
     </div>

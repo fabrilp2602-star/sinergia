@@ -149,7 +149,7 @@ export function SinergiaChatbot({
   };
 
   return (
-    <div className={cn('fixed right-4 bottom-24 z-50 transition-all duration-300 md:right-6 md:bottom-6', contactZoneBlocked && 'pointer-events-none translate-y-4 opacity-0')}>
+    <div className={cn('hidden md:block fixed right-6 bottom-6 z-50 transition-all duration-300', contactZoneBlocked && 'pointer-events-none translate-y-4 opacity-0')}>
       {open && (
         <div
           role="dialog"
