@@ -213,3 +213,10 @@
 **Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
 **Próximos pasos:** Configurar una base persistente para reemplazar el almacenamiento local `.data` antes de invertir en campañas de conversión.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\analytics\GoogleTagManager.tsx, C:\dev\proyectos\sinergia-tech\src\components\analytics\ConversionTracking.tsx.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se confirmó que el dominio oficial es `https://sinergia.ing/`, se corrigió `APP_URL` local y el checkout de pagos dejó de usar `http://localhost:3000` como fallback.
+**Resultado:** Lint, build y diff check pasan; los retornos de pago usan el dominio oficial cuando la variable de entorno no está disponible.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Configurar `APP_URL=https://sinergia.ing` también en las variables de producción y rotar la clave Gemini expuesta en una captura.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\app\api\payments\checkout\route.ts.

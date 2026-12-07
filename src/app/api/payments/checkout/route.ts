@@ -6,6 +6,7 @@ import {
   createStripeCheckout,
 } from '@/server/payments/providers';
 import { checkRateLimit, getClientIp } from '@/server/security/rate-limit';
+import { siteConfig } from '@/lib/site-config';
 import type { OrderRecord, PaymentRecord } from '@/types/platform';
 
 interface CheckoutPayload {
@@ -72,7 +73,7 @@ export async function POST(request: Request) {
     .toUpperCase()}`;
 
   const originUrl =
-    process.env.APP_URL?.trim().replace(/\/$/, '') || 'http://localhost:3000';
+    process.env.APP_URL?.trim().replace(/\/$/, '') || siteConfig.baseUrl;
 
   const result =
     provider === 'payphone'
