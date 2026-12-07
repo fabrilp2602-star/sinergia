@@ -199,3 +199,10 @@
 **Skills usadas/modificadas:** registrar-avance, modularidad-archivos.
 **Próximos pasos:** Confirmar visualmente el carrusel en el navegador y continuar con la preparación de publicidad cuando IA, Meta y pagos tengan credenciales operativas.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\home\FeaturedProjects\SmallCarousel.tsx, C:\dev\proyectos\sinergia-tech\src\app\proyectos\components\ProjectCard.tsx.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se validaron los proveedores disponibles sin exponer claves; Gemini `GEMINI_API_KEY` de Vermilion respondió HTTP 200 y quedó conectado en el `.env` local de SinergIA. Se quitó la mención pública de CRM del widget y se añadió Google Tag Manager `GTM-538C29RD` con eventos de WhatsApp, llamadas, formulario y pagos.
+**Resultado:** El endpoint local `/api/ai/chat` respondió correctamente con una respuesta real sobre la oferta USD 50. Los leads y conversaciones se almacenan actualmente en `.data/sinergia-platform.json`; el archivo local contiene 1 lead y no es persistencia durable para Vercel.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Migrar leads a una base persistente antes de invertir en publicidad y configurar el mismo secreto válido en el entorno de producción, sin subirlo al repositorio.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\ai\SinergiaChatbot.tsx, C:\dev\proyectos\sinergia-tech\src\components\home\Hero\HeroCopy.tsx, C:\dev\proyectos\sinergia-tech\src\components\analytics\GoogleTagManager.tsx, C:\dev\proyectos\sinergia-tech\src\components\analytics\ConversionTracking.tsx, C:\dev\proyectos\sinergia-tech\src\app\layout.tsx.

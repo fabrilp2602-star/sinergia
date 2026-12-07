@@ -7,7 +7,7 @@ import { LinkButton } from '@/components/ui/Button';
 
 const HERO_HIGHLIGHTS = [
   'Web, software a medida y automatización en una sola arquitectura',
-  'Atención inteligente 24/7 con IA conectada a CRM y WhatsApp',
+  'Atención inteligente 24/7 con IA conectada a WhatsApp',
   'Pagos en Ecuador (Banco Pichincha / PayPhone) e internacionales (Stripe)',
 ];
 

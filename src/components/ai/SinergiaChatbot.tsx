@@ -167,7 +167,7 @@ export function SinergiaChatbot({
                   Asistente SinergIA Tech
                 </p>
                 <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                  Atención IA · Conectado a CRM
+                  Atención IA · Respuesta inmediata
                 </p>
               </div>
             </div>
@@ -176,8 +176,8 @@ export function SinergiaChatbot({
               <button
                 type="button"
                 onClick={() => setShowLeadDrawer((v) => !v)}
-                aria-label="Dejar mis datos en el CRM"
-                title="Dejar mis datos para seguimiento"
+                aria-label="Dejar mis datos para recibir seguimiento"
+                title="Dejar mis datos para recibir seguimiento"
                 className={cn(
                   'tactile-press inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs transition-colors cursor-pointer',
                   showLeadDrawer || linkedLeadId
@@ -198,13 +198,13 @@ export function SinergiaChatbot({
             </div>
           </div>
 
-          {/* Captura opcional de datos CRM */}
+          {/* Captura opcional de datos para seguimiento */}
           {showLeadDrawer && (
             <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] px-4 py-3 text-xs">
               <p className="font-medium text-[var(--text-primary)]">
                 {linkedLeadId
-                  ? `Tus datos quedaron vinculados al CRM (${linkedLeadId}).`
-                  : 'Deja tu nombre y correo/WhatsApp para que tu siguiente mensaje quede en el CRM:'}
+                  ? 'Tus datos quedaron registrados. Te contactaremos para dar seguimiento.'
+                  : 'Deja tu nombre y correo/WhatsApp para recibir seguimiento:'}
               </p>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <input
