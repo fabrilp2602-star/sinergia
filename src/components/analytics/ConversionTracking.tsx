@@ -5,12 +5,14 @@ import { useEffect } from 'react';
 declare global {
   interface Window {
     dataLayer?: Array<Record<string, unknown>>;
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
 function pushEvent(event: string, details: Record<string, unknown> = {}) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...details });
+  window.gtag?.('event', event, details);
 }
 
 export function ConversionTracking() {
@@ -28,15 +30,16 @@ export function ConversionTracking() {
       } else if (href.startsWith('/contacto')) {
         pushEvent('contact_form_start', { link_url: href });
       } else if (href.startsWith('/pagos')) {
-        pushEvent('payment_intent', { link_url: href });
+        pushEvent('begin_checkout', { link_url: href });
       }
     };
 
     const handleSubmit = (event: SubmitEvent) => {
       const form = event.target as HTMLFormElement | null;
       if (!form) return;
-      pushEvent('form_submit', {
+      pushEvent('generate_lead', {
         form_id: form.id || form.getAttribute('name') || 'formulario',
+        method: 'formulario_web',
       });
     };
 

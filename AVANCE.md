@@ -206,3 +206,10 @@
 **Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
 **Próximos pasos:** Migrar leads a una base persistente antes de invertir en publicidad y configurar el mismo secreto válido en el entorno de producción, sin subirlo al repositorio.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\ai\SinergiaChatbot.tsx, C:\dev\proyectos\sinergia-tech\src\components\home\Hero\HeroCopy.tsx, C:\dev\proyectos\sinergia-tech\src\components\analytics\GoogleTagManager.tsx, C:\dev\proyectos\sinergia-tech\src\components\analytics\ConversionTracking.tsx, C:\dev\proyectos\sinergia-tech\src\app\layout.tsx.
+
+## [2026-12-07] - SinergIA Tech - Codex
+**Qué se hizo:** Se conectó también el flujo directo de GA4 `G-NF720G6B0D` junto al contenedor GTM `GTM-538C29RD`, con eventos `contact_whatsapp`, `contact_call`, `contact_form_start`, `generate_lead` y `begin_checkout`.
+**Resultado:** La medición queda separada del CRM: GA4/GTM mide conversiones y el CRM conserva el seguimiento de leads. Lint, build y diff check pasan.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Configurar una base persistente para reemplazar el almacenamiento local `.data` antes de invertir en campañas de conversión.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\analytics\GoogleTagManager.tsx, C:\dev\proyectos\sinergia-tech\src\components\analytics\ConversionTracking.tsx.
