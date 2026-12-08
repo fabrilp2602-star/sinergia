@@ -2,7 +2,7 @@
 
 ## Resumen
 
-La homepage se sirve y tiene metadatos básicos, pero no hay datos suficientes para afirmar cuántas visitas recibe: falta acceso a la propiedad correcta de Analytics y Search Console. Encontré un problema concreto de consentimiento: Google Analytics y Tag Manager se descargaban antes de la decisión, y los eventos se añadían a `dataLayer` incluso tras rechazar. Eso ya quedó corregido localmente. La captura comercial sigue bloqueada por falta de destino duradero del CRM en producción.
+La homepage se sirve y tiene metadatos básicos. Consulté la propiedad GA4 correcta: el flujo web de SinergIA Tech indica que no recibió datos, y la interfaz reporta cero datos en las últimas 48 horas. Esto detecta un fallo de medición, pero no prueba que el sitio tenga cero visitas. Search Console sigue pendiente. Encontré un problema concreto de consentimiento: Google Analytics y Tag Manager se descargaban antes de la decisión, y los eventos se añadían a `dataLayer` incluso tras rechazar. Eso ya quedó corregido localmente. La captura comercial sigue bloqueada por falta de destino duradero del CRM en producción.
 
 ## Hallazgos y cambios aplicados
 
@@ -11,8 +11,8 @@ La homepage se sirve y tiene metadatos básicos, pero no hay datos suficientes p
 - **Datos estructurados — corregido localmente:** eliminé `LocalBusiness` porque no tenemos dirección ni una base verificada para presentar a SinergIA como establecimiento local. Se mantienen `Organization`, `WebSite` y `Service`. La imagen OG configurada existe en `public/images/og/sinergia-og.png`.
 - **Estado de CRM — corregido localmente:** `contactBackendConnected` se marcaba `true` pese a que en Vercel no está configurado un destino persistente confirmado. Ahora es `false`, de acuerdo con el estado operativo documentado.
 - **Búsqueda e IA:** hay título, descripción, canonical, Open Graph, Twitter, `robots.txt`, sitemap y marcado estructurado. No hay idiomas alternativos, `hreflang` ni blog; `/blog` devuelve 404. No hay testimonios públicos verificados. No publicaré felicitaciones inventadas como reseñas: se pueden sustituir por casos de trabajo identificados como tales hasta tener citas reales y permiso.
-- **Visitas cero:** no comprobable con los accesos actuales. El GA/GTM instalado usa propiedades fijas, pero no tenemos acceso validado a sus informes ni a Search Console. Una página indexable y un `sitemap.xml` no garantizan visitas ni indexación. Para separar indexación, impresiones, clics y visitas hacen falta las cuentas Google correctas y revisión de Search Console/Analytics.
-- **Google Business Profile:** no se creó. Google solo admite negocios que atienden cara a cara o visitan clientes; faltan elegibilidad, ciudades/horario/categoría confirmados y el correo Google correcto. La cuenta conectada previamente era la de Modulares y no se usó. No se inventó una dirección ni se abrió una ficha en esa cuenta.
+- **Visitas y Analytics:** confirmé que el usuario del navegador es `pablofgarciaf@gmail.com` y el flujo GA4 corresponde a SinergIA Tech (`https://sinergia.ing`, ID de medición `G-NF720G6B0D`). La interfaz muestra “No se han recibido datos durante las últimas 48 horas” y “No se ha recibido ningún dato”. Debe verificarse la etiqueta en producción una vez desplegado el cambio y con aceptación de cookies; los datos actuales no permiten estimar usuarios reales ni indexación.
+- **Google Business Profile:** se confirmó atención presencial/visitas en Quito, todos los días de 10:00 a 20:00 con cita previa, más atención en línea 24/7. La cuenta de navegador es la correcta (`pablofgarciaf@gmail.com`) y quedaron preparados el nombre `SinergIA Tech` y la categoría `Empresa de software`. No se continuó porque el siguiente botón indica que confirma la aceptación de los Términos del Servicio de Google. Requiere aprobación expresa de Pablo en el momento de aceptar. Se configuraría como negocio de área de servicio sin publicar domicilio privado.
 
 ## Concepto de demo IA
 
@@ -33,4 +33,4 @@ La referencia `runonweb.ai` ofrece módulos de IA que corren en el navegador, in
 - `npm run build`: correcto.
 - Playwright local: banner visible en el borde inferior en desktop y móvil; no carga sobre el texto del hero como tarjeta flotante. No se observó solicitud a Google/Meta/TikTok antes de aceptar.
 - No se aceptaron cookies para evitar consentir en nombre del usuario.
-- Alcance no verificado: acceso a Google Analytics/Search Console, datos reales de tráfico, envío real de correo, destino CRM de producción, elegibilidad final de ficha Google y rendimiento del OCR en equipos de clientes.
+- Alcance no verificado: Search Console/indexación, dato real de tráfico independiente de GA4, envío real de correo, destino CRM de producción, verificación final de ficha Google y rendimiento del OCR en equipos de clientes.

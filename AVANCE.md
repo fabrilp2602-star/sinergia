@@ -275,3 +275,10 @@
 **Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance, modern-web-guidance.
 **Próximos pasos:** Conectar Google correcto, verificar Analytics/Search Console, confirmar elegibilidad/datos para Perfil de Negocio y conectar CRM a un almacenamiento duradero antes de pautar.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\analytics\ConsentBanner.tsx; C:\dev\proyectos\sinergia-tech\src\components\analytics\GoogleTagManager.tsx; C:\dev\proyectos\sinergia-tech\src\lib\analytics.ts; C:\dev\proyectos\sinergia-tech\src\lib\submit-lead.ts; C:\dev\proyectos\sinergia-tech\src\server\leads\forward.ts; C:\dev\proyectos\sinergia-tech\src\app\api\contact\route.ts; C:\dev\proyectos\sinergia-tech\src\app\privacidad\page.tsx; C:\dev\proyectos\sinergia-tech\src\app\sitemap.ts; C:\dev\proyectos\sinergia-tech\src\components\seo\StructuredData.tsx; C:\dev\proyectos\sinergia-tech\src\lib\site-config.ts; C:\dev\proyectos\sinergia-tech\docs\AUDITORIA_SEO_CAPTACION_2026-12-08.md; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-08] - SinergIA Tech - Codex
+**Qué se hizo:** Se comprobó en la cuenta Google correcta el flujo GA4 de SinergIA Tech y se prepararon nombre/categoría para su Perfil de Negocio, respetando el paso de aceptación de términos.
+**Resultado:** GA4 indica que el flujo no ha recibido datos, incluyendo las últimas 48 horas; no equivale a prueba de cero visitas. Quito, todos los días de 10:00 a 20:00 con cita previa y atención online 24/7 quedaron confirmados. El Perfil Google no se envió porque “Siguiente” implica aceptar sus términos y requiere autorización expresa en ese momento.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance, computer-use, built-in-browser.
+**Próximos pasos:** Esperar autorización expresa para aceptar los términos de Google y continuar la ficha; conectar Search Console; revisar datos GA4 después del deploy.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\docs\AUDITORIA_SEO_CAPTACION_2026-12-08.md; C:\dev\proyectos\sinergia-tech\AVANCE.md.
