@@ -7,7 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/servicios',
     '/proyectos',
-    '/pagos',
     '/nosotros',
     '/contacto',
     '/privacidad',

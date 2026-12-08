@@ -13,13 +13,12 @@ export function StructuredData() {
       knowsAbout: ['Desarrollo web', 'Software a medida', 'Automatización', 'Inteligencia artificial aplicada'],
     },
     {
-      '@type': 'LocalBusiness',
-      '@id': `${siteConfig.baseUrl}/#local-business`,
+      '@type': 'WebSite',
+      '@id': `${siteConfig.baseUrl}/#website`,
       name: siteConfig.brandName,
       url: siteConfig.baseUrl,
-      telephone: siteConfig.contactChannels.phone,
-      areaServed: 'Ecuador',
-      parentOrganization: { '@id': `${siteConfig.baseUrl}/#organization` },
+      inLanguage: 'es-EC',
+      publisher: { '@id': `${siteConfig.baseUrl}/#organization` },
     },
     {
       '@type': 'Service',

@@ -25,6 +25,7 @@ export async function POST(request: Request) {
     fbp?: unknown;
     fbc?: unknown;
     source?: unknown;
+    marketingConsent?: unknown;
   };
   try {
     body = (await request.json()) as typeof body;
@@ -162,6 +163,7 @@ export async function POST(request: Request) {
       createdAt: now,
     },
     {
+      marketingConsent: body.marketingConsent === true,
       eventId: safeString(body.eventId, 80),
       eventSourceUrl: safeString(body.eventSourceUrl, 300),
       fbp: safeString(body.fbp, 200),

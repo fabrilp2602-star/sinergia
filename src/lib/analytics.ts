@@ -7,7 +7,7 @@ type MetaStandardEvent = 'Lead' | 'Contact' | 'InitiateCheckout' | 'ViewContent'
 
 declare global {
   interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
+    dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
     ttq?: { track?: (event: string, details?: Record<string, unknown>) => void };
@@ -39,6 +39,11 @@ export function trackEvent(
   options: { meta?: MetaStandardEvent; eventId?: string } = {}
 ) {
   if (typeof window === 'undefined') return;
+  try {
+    if (window.localStorage.getItem('sinergia-consent') !== 'granted') return;
+  } catch {
+    return;
+  }
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...details, ...(options.eventId ? { event_id: options.eventId } : {}) });
   window.gtag?.('event', event, details);

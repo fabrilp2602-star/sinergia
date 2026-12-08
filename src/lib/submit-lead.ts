@@ -19,12 +19,19 @@ export async function submitLead(
   source: 'contacto' | 'inicio' | 'oferta'
 ): Promise<{ ok: boolean; status: number; data: LeadSubmitResponse }> {
   const eventId = newEventId('lead');
+  let marketingConsent = false;
+  try {
+    marketingConsent = window.localStorage.getItem('sinergia-consent') === 'granted';
+  } catch {
+    // Si el navegador bloquea almacenamiento, se mantiene el envío sin marketing opcional.
+  }
   const res = await fetch('/api/contact', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       ...values,
       source,
+      marketingConsent,
       eventId,
       eventSourceUrl: window.location.href,
       ...getMetaCookies(),

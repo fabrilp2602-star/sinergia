@@ -20,6 +20,7 @@ export interface ForwardableLead {
 }
 
 export interface LeadRequestContext {
+  marketingConsent?: boolean;
   eventId?: string;
   eventSourceUrl?: string;
   clientIp?: string;
@@ -72,6 +73,7 @@ async function sendToMetaCapi(
   lead: ForwardableLead,
   context: LeadRequestContext
 ): Promise<ForwardResult['metaCapi']> {
+  if (!context.marketingConsent) return 'skipped';
   const pixelId = process.env.META_PIXEL_ID || process.env.NEXT_PUBLIC_META_PIXEL_ID;
   const token = process.env.META_CAPI_TOKEN;
   if (!pixelId || !token) return 'skipped';

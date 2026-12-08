@@ -45,7 +45,7 @@ export default function PrivacidadPage() {
               3. Medición y tecnologías
             </h2>
             <p className="mt-2.5">
-              El sitio guarda tu preferencia de tema y tu decisión sobre cookies. Si aceptas las cookies, usamos Google Analytics y el píxel de Meta (Facebook e Instagram) para medir visitas y la efectividad de nuestros anuncios; si las rechazas, no se activan. Cuando envías un formulario, podemos compartir con Meta un identificador cifrado de tu correo o teléfono para medir esa conversión; nunca el contenido de tu mensaje. Puedes cambiar tu decisión borrando los datos del sitio en tu navegador.
+              El sitio guarda tu preferencia de tema y tu decisión sobre cookies. Google Analytics, Google Tag Manager y el píxel de Meta se cargan únicamente si aceptas las cookies opcionales; si las rechazas, no se cargan. Si aceptas y envías un formulario, el servidor puede enviar a Meta identificadores cifrados de contacto para medir esa conversión cuando la integración está configurada; no envía el contenido del mensaje. Puedes cambiar tu decisión borrando los datos del sitio en tu navegador.
             </p>
           </section>
 

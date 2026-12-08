@@ -22,7 +22,7 @@ export const siteConfig = {
   },
   /**
    * Estado actual del formulario de contacto.
-   * Conectado a /api/contact con persistencia CRM y triaje IA server-side.
+   * La API de contacto aún no tiene persistencia duradera confirmada en producción.
    */
-  contactBackendConnected: true,
+  contactBackendConnected: false,
 } as const;

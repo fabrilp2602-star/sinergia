@@ -53,6 +53,7 @@ function applyConsent(value: ConsentValue, pixelId?: string) {
     analytics_storage: value,
   });
   if (value === 'granted' && pixelId) loadMetaPixel(pixelId);
+  window.dispatchEvent(new Event('sinergia-consent-change'));
 }
 
 interface ConsentBannerProps {
@@ -88,34 +89,35 @@ export function ConsentBanner({ metaPixelId }: ConsentBannerProps) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          role="dialog"
-          aria-live="polite"
+          role="region"
           aria-label="Preferencias de cookies"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-x-3 bottom-24 z-[60] mx-auto max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-4 shadow-2xl shadow-black/30 backdrop-blur md:bottom-28 md:left-auto md:right-6 md:mx-0 md:max-w-sm"
+          className="fixed inset-x-0 bottom-0 z-[60] border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[0_-12px_40px_rgba(0,0,0,0.18)]"
         >
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-            Usamos cookies para medir visitas y mejorar nuestros anuncios. Puedes aceptarlas o rechazarlas; el sitio funciona igual.{' '}
-            <Link href="/privacidad" className="underline hover:text-[var(--text-primary)]">Más información</Link>
-          </p>
-          <div className="mt-3 flex gap-2">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-2 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-8 md:py-3">
+            <p className="max-w-3xl text-xs leading-snug text-[var(--text-secondary)] sm:text-sm">
+              Usamos cookies opcionales para medir visitas y anuncios. Puedes rechazarlas; el sitio seguirá funcionando.{' '}
+              <Link href="/privacidad" className="font-medium underline underline-offset-2 hover:text-[var(--text-primary)]">Privacidad</Link>
+            </p>
+            <div className="grid grid-cols-2 gap-2 md:w-auto md:min-w-[19rem]">
             <button
               type="button"
               onClick={() => decide('granted')}
-              className="min-h-11 flex-1 rounded-full bg-[var(--accent-tech)] px-4 text-sm font-semibold text-[#04121a] transition-opacity hover:opacity-90"
+              className="min-h-11 rounded-full bg-[var(--accent-tech)] px-4 text-sm font-semibold text-[#04121a] transition-opacity hover:opacity-90"
             >
               Aceptar
             </button>
             <button
               type="button"
               onClick={() => decide('denied')}
-              className="min-h-11 flex-1 rounded-full border border-[var(--border-subtle)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-canvas)]"
+              className="min-h-11 rounded-full border border-[var(--border-subtle)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-canvas)]"
             >
               Rechazar
             </button>
+            </div>
           </div>
         </motion.div>
       )}
