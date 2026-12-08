@@ -7,7 +7,9 @@ import { createPageMetadata } from '@/lib/metadata';
 import { Container } from '@/components/ui/Container';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { LinkButton } from '@/components/ui/Button';
+import Image from 'next/image';
 import { ProjectVisualBlueprint } from '@/components/home/FeaturedProjects/ProjectVisualBlueprint';
+import { projectImages } from '../components/ProjectCard';
 import { isSafeExternalUrl } from '@/lib/utils';
 
 interface ProjectDetailPageProps {
@@ -36,7 +38,7 @@ export async function generateMetadata({
   }
 
   return createPageMetadata({
-    title: project.name,
+    title: `Caso ${project.name}: ${project.category.toLowerCase()}`,
     description: project.summary,
     path: `/proyectos/${project.slug}`,
   });
@@ -84,7 +86,27 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         </header>
 
         <div className="mt-8">
-          <ProjectVisualBlueprint variant={project.previewVariant} title={project.name} />
+          {projectImages[project.slug] ? (
+            <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-2xl shadow-black/30">
+              <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] px-4 py-2.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" aria-hidden="true" />
+              </div>
+              <div className="relative aspect-[16/10]">
+                <Image
+                  src={projectImages[project.slug]}
+                  alt={`Sitio de ${project.name} desarrollado por SinergIA Tech`}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 960px, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
+          ) : (
+            <ProjectVisualBlueprint variant={project.previewVariant} title={project.name} />
+          )}
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -129,7 +151,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
         <section className="mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-6">
           <h2 className="font-mono text-xs font-medium text-[var(--text-primary)]">
-            Alcance e independencia
+            Tecnología y alcance
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
             {project.disclaimer}

@@ -3,24 +3,21 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
-import { KeyRound, Loader2, Lock, ShieldCheck } from 'lucide-react';
+import { Loader2, Lock, ShieldCheck } from 'lucide-react';
 import { useAdminAuth } from '@/components/admin/AdminAuthContext';
 import { Button } from '@/components/ui/Button';
 
 interface AuthSetupStatus {
-  needsInitialSetup: boolean;
-  envOverrideConfigured: boolean;
-  defaultOwnerEmail: string;
+  adminEmailHint: string;
 }
 
 export function LoginView() {
   const router = useRouter();
-  const { isAuthenticated, login, setupInitialAdmin } = useAdminAuth();
+  const { isAuthenticated, login } = useAdminAuth();
 
   const [status, setStatus] = useState<AuthSetupStatus | null>(null);
   const [email, setEmail] = useState('PABLOFGARCIAF@gmail.com');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -35,12 +32,10 @@ export function LoginView() {
       .then((data: AuthSetupStatus & { ok?: boolean }) => {
         if (!active) return;
         setStatus({
-          needsInitialSetup: Boolean(data.needsInitialSetup),
-          envOverrideConfigured: Boolean(data.envOverrideConfigured),
-          defaultOwnerEmail: data.defaultOwnerEmail || 'PABLOFGARCIAF@gmail.com',
+          adminEmailHint: data.adminEmailHint || 'pablofgarciaf@gmail.com',
         });
-        if (data.defaultOwnerEmail) {
-          setEmail(data.defaultOwnerEmail);
+        if (data.adminEmailHint) {
+          setEmail(data.adminEmailHint);
         }
       })
       .catch(() => {
@@ -56,20 +51,8 @@ export function LoginView() {
     event.preventDefault();
     setError(null);
 
-    const isSetup = Boolean(status?.needsInitialSetup);
-    if (isSetup && password.length < 10) {
-      setError('Define una contraseña inicial de al menos 10 caracteres.');
-      return;
-    }
-    if (isSetup && password !== confirmPassword) {
-      setError('Las contraseñas no coinciden.');
-      return;
-    }
-
     setLoading(true);
-    const result = isSetup
-      ? await setupInitialAdmin(email.trim(), password)
-      : await login(email.trim(), password);
+    const result = await login(email.trim(), password);
     setLoading(false);
 
     if (!result.ok) {
@@ -80,7 +63,6 @@ export function LoginView() {
     router.push('/admin');
   };
 
-  const isSetup = Boolean(status?.needsInitialSetup);
   const inputClass =
     'mt-1.5 block w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-tech)] focus:outline-none';
 
@@ -89,22 +71,20 @@ export function LoginView() {
       <div className="glass-panel w-full max-w-md rounded-2xl border border-[var(--border-strong)] p-6 sm:p-8">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-tech-soft)] text-[var(--accent-tech)]">
-            {isSetup ? <KeyRound className="h-5 w-5" /> : <Lock className="h-5 w-5" />}
+            <Lock className="h-5 w-5" />
           </span>
           <div>
             <p className="font-mono text-xs text-[var(--accent-tech)]">
               SinergIA Tech · Acceso Interno
             </p>
             <h1 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--text-primary)]">
-              {isSetup ? 'Activar cuenta Owner inicial' : 'Iniciar sesión en Panel CRM/ERP'}
+              Iniciar sesión en Panel CRM/ERP
             </h1>
           </div>
         </div>
 
         <p className="mt-4 text-xs leading-relaxed text-[var(--text-secondary)]">
-          {isSetup
-            ? 'Primer acceso detectado. Crea la contraseña maestra para reclamar la cuenta Owner (almacenada con hash criptográfico scrypt en el servidor) o configura ADMIN_PASSCODE en Settings > Secrets.'
-            : 'Área privada de operación interna, CRM, proyectos, cotizaciones, verificación de pagos Banco del Pichincha y auditoría.'}
+          Área privada de operación interna, CRM, proyectos, cotizaciones, verificación de pagos Banco del Pichincha y auditoría.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -125,40 +105,20 @@ export function LoginView() {
 
           <div>
             <label htmlFor="admin-password" className="block text-sm font-medium text-[var(--text-primary)]">
-              {isSetup ? 'Contraseña inicial (mínimo 10 caracteres)' : 'Contraseña'}
+              Contraseña
             </label>
             <input
               id="admin-password"
               type="password"
               required
-              minLength={isSetup ? 10 : 1}
-              autoComplete={isSetup ? 'new-password' : 'current-password'}
+              minLength={1}
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={inputClass}
             />
           </div>
 
-          {isSetup && (
-            <div>
-              <label
-                htmlFor="admin-password-confirm"
-                className="block text-sm font-medium text-[var(--text-primary)]"
-              >
-                Confirmar contraseña inicial
-              </label>
-              <input
-                id="admin-password-confirm"
-                type="password"
-                required
-                minLength={10}
-                autoComplete="new-password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-          )}
 
           {error && (
             <p
@@ -174,8 +134,6 @@ export function LoginView() {
             <span>
               {loading
                 ? 'Verificando...'
-                : isSetup
-                ? 'Reclamar acceso Owner y entrar'
                 : 'Entrar al panel interno'}
             </span>
           </Button>

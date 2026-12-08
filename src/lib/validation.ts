@@ -36,7 +36,7 @@ export function validateContactForm(values: ContactFormValues): ContactFormError
   }
 
   if (!values.consent) {
-    errors.consent = 'Necesitamos tu confirmación para registrar esta solicitud cuando se habilite el envío.';
+    errors.consent = 'Confirma que aceptas la política de privacidad para enviar tu consulta.';
   }
 
   return errors;

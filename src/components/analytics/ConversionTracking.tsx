@@ -1,20 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+import { newEventId, trackEvent } from '@/lib/analytics';
 
-declare global {
-  interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
-    gtag?: (...args: unknown[]) => void;
-  }
-}
-
-function pushEvent(event: string, details: Record<string, unknown> = {}) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event, ...details });
-  window.gtag?.('event', event, details);
-}
-
+/**
+ * Escucha clics globales en enlaces de contacto y pago.
+ * El evento de lead (generate_lead / Lead) lo emite cada formulario al confirmar el envío,
+ * no al hacer submit, para no contar envíos con errores.
+ */
 export function ConversionTracking() {
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
@@ -22,33 +15,21 @@ export function ConversionTracking() {
       const link = target?.closest('a');
       if (!link) return;
       const href = link.getAttribute('href') || '';
+      const placement = link.getAttribute('data-placement') || undefined;
 
       if (href.startsWith('https://wa.me/')) {
-        pushEvent('contact_whatsapp', { link_url: href });
+        trackEvent('contact_whatsapp', { link_url: href, placement }, { meta: 'Contact', eventId: newEventId('wa') });
       } else if (href.startsWith('tel:')) {
-        pushEvent('contact_call', { link_url: href });
+        trackEvent('contact_call', { link_url: href, placement }, { meta: 'Contact', eventId: newEventId('tel') });
       } else if (href.startsWith('/contacto')) {
-        pushEvent('contact_form_start', { link_url: href });
+        trackEvent('contact_form_start', { link_url: href, placement });
       } else if (href.startsWith('/pagos')) {
-        pushEvent('begin_checkout', { link_url: href });
+        trackEvent('begin_checkout', { link_url: href }, { meta: 'InitiateCheckout' });
       }
     };
 
-    const handleSubmit = (event: SubmitEvent) => {
-      const form = event.target as HTMLFormElement | null;
-      if (!form) return;
-      pushEvent('generate_lead', {
-        form_id: form.id || form.getAttribute('name') || 'formulario',
-        method: 'formulario_web',
-      });
-    };
-
     document.addEventListener('click', handleClick, true);
-    document.addEventListener('submit', handleSubmit, true);
-    return () => {
-      document.removeEventListener('click', handleClick, true);
-      document.removeEventListener('submit', handleSubmit, true);
-    };
+    return () => document.removeEventListener('click', handleClick, true);
   }, []);
 
   return null;

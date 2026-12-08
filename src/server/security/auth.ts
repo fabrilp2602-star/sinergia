@@ -99,66 +99,19 @@ export function getAuthSetupStatus(): {
   return {
     envPasscodeConfigured,
     adminClaimed,
-    needsInitialSetup: !envPasscodeConfigured && !adminClaimed,
+    // El Owner se provisiona fuera del endpoint público. Nunca mostrar un claim abierto.
+    needsInitialSetup: false,
     adminEmailHint: db.adminCredential?.email ?? 'PABLOFGARCIAF@gmail.com',
   };
 }
 
-export function claimInitialAdmin(email: string, password: string): {
+export function claimInitialAdmin(_email: string, _password: string): {
   ok: boolean;
   error?: string;
   token?: string;
   actor?: { email: string; role: RoleName };
 } {
-  const envPasscode = process.env.ADMIN_PASSCODE?.trim();
-  if (envPasscode && envPasscode.length >= 6) {
-    return {
-      ok: false,
-      error: 'El acceso administrativo ya está configurado mediante variable de entorno.',
-    };
-  }
-
-  const trimmedEmail = email.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail)) {
-    return { ok: false, error: 'Ingresa un correo electrónico válido.' };
-  }
-  if (password.length < 8) {
-    return {
-      ok: false,
-      error: 'La contraseña inicial debe tener al menos 8 caracteres.',
-    };
-  }
-
-  return mutateDatabase((db) => {
-    if (db.adminCredential) {
-      return {
-        ok: false,
-        error: 'El administrador inicial ya fue reclamado. Inicia sesión con tu contraseña.',
-      };
-    }
-
-    const { hash, salt } = hashPassword(password);
-    db.adminCredential = {
-      email: trimmedEmail,
-      role: 'owner',
-      passwordHash: hash,
-      salt,
-      claimedAt: new Date().toISOString(),
-    };
-
-    appendAuditLog(db, {
-      actor: trimmedEmail,
-      role: 'owner',
-      action: 'admin.setup.claimed',
-      entity: 'admin_credential',
-      entityId: 'primary_owner',
-      outcome: 'success',
-      detail: 'Configuración inicial de acceso administrativo completada.',
-    });
-
-    const token = signSessionToken({ email: trimmedEmail, role: 'owner' });
-    return { ok: true, token, actor: { email: trimmedEmail, role: 'owner' } };
-  });
+  return { ok: false, error: 'La configuración inicial está deshabilitada. Inicia sesión como Owner.' };
 }
 
 export function authenticateAdmin(email: string, password: string): {
@@ -168,6 +121,10 @@ export function authenticateAdmin(email: string, password: string): {
   actor?: { email: string; role: RoleName };
 } {
   const trimmedEmail = email.trim().toLowerCase() || 'owner@sinergia.ing';
+  const ownerEmail = 'pablofgarciaf@gmail.com';
+  if (trimmedEmail !== ownerEmail) {
+    return { ok: false, error: 'Correo o contraseña incorrectos.' };
+  }
   const envPasscode = process.env.ADMIN_PASSCODE?.trim();
 
   if (envPasscode && envPasscode.length >= 6) {

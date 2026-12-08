@@ -14,10 +14,16 @@ export const faqItems: FaqItem[] = [
       'Después de entender el problema y el objetivo, proponemos un alcance concreto por fases con entregables claros. Así decides qué conviene ejecutar primero sin comprometerte con un bloque cerrado innecesario.',
   },
   {
-    id: 'ecosistema-separado',
-    question: '¿SinergIA Tech presta servicios legales, de seguros o financieros?',
+    id: 'plazo-landing',
+    question: '¿Cuánto tarda una landing de USD 50?',
     answer:
-      'No. SinergIA Tech es exclusivamente la marca tecnológica enfocada en diseño, software, automatización e IA aplicada. Las demás líneas del ecosistema (como Lex, Seguros, Capital o Formación) operan de forma independiente.',
+      'Una vez que nos envías tu logo, textos y fotos, la primera versión está lista en pocos días hábiles. Incluye una ronda de ajustes antes de publicarla.',
+  },
+  {
+    id: 'despues-primer-ano',
+    question: '¿Qué pasa después del primer año de hosting?',
+    answer:
+      'Te avisamos con anticipación. Puedes renovar el hosting con nosotros o llevarte tu sitio a otro proveedor: el sitio es tuyo.',
   },
   {
     id: 'materiales-cliente',

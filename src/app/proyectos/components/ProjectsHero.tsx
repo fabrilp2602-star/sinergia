@@ -7,9 +7,9 @@ export function ProjectsHero() {
       <Container>
         <SectionHeading
           as="h1"
-          eyebrow="Portafolio y ecosistema"
-          title="Proyectos e iniciativas con alcance y relación transparentes"
-          description="Presentamos las iniciativas autorizadas del ecosistema con etiquetas claras sobre su vínculo con SinergIA Tech. No incluimos métricas inventadas ni atribuimos marcas independientes como propiedad directa."
+          eyebrow="Portafolio"
+          title="Proyectos que hemos diseñado y desarrollado"
+          description="Sitios, plataformas y sistemas en producción para empresas de turismo, energía, formación y selección de talento. Cada ficha cuenta el reto, la solución y la tecnología."
         />
       </Container>
     </section>

@@ -7,13 +7,35 @@ const isProd = process.env.NODE_ENV === 'production';
  * En despliegue productivo sobre dominio propio (sinergia.ing), ajustar
  * frame-ancestors a 'none' o 'self' segun la arquitectura de hosting.
  */
+// Dominios de medición (GA4/GTM, Meta Pixel, TikTok). Sin ellos la CSP bloquea los scripts
+// y ninguna conversión publicitaria llega a las plataformas.
+const analyticsScriptHosts = [
+  'https://www.googletagmanager.com',
+  'https://*.googletagmanager.com',
+  'https://www.google-analytics.com',
+  'https://connect.facebook.net',
+  'https://analytics.tiktok.com',
+];
+const analyticsConnectHosts = [
+  'https://*.google-analytics.com',
+  'https://*.analytics.google.com',
+  'https://*.googletagmanager.com',
+  'https://www.google.com',
+  'https://www.facebook.com',
+  'https://connect.facebook.net',
+  'https://analytics.tiktok.com',
+];
+
 const cspDirectives = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${analyticsScriptHosts.join(' ')}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  isProd ? "connect-src 'self'" : "connect-src 'self' ws: wss:",
+  isProd
+    ? `connect-src 'self' ${analyticsConnectHosts.join(' ')}`
+    : `connect-src 'self' ws: wss: ${analyticsConnectHosts.join(' ')}`,
+  "frame-src 'self' https://www.googletagmanager.com https://www.facebook.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

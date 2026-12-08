@@ -13,6 +13,7 @@ import type {
 } from '@/types/forms';
 import { Button } from '@/components/ui/Button';
 import { ContactSuccess } from './ContactSuccess';
+import { submitLead } from '@/lib/submit-lead';
 import { cn } from '@/lib/utils';
 
 interface ContactFormProps {
@@ -87,25 +88,11 @@ export function ContactForm({ initialInterest }: ContactFormProps) {
     setSubmitting(true);
 
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        leadId?: string;
-        submittedAt?: string;
-        interestLabel?: string;
-        aiStatus?: 'completed' | 'not_configured' | 'error';
-        aiReply?: string | null;
-        error?: string;
-        errors?: ContactFormErrors;
-      };
+      const { ok, data } = await submitLead(values, 'contacto');
 
-      if (!res.ok || !data.ok) {
+      if (!ok) {
         if (data.errors) setErrors(data.errors);
-        setServerError(data.error ?? 'No pudimos registrar tu consulta. Intenta nuevamente.');
+        setServerError(data.error ?? 'No pudimos registrar tu consulta. Intenta nuevamente o escríbenos por WhatsApp.');
         return;
       }
 
@@ -119,6 +106,7 @@ export function ContactForm({ initialInterest }: ContactFormProps) {
         leadId: data.leadId,
         aiStatus: data.aiStatus,
         aiReply: data.aiReply ?? null,
+        whatsappHandoff: data.whatsappHandoff,
         summary: {
           interestLabel: data.interestLabel ?? interestEntry?.label ?? 'Consulta general',
           hasOrganization: values.organization.trim().length > 0,
@@ -161,13 +149,6 @@ export function ContactForm({ initialInterest }: ContactFormProps) {
       aria-label="Formulario de consulta para SinergIA Tech"
       className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8"
     >
-      <div className="mb-6 rounded-lg border border-[var(--accent-tech)]/25 bg-[var(--accent-tech-soft)] px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-        <span className="font-medium text-[var(--text-primary)]">
-          Atención en preparación:{' '}
-        </span>
-        el formulario estará disponible próximamente.
-      </div>
-
       {serverError && (
         <div
           role="alert"
@@ -386,7 +367,7 @@ export function ContactForm({ initialInterest }: ContactFormProps) {
             className="mt-0.5 h-4 w-4 rounded border-[var(--border-strong)] accent-[var(--accent-tech)]"
           />
           <span>
-            Confirmo que estos datos se utilizarán únicamente para responder a esta consulta y dar seguimiento desde el CRM de SinergIA Tech. He revisado la{' '}
+            Acepto que SinergIA Tech use estos datos solo para responder mi consulta, según la{' '}
             <Link href="/privacidad" className="underline hover:text-[var(--text-primary)]">
               política de privacidad
             </Link>
@@ -403,10 +384,10 @@ export function ContactForm({ initialInterest }: ContactFormProps) {
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6">
         <p className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
           <ShieldCheck className="h-4 w-4 text-[var(--accent-energy)]" aria-hidden="true" />
-          <span>Registro cifrado en tránsito · Sin datos en localStorage</span>
+          <span>Respondemos en menos de 24 horas hábiles</span>
         </p>
 
-        <Button type="submit" size="lg" disabled>
+        <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
           {submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

@@ -7,21 +7,21 @@ export const brandContent = {
   positioning:
     'SinergIA Tech conecta tecnología, estrategia e innovación para convertir ideas y necesidades empresariales en soluciones digitales reales.',
   hero: {
-    eyebrow: 'Ingeniería, diseño de producto e inteligencia artificial aplicada',
+    eyebrow: 'Estudio de software y automatización · Ecuador',
     headlineLine1: 'De la idea al sistema.',
     headlineLine2: 'Del sistema al crecimiento.',
     subtitle:
-      'Diseñamos y construimos sitios, plataformas y automatizaciones para personas y empresas que quieren avanzar con claridad.',
+      'Sitios web, sistemas a medida y WhatsApp con inteligencia artificial para pymes en Ecuador. Precio claro desde el primer mensaje.',
     primaryCta: {
-      label: 'Escríbenos por WhatsApp',
+      label: 'Cotiza por WhatsApp',
       href: 'https://wa.me/593958839655?text=Hola%20SinergIA%20Tech%2C%20quiero%20consultar%20mi%20proyecto',
     },
     secondaryCta: {
-      label: 'Explorar proyectos',
-      href: '/proyectos',
+      label: 'Cotizar en 1 minuto',
+      href: '/#cotizar',
     },
     entryLink: {
-      label: '¿Empiezas desde cero? Conoce la opción inicial desde USD 50',
+      label: '¿Empiezas desde cero? Tu landing profesional desde USD 50',
       href: '/#oferta-inicial',
     },
   },
@@ -53,7 +53,7 @@ export const brandContent = {
         index: '04',
         title: 'Datos, herramientas y equipos que no conversan entre sí',
         description:
-          'Conectamos formularios, bases de datos, tableros y sistemas internos para que la información fluya en un solo criterio.',
+          'Conectamos formularios, bases de datos, tableros y sistemas internos para que la información fluya en un solo lugar.',
       },
       {
         index: '05',
@@ -150,7 +150,7 @@ export const brandContent = {
     ],
     budgetRanges: [
       { value: '', label: 'Prefiero definirlo en conversación' },
-      { value: '50-250', label: 'Desde USD 50 (opción inicial)' },
+      { value: '50-250', label: 'USD 50 – USD 250' },
       { value: '250-1000', label: 'USD 250 – USD 1,000' },
       { value: '1000-3500', label: 'USD 1,000 – USD 3,500' },
       { value: '3500+', label: 'Más de USD 3,500' },

@@ -7,6 +7,8 @@ import { AdminAuthProvider } from '@/components/admin/AdminAuthContext';
 import { PageShell } from '@/components/layout/PageShell';
 import { ConversionTracking } from '@/components/analytics/ConversionTracking';
 import { GoogleTagManager } from '@/components/analytics/GoogleTagManager';
+import { ConsentBanner } from '@/components/analytics/ConsentBanner';
+import { StructuredData } from '@/components/seo/StructuredData';
 import { siteConfig } from '@/lib/site-config';
 import './globals.css';
 
@@ -106,6 +108,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="antialiased">
+        <StructuredData />
         <GoogleTagManager />
         <ThemeProvider>
           <MotionProvider>
@@ -115,6 +118,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </MotionProvider>
         </ThemeProvider>
         <ConversionTracking />
+        <ConsentBanner metaPixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID} />
       </body>
     </html>
   );

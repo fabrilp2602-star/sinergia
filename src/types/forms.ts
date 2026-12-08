@@ -19,6 +19,7 @@ export interface ContactSubmissionResult {
   leadId?: string;
   aiStatus?: 'completed' | 'not_configured' | 'error';
   aiReply?: string | null;
+  whatsappHandoff?: string;
   summary: {
     interestLabel: string;
     hasOrganization: boolean;

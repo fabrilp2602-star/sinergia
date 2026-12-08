@@ -54,7 +54,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Sidebar desktop */}
-      <aside className="hidden w-68 shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:flex">
+      <aside className="sticky top-0 hidden h-dvh w-68 shrink-0 flex-col self-start border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:flex">
         <div className="flex h-16 items-center justify-between border-b border-[var(--border-subtle)] px-5">
           <Link href="/admin" className="font-[family-name:var(--font-display)] text-sm font-semibold">
             SinergIA <span className="text-[var(--accent-tech)]">ERP / CRM</span>
@@ -64,7 +64,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </span>
         </div>
 
-        <nav aria-label="Navegación administrativa" className="flex-1 space-y-1 p-3">
+        <div className="border-b border-[var(--border-subtle)] px-4 py-3 text-xs">
+          <p className="truncate font-semibold text-[var(--text-primary)]">{actor.email}</p>
+          <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">Sesión Owner activa</p>
+        </div>
+
+        <nav aria-label="Navegación administrativa" className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
@@ -87,10 +92,6 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </nav>
 
         <div className="border-t border-[var(--border-subtle)] p-4 text-xs">
-          <p className="truncate font-medium text-[var(--text-primary)]">{actor.email}</p>
-          <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
-            Sesión Bearer activa
-          </p>
           <div className="mt-3 flex items-center gap-2">
             <Link
               href="/"
@@ -176,7 +177,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
       {/* Columna principal */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-nav-scrolled)] px-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-nav-scrolled)] px-4 backdrop-blur-xl sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"

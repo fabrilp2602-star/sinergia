@@ -4,6 +4,8 @@ import { isBotHoneypotTriggered, validateContactForm } from '@/lib/validation';
 import { GeminiConfigError, qualifyLeadWithAI } from '@/server/ai/gemini-client';
 import { appendAuditLog, generateId, mutateDatabase } from '@/server/db/store';
 import { checkRateLimit, getClientIp } from '@/server/security/rate-limit';
+import { forwardLead } from '@/server/leads/forward';
+import { siteConfig } from '@/lib/site-config';
 import type { ContactFormValues } from '@/types/forms';
 import type { LeadRecord } from '@/types/platform';
 
@@ -17,9 +19,15 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: Partial<ContactFormValues>;
+  let body: Partial<ContactFormValues> & {
+    eventId?: unknown;
+    eventSourceUrl?: unknown;
+    fbp?: unknown;
+    fbc?: unknown;
+    source?: unknown;
+  };
   try {
-    body = (await request.json()) as Partial<ContactFormValues>;
+    body = (await request.json()) as typeof body;
   } catch {
     return NextResponse.json({ error: 'Formato de solicitud inválido.' }, { status: 400 });
   }
@@ -78,58 +86,97 @@ export async function POST(request: Request) {
 
   const now = new Date().toISOString();
   const leadId = generateId('lead');
+  const source = typeof body.source === 'string' && body.source.length < 40 ? body.source : 'contacto';
+  const safeString = (value: unknown, max: number) =>
+    typeof value === 'string' && value.length <= max ? value : undefined;
 
-  mutateDatabase((db) => {
-    const newLead: LeadRecord = {
+  // El guardado local puede fallar en hosting de solo lectura; el lead igual se reenvía.
+  let stored = true;
+  try {
+    mutateDatabase((db) => {
+      const newLead: LeadRecord = {
+        id: leadId,
+        name: values.name,
+        organization: values.organization,
+        contact: values.contact,
+        channel: 'formulario_web',
+        interest: interestLabel,
+        budgetRange: values.budgetRange || 'Por definir',
+        summary: values.challenge,
+        stage: 'nuevo',
+        priority,
+        assignee: 'Sin asignar',
+        nextAction,
+        aiAssessment,
+        consentRecorded: values.consent,
+        createdAt: now,
+        updatedAt: now,
+        activities: [
+          {
+            id: generateId('act'),
+            at: now,
+            actor: 'formulario_web',
+            type: 'created',
+            summary: `Lead ingresado desde /contacto (${interestLabel}).`,
+          },
+          ...(aiAssessment
+            ? [
+                {
+                  id: generateId('act'),
+                  at: now,
+                  actor: 'gemini_ia',
+                  type: 'ai_triage' as const,
+                  summary: `Clasificación IA (${priority}): ${aiAssessment}`,
+                },
+              ]
+            : []),
+        ],
+      };
+
+      db.leads.unshift(newLead);
+      appendAuditLog(db, {
+        actor: 'public_contact_form',
+        role: 'public',
+        action: 'crm.lead.created',
+        entity: 'lead',
+        entityId: leadId,
+        outcome: 'success',
+        detail: `Canal formulario_web · Área ${interestLabel}`,
+      });
+    });
+  } catch {
+    stored = false;
+  }
+
+  const forwarded = await forwardLead(
+    {
       id: leadId,
       name: values.name,
       organization: values.organization,
       contact: values.contact,
-      channel: 'formulario_web',
       interest: interestLabel,
       budgetRange: values.budgetRange || 'Por definir',
       summary: values.challenge,
-      stage: 'nuevo',
-      priority,
-      assignee: 'Sin asignar',
-      nextAction,
-      aiAssessment,
-      consentRecorded: values.consent,
+      source,
       createdAt: now,
-      updatedAt: now,
-      activities: [
-        {
-          id: generateId('act'),
-          at: now,
-          actor: 'formulario_web',
-          type: 'created',
-          summary: `Lead ingresado desde /contacto (${interestLabel}).`,
-        },
-        ...(aiAssessment
-          ? [
-              {
-                id: generateId('act'),
-                at: now,
-                actor: 'gemini_ia',
-                type: 'ai_triage' as const,
-                summary: `Clasificación IA (${priority}): ${aiAssessment}`,
-              },
-            ]
-          : []),
-      ],
-    };
+    },
+    {
+      eventId: safeString(body.eventId, 80),
+      eventSourceUrl: safeString(body.eventSourceUrl, 300),
+      fbp: safeString(body.fbp, 200),
+      fbc: safeString(body.fbc, 300),
+      clientIp: ip !== 'unknown' && ip !== 'local' ? ip : undefined,
+      userAgent: request.headers.get('user-agent') ?? undefined,
+    }
+  );
 
-    db.leads.unshift(newLead);
-    appendAuditLog(db, {
-      actor: 'public_contact_form',
-      role: 'public',
-      action: 'crm.lead.created',
-      entity: 'lead',
-      entityId: leadId,
-      outcome: 'success',
-      detail: `Canal formulario_web · Área ${interestLabel}`,
-    });
-  });
+  if (!stored && forwarded.webhook !== 'sent') {
+    console.error('[contact] Lead sin destino duradero', { leadId, forwarded });
+  }
+
+  const handoffText = `Hola SinergIA Tech, soy ${values.name}. Acabo de enviar el formulario (ref ${leadId}) sobre: ${interestLabel}.`;
+  const whatsappNumber = siteConfig.contactChannels.whatsapp.match(/wa\.me\/(\d+)/)?.[1] ?? '593958839655';
+  const whatsappHandoff = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(handoffText)}`;
 
   return NextResponse.json(
     {
@@ -139,6 +186,7 @@ export async function POST(request: Request) {
       interestLabel,
       aiStatus,
       aiReply,
+      whatsappHandoff,
     },
     { status: 201 }
   );

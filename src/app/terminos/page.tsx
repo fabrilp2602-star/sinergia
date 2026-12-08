@@ -4,11 +4,10 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Términos de Uso (Borrador)',
+  title: 'Términos de Uso',
   description:
-    'Borrador informativo de términos de uso para SinergIA Tech, pendiente de revisión legal antes de publicación.',
+    'Términos de uso del sitio y de los servicios de SinergIA Tech.',
   path: '/terminos',
-  noIndex: true,
 });
 
 export default function TerminosPage() {
@@ -17,36 +16,36 @@ export default function TerminosPage() {
       <Container size="narrow">
         <SectionHeading
           as="h1"
-          eyebrow="Borrador informativo · Pendiente de revisión legal"
+          eyebrow="Términos de uso"
           title="Términos de Uso"
-          description="Documento preliminar para revisión interna antes del lanzamiento productivo de sinergia.ing. No constituye asesoría legal ni sustituye un contrato comercial."
+          description="Condiciones generales para navegar el sitio y solicitar servicios de SinergIA Tech."
         />
 
         <div className="mt-10 space-y-8 border-t border-[var(--border-subtle)] pt-8 text-sm leading-relaxed text-[var(--text-secondary)]">
           <section>
             <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
-              1. Naturaleza informativa del sitio
+              1. Uso del sitio
             </h2>
             <p className="mt-2.5">
-              Los contenidos, demostraciones interactivas y ejemplos mostrados en SinergIA Tech tienen carácter informativo y conceptual. Todo proyecto comercial se acuerda mediante una propuesta específica con alcance, plazos y condiciones escritas.
+              Los contenidos del sitio se ofrecen para informar sobre nuestros servicios. No debes usar el sitio para actividades ilícitas, interferir con su funcionamiento ni intentar acceder a áreas privadas.
             </p>
           </section>
 
           <section>
             <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
-              2. Referencia a la opción inicial desde USD 50
+              2. Servicios y alcance
             </h2>
             <p className="mt-2.5">
-              El valor de referencia desde USD 50 corresponde exclusivamente al alcance inicial detallado en la sección de oferta de entrada. Servicios adicionales como dominio, alojamiento, integraciones, comercio electrónico o mantenimiento continuo se cotizan por separado.
+              El valor de referencia desde USD 50 corresponde exclusivamente al alcance inicial descrito en la oferta. Cada proyecto se confirma mediante una propuesta con alcance, tiempos, entregables, precio y condiciones. Dominio, renovaciones, integraciones y mantenimiento se cotizan por separado cuando no estén incluidos.
             </p>
           </section>
 
           <section>
             <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
-              3. Independencia respecto a otras líneas
+              3. Propiedad y terceros
             </h2>
             <p className="mt-2.5">
-              SinergIA Tech es una unidad tecnológica. No brinda servicios regulados de asesoría jurídica, seguros, intermediación financiera ni educación formal en nombre de otras entidades o marcas del ecosistema.
+              Los textos, diseños, código y marcas del sitio pertenecen a sus respectivos titulares. Los enlaces a terceros llevan a sitios con sus propias condiciones. SinergIA Tech presta servicios tecnológicos y no sustituye asesoría jurídica, financiera, de seguros o regulada.
             </p>
           </section>
 

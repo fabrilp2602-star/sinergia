@@ -15,13 +15,13 @@ export function PaymentsHero({ statusParam, refParam }: PaymentsHeroProps) {
       />
       <Container className="relative">
         <p className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--accent-tech)]">
-          Pagos transparentes · Integrado con ERP
+          Pagar un servicio
         </p>
         <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">
           Paga sin fricción en Ecuador o desde cualquier país
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-          Elige transferencia bancaria directa sin comisiones en Ecuador o pasarelas de tarjeta con las tarifas más bajas del mercado local e internacional. Cada pago se registra automáticamente en nuestro CRM y ERP.
+          Transfiere desde cualquier banco de Ecuador, sin comisiones, y registra tu comprobante aquí. Te confirmamos el pago por WhatsApp en menos de 24 horas hábiles.
         </p>
 
         {statusParam && (
@@ -35,7 +35,7 @@ export function PaymentsHero({ statusParam, refParam }: PaymentsHeroProps) {
               </p>
             ) : (
               <p>
-                El checkout con tarjeta fue cancelado{refParam ? ` (${refParam})` : ''}. Puedes reintentar o registrar una transferencia directa al Banco del Pichincha sin comisión.
+                El checkout con tarjeta fue cancelado{refParam ? ` (${refParam})` : ''}. Puedes reintentar o registrar una transferencia directa al Banco Pichincha sin comisión.
               </p>
             )}
           </div>
@@ -48,7 +48,7 @@ export function PaymentsHero({ statusParam, refParam }: PaymentsHeroProps) {
               <span>0% comisión · Ecuador</span>
             </div>
             <p className="mt-1.5 text-sm font-medium text-[var(--text-primary)]">
-              Transferencia Banco del Pichincha
+              Transferencia Banco Pichincha
             </p>
             <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
               Cuenta Nº 2204511945 · USD

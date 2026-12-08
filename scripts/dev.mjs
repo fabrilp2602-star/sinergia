@@ -25,8 +25,8 @@ try {
   // Ignore if lock is actively held or absent
 }
 
-const nextBin = path.resolve(process.cwd(), 'node_modules', '.bin', 'next');
-const child = spawn(nextBin, ['dev', '-p', String(port), '-H', '0.0.0.0'], {
+const nextBin = path.resolve(process.cwd(), 'node_modules', 'next', 'dist', 'bin', 'next');
+const child = spawn(process.execPath, [nextBin, 'dev', '-p', String(port), '-H', '0.0.0.0'], {
   stdio: 'inherit',
   env: {
     ...process.env,

@@ -5,9 +5,9 @@ import { EntryOffer } from '@/components/home/EntryOffer/EntryOffer';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Servicios',
+  title: 'Desarrollo web, software y automatización',
   description:
-    'Detalle de capacidades de SinergIA Tech: sitios web, software a medida, automatización de procesos, IA aplicada, diseño UX e integración de sistemas.',
+    'Landing desde USD 50, sitios web, software a medida, automatización e IA aplicada para empresas en Ecuador. Conoce qué incluye cada servicio y cotiza gratis.',
   path: '/servicios',
 });
 

@@ -351,7 +351,7 @@ export function BankTransferPanel() {
 
               <div className="mt-6 flex flex-col-reverse items-stretch justify-between gap-4 border-t border-[var(--border-subtle)] pt-5 sm:flex-row sm:items-center">
                 <p className="text-xs text-[var(--text-muted)]">
-                  Estado inicial garantizado: <strong className="text-[var(--text-secondary)]">Pendiente de verificación</strong>
+                  Te confirmamos el pago por WhatsApp en menos de 24 horas hábiles.
                 </p>
                 <Button type="submit" disabled={submitting} className="sm:min-w-[190px]">
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}

@@ -4,11 +4,10 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Política de Privacidad (Borrador)',
+  title: 'Política de Privacidad',
   description:
-    'Borrador informativo de privacidad para SinergIA Tech, pendiente de revisión legal antes de publicación productiva.',
+    'Política de privacidad de SinergIA Tech para consultas, contacto y medición de conversiones.',
   path: '/privacidad',
-  noIndex: true,
 });
 
 export default function PrivacidadPage() {
@@ -17,45 +16,45 @@ export default function PrivacidadPage() {
       <Container size="narrow">
         <SectionHeading
           as="h1"
-          eyebrow="Borrador informativo · Pendiente de revisión legal"
+          eyebrow="Privacidad y protección de datos"
           title="Política de Privacidad"
-          description="Este documento es un borrador estructural para revisión interna antes de conectar canales de envío o publicar el sitio en producción."
+          description="Información clara sobre los datos que recibimos, para qué los usamos y cuáles son tus opciones."
         />
 
         <div className="mt-10 space-y-8 border-t border-[var(--border-subtle)] pt-8 text-sm leading-relaxed text-[var(--text-secondary)]">
           <section>
             <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
-              1. Alcance de este borrador
+              1. Responsable y alcance
             </h2>
             <p className="mt-2.5">
-              Este texto describe el tratamiento previsto para las consultas enviadas al sitio institucional de SinergIA Tech (sinergia.ing). Debe ser revisado y aprobado por asesoría jurídica antes de su entrada en vigor.
+              Esta política aplica al sitio institucional de SinergIA Tech (sinergia.ing) y a las consultas que recibimos por formulario, WhatsApp, teléfono o correo cuando corresponda. Tratamos los datos con criterios de necesidad, seguridad y transparencia conforme a la normativa ecuatoriana aplicable.
             </p>
           </section>
 
           <section>
             <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
-              2. Datos solicitados en el formulario
+              2. Datos y finalidad
             </h2>
             <p className="mt-2.5">
-              En la versión actual de revisión local, el formulario valida datos en pantalla y no los transmite ni los almacena en servidores externos, cookies de seguimiento ni almacenamiento local del navegador.
+              Podemos solicitar nombre, empresa, teléfono o WhatsApp, correo, interés y detalles del proyecto. Los usamos para responder, preparar una propuesta, dar seguimiento comercial y mejorar la experiencia del sitio. No vendemos estos datos ni los usamos para fines incompatibles.
             </p>
           </section>
 
           <section>
             <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
-              3. Preferencia de tema visual
+              3. Medición y tecnologías
             </h2>
             <p className="mt-2.5">
-              El sitio guarda únicamente la preferencia de tema claro u oscuro en el almacenamiento local del navegador (clave técnica sinergia-theme) para mantener la legibilidad elegida entre visitas. No almacena información personal.
+              El sitio guarda tu preferencia de tema y tu decisión sobre cookies. Si aceptas las cookies, usamos Google Analytics y el píxel de Meta (Facebook e Instagram) para medir visitas y la efectividad de nuestros anuncios; si las rechazas, no se activan. Cuando envías un formulario, podemos compartir con Meta un identificador cifrado de tu correo o teléfono para medir esa conversión; nunca el contenido de tu mensaje. Puedes cambiar tu decisión borrando los datos del sitio en tu navegador.
             </p>
           </section>
 
           <section>
             <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
-              4. Sitios independientes del ecosistema
+              4. Conservación y derechos
             </h2>
             <p className="mt-2.5">
-              Otras marcas o iniciativas del ecosistema SinergIA operan en dominios independientes con sus propias políticas y responsables de tratamiento.
+              Conservamos la información durante el tiempo necesario para atender la consulta y cumplir obligaciones legales. Puedes solicitar acceso, actualización, corrección, eliminación u oposición escribiendo a través de la página de contacto. Los sitios independientes del ecosistema tienen sus propias políticas y responsables.
             </p>
           </section>
 

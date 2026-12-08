@@ -220,7 +220,7 @@ export function CardGatewaysPanel() {
               <p className="mt-1">
                 El checkout no se abrirá hasta completar la configuración del proveedor. Mientras tanto, puedes pagar hoy mismo por{' '}
                 <a href="#transferencia-pichincha" className="underline font-medium">
-                  transferencia al Banco del Pichincha (cuenta 2204511945)
+                  transferencia al Banco Pichincha (cuenta 2204511945)
                 </a>
                 .
               </p>

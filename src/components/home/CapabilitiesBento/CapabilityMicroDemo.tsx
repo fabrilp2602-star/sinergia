@@ -81,18 +81,13 @@ function WebViewportDemo() {
 }
 
 function AutomationPipelineDemo() {
-  const [question, setQuestion] = useState('');
-  const [sent, setSent] = useState(false);
-
   return (
     <div className="mt-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
-      <p className="text-xs font-semibold text-[var(--text-primary)]">Haznos una pregunta</p>
-      <p className="mt-1 text-xs text-[var(--text-secondary)]">Ejemplo: una consulta puede activar un registro y una alerta para el equipo.</p>
-      <form className="mt-3 flex flex-wrap gap-2" onSubmit={(event) => { event.preventDefault(); if (question.trim()) setSent(true); }}>
-        <input aria-label="Pregunta de ejemplo" value={question} onChange={(event) => { setQuestion(event.target.value); setSent(false); }} placeholder="¿Cuánto cuesta una página web?" className="min-w-0 flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--text-primary)]" />
-        <button className="rounded-md bg-[var(--btn-primary-bg)] px-3 py-2 text-xs text-[var(--btn-primary-fg)]">Probar</button>
-      </form>
-      {sent && <p role="status" className="mt-3 text-xs text-[var(--text-secondary)]">Ejemplo simulado: consulta recibida → registro en CRM → aviso al equipo. No se ha enviado ningún mensaje.</p>}
+      <p className="text-xs font-semibold text-[var(--text-primary)]">Ejemplo de flujo automatizado</p>
+      <p className="mt-1 text-xs text-[var(--text-secondary)]">Una consulta puede activar un registro interno y una alerta para el equipo.</p>
+      <div className="mt-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--text-secondary)]">
+        Consulta recibida <span className="mx-1 text-[var(--accent-tech)]">→</span> validación <span className="mx-1 text-[var(--accent-tech)]">→</span> aviso al equipo
+      </div>
     </div>
   );
 }

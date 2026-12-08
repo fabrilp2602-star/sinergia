@@ -241,3 +241,23 @@
 **Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
 **Próximos pasos:** Revisar la sección publicada en escritorio y móvil para validar el resultado final con el viewport real.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\home\EntryOffer\EntryOffer.tsx; C:\dev\proyectos\sinergia-tech\src\components\home\FeaturedProjects\SmallCarousel.tsx; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-08] - SinergIA Tech - Codex
+**Qué se hizo:** Se reorganizó el CTA final para que el copy tenga más espacio y los tres botones queden en una columna vertical, con ancho completo en móvil. Se ajustó el reveal global para iniciar con opacidad visible y evitar huecos al hacer scroll rápido, manteniendo la reducción de movimiento del usuario.
+**Resultado:** La homepage compila correctamente y la sección final conserva los tres destinos sin apretar el texto. Lint, build y `git diff --check` pasan.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Resolver los bloqueantes funcionales de la auditoría —formulario real, persistencia de leads, precio único y medición Meta— antes de pagar publicidad.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\home\HomeContactCta.tsx; C:\dev\proyectos\sinergia-tech\src\components\motion\Reveal.tsx; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-08] - SinergIA Tech - Claude
+**Qué se hizo:** Preparación para pauta. Formulario de /contacto habilitado y formulario corto (nombre, WhatsApp, necesidad) en el cierre del inicio; `/api/contact` ya no falla si el disco es de solo lectura (Vercel usa `/tmp`), reenvía cada lead a `LEAD_WEBHOOK_URL` y a Meta Conversions API, y devuelve un enlace de WhatsApp para continuar. Eventos `generate_lead`/`Lead` solo tras envío exitoso, `Contact` en WhatsApp y llamada, con `eventID` para deduplicar Pixel y CAPI. Banner de cookies con Consent Mode v2; Meta Pixel se carga solo tras aceptar. CSP ampliada: antes bloqueaba GTM, GA4 y Meta en producción. Hero nuevo con vitrina animada de 4 proyectos reales; /servicios rediseñado (antes/después, visual por servicio, CTA de WhatsApp por servicio, índice fijo). Eliminados del inicio Ecosistema y "Qué resolvemos" duplicado. Textos internos eliminados (pagos, proyectos, contacto, nosotros, 404, pie); fichas de proyecto reescritas como casos; metadatos ajustados a 50–60 / 120–160 caracteres; /pagos con noindex; "Pagos" sale del menú y entra "Precios". Capturas en WebP.
+**Resultado:** Ver verificación de build en la conversación. Respaldo previo en `_respaldo_pre_claude/`.
+**Próximos pasos:** Definir en Vercel `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_TOKEN` y `LEAD_WEBHOOK_URL`; migrar leads a base persistente; revisar textos de fichas de proyecto y la promesa de respuesta en 24 h.
+**Archivos modificados:** src/server/leads/forward.ts (nuevo), src/lib/analytics.ts (nuevo), src/lib/submit-lead.ts (nuevo), src/components/analytics/ConsentBanner.tsx (nuevo), src/components/home/QuickLead/QuickLeadForm.tsx (nuevo), src/components/home/Hero/HeroShowcase.tsx (nuevo), src/app/servicios/components/ServiceVisual.tsx (nuevo), next.config.ts, src/app/api/contact/route.ts, src/server/db/store.ts, contenidos en src/content/*, páginas y componentes de inicio, servicios, proyectos, pagos, contacto, nosotros, privacidad y 404.
+
+## [2026-12-08] - SinergIA Tech - Codex
+**Qué se hizo:** Se deshabilitó el alta pública del Owner, se limitó el inicio al correo de Pablo y se eliminó de la pantalla el formulario para crear contraseña. El sidebar mantiene visible el usuario bajo su marca y queda fijo en escritorio; los errores del CRM se fijan arriba.
+**Resultado:** TypeScript, build de producción y rechazo local del endpoint de alta pública pasaron. Se prepararon todos los cambios locales pendientes para publicarlos en la rama principal.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance, modern-web-guidance.
+**Próximos pasos:** Completar la revisión visual tras el despliegue y configurar contraseña persistente del Owner para producción si aún no existe.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\server\security\auth.ts; C:\dev\proyectos\sinergia-tech\src\app\login\components\LoginView.tsx; C:\dev\proyectos\sinergia-tech\src\app\admin\components\AdminShell.tsx; C:\dev\proyectos\sinergia-tech\src\app\admin\components\CrmLeadsSection.tsx; C:\dev\proyectos\sinergia-tech\AVANCE.md.

@@ -6,9 +6,9 @@ import { brandContent } from '@/content/brand';
 import { LinkButton } from '@/components/ui/Button';
 
 const HERO_HIGHLIGHTS = [
-  'Web, software a medida y automatización en una sola arquitectura',
-  'Atención inteligente 24/7 con IA conectada a WhatsApp',
-  'Pagos en Ecuador (Banco Pichincha / PayPhone) e internacionales (Stripe)',
+  'Landing profesional desde USD 50, con hosting del primer año',
+  'Atención automática 24/7 por WhatsApp con inteligencia artificial',
+  'Un solo equipo para web, software y automatización',
 ];
 
 export function HeroCopy() {

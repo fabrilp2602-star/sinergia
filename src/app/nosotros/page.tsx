@@ -5,9 +5,9 @@ import { HomeContactCta } from '@/components/home/HomeContactCta';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Nosotros',
+  title: 'Nosotros: estudio de software en Ecuador',
   description:
-    'Visión, criterios de ingeniería y metodología de trabajo de SinergIA Tech dentro del ecosistema SinergIA.',
+    'Conoce al equipo detrás de SinergIA Tech: diseño, ingeniería y automatización con IA para pymes en Ecuador. Cómo trabajamos y qué nos diferencia.',
   path: '/nosotros',
 });
 

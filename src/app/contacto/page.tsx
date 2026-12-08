@@ -6,9 +6,9 @@ import { createPageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
 
 export const metadata = createPageMetadata({
-  title: 'Contacto',
+  title: 'Cotiza tu web o automatización en Ecuador',
   description:
-    'Conversa con SinergIA Tech sobre una primera presencia digital desde USD 50, software a medida, automatización o inteligencia artificial aplicada.',
+    'Cuéntanos qué necesitas y recibe una propuesta con precio y plazo en menos de 24 horas. Landing desde USD 50, sitios web, software y WhatsApp con IA.',
   path: '/contacto',
 });
 
@@ -54,9 +54,9 @@ export default async function ContactoPage({ searchParams }: ContactoPageProps) 
                   Canales directos
                 </p>
                 <h2 className="mt-2 font-[family-name:var(--font-display)] text-base font-semibold text-[var(--text-primary)]">
-                  Configuración centralizada
+                  ¿Prefieres hablar directo?
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Si prefieres hablar directamente, escríbenos o llama al número oficial.</p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Escríbenos por WhatsApp o llámanos. Atendemos de lunes a viernes.</p>
                 <a href="tel:+593958839655" className="mt-3 inline-block font-mono text-sm text-[var(--accent-tech)] hover:underline">+593 95 883 9655</a>
               </div>
             </aside>

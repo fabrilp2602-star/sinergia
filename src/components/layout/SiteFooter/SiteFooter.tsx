@@ -30,9 +30,6 @@ export function SiteFooter() {
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--footer-text-secondary)]">
               {brandContent.positioning}
             </p>
-            <p className="mt-3 font-mono text-xs text-[var(--footer-text-muted)]">
-              Dominio objetivo: {siteConfig.domain}
-            </p>
             {siteConfig.contactChannels.phone && (
               <a href="tel:+593958839655" className="mt-2 inline-block text-sm text-[var(--footer-text-secondary)] hover:text-white">
                 {siteConfig.contactChannels.phone}
@@ -67,7 +64,7 @@ export function SiteFooter() {
 
         <div className="mt-8 flex flex-col gap-3 border-t border-[var(--footer-border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-[var(--footer-text-muted)]">
-            © {currentYear} {siteConfig.brandName}. Sitio institucional tecnológico del ecosistema SinergIA.
+            © {currentYear} {siteConfig.brandName}. Desarrollo web, software y automatización con IA · Ecuador.
           </p>
           <div className="flex flex-wrap items-center gap-5">
             {footerNavigation.legal.map((item) => (

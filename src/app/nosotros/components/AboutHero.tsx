@@ -16,7 +16,7 @@ export function AboutHero() {
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">SinergIA / Origin system</p>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">Quiénes somos</p>
             <h1 className="mt-5 max-w-3xl font-[family-name:var(--font-display)] text-[clamp(2.5rem,5vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
               Tecnología con criterio.
               <span className="mt-2 block bg-gradient-to-r from-teal-300 via-cyan-300 to-violet-300 bg-clip-text text-transparent">Diseño con intención.</span>
@@ -34,9 +34,9 @@ export function AboutHero() {
             </div>
 
             <div className="mt-12 grid max-w-2xl grid-cols-3 border-y border-white/15 py-5">
-              <Metric value="01" label="año construyendo" />
-              <Metric value="06" label="capacidades activas" />
-              <Metric value="∞" label="ideas por convertir" />
+              <Metric value="4" label="proyectos en producción" />
+              <Metric value="6" label="servicios bajo un mismo equipo" />
+              <Metric value="24 h" label="tiempo máximo de respuesta" />
             </div>
           </div>
 
@@ -46,15 +46,15 @@ export function AboutHero() {
               <div className="relative overflow-hidden rounded-[1.75rem] border border-white/20 bg-[#111e2c] p-3 shadow-2xl">
                 <div className="flex items-center justify-between border-b border-white/10 px-2 pb-3">
                   <div className="flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-rose-300" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300" /></div>
-                  <span className="font-mono text-[10px] text-slate-400">sinergia.ing / studio</span>
+                  <span className="font-mono text-[10px] text-slate-400">SinergIA Tech · Ecuador</span>
                   <Code2 className="h-4 w-4 text-teal-300" aria-hidden="true" />
                 </div>
                 <div className="relative mt-3 aspect-[0.88] overflow-hidden rounded-2xl bg-slate-800">
                   <Image src="/images/about-pablo.png" alt="Pablo García Flores, fundador de SinergIA Tech" fill priority sizes="(min-width: 1024px) 430px, 90vw" className="object-cover object-top" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#07111c] via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                    <div><p className="font-mono text-[10px] uppercase tracking-[0.16em] text-teal-300">Founder / Product</p><p className="mt-1 text-lg font-semibold">Pablo García Flores</p></div>
-                    <span className="rounded-full border border-white/20 bg-black/35 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur">human + AI</span>
+                    <div><p className="font-mono text-[10px] uppercase tracking-[0.16em] text-teal-300">Fundador</p><p className="mt-1 text-lg font-semibold">Pablo García Flores</p></div>
+                    <span className="rounded-full border border-white/20 bg-black/35 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur">Diseño + ingeniería</span>
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-2 pt-3">
@@ -69,7 +69,7 @@ export function AboutHero() {
 
         <div className="mt-16 grid gap-5 border-t border-white/15 pt-8 md:grid-cols-[1.1fr_2fr] md:items-start">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-teal-300">Lo que pasó este año</p>
-          <p className="max-w-3xl text-lg leading-relaxed text-slate-200 sm:text-xl">Exploramos, diseñamos, rompimos prototipos, auditamos flujos y volvimos a construir. Codex, Antigravity y Claude fueron herramientas de trabajo; la dirección, el criterio y las decisiones fueron siempre humanas.</p>
+          <p className="max-w-3xl text-lg leading-relaxed text-slate-200 sm:text-xl">Exploramos, diseñamos, rompimos prototipos, auditamos flujos y volvimos a construir. Usamos inteligencia artificial para entregar más rápido; cada decisión de diseño y de código la revisa una persona.</p>
         </div>
       </Container>
     </section>

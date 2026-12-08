@@ -6,10 +6,10 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Code2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const products = [
-  { name: 'EnergyEngine', label: 'Sistema tecnológico', image: '/images/projects/energy-capture.png', href: '/proyectos/energy-engine', accent: '#34d399', summary: 'Monitoreo, estructura técnica y operación energética.' },
-  { name: 'Nexo Talento', label: 'Producto digital', image: '/images/projects/nexo-capture.png', href: 'https://www.nexotalento.com', accent: '#22d3ee', summary: 'Experiencia digital para talento y oportunidades.' },
-  { name: 'Electroformación', label: 'Plataforma formativa', image: '/images/projects/electro-local-capture.png', href: '/proyectos/electroformacion', accent: '#fbbf24', summary: 'Formación técnica con contenidos y simuladores.' },
-  { name: 'Modulares GM', label: 'Sitio corporativo', image: '/images/projects/modulares-capture.png', href: 'https://www.modularesgm.com', accent: '#c49a5a', summary: 'Presencia corporativa para soluciones modulares.' },
+  { name: 'EnergyEngine', label: 'Sitio corporativo industrial', image: '/images/projects/energy-desktop.webp', href: '/proyectos/energy-engine', accent: '#34d399', summary: 'Servicio técnico de grupos electrógenos en España y Portugal.' },
+  { name: 'Nexo Talento', label: 'Selección de talento', image: '/images/projects/nexo-desktop.webp', href: 'https://www.nexotalento.com', accent: '#22d3ee', summary: 'Experiencia digital para talento y oportunidades.' },
+  { name: 'Electroformación', label: 'Plataforma formativa', image: '/images/projects/electro-desktop.webp', href: '/proyectos/electroformacion', accent: '#fbbf24', summary: 'Formación técnica con contenidos y simuladores.' },
+  { name: 'Modulares GM', label: 'Sitio corporativo', image: '/images/projects/modulares-desktop.webp', href: 'https://www.modularesgm.com', accent: '#c49a5a', summary: 'Presencia corporativa para soluciones modulares.' },
 ];
 
 export function ServicesHeroVisual() {
@@ -30,16 +30,16 @@ export function ServicesHeroVisual() {
       <div className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
         <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent-tech)]">SinergIA / Studio</p>
-            <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">Productos digitales reales</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent-tech)]">Trabajos recientes</p>
+            <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">Sitios en producción</p>
           </div>
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--accent-ai)]"><Code2 className="h-4 w-4" aria-hidden="true" /></span>
         </div>
 
         <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
           <div className="relative aspect-[1.45] overflow-hidden bg-[var(--bg-surface-muted)]">
-            <Image key={activeProduct.image} src={activeProduct.image} alt={`Captura real de ${activeProduct.name}`} fill priority={activeIndex === 0} sizes="(min-width: 1024px) 420px, 90vw" className="object-cover object-top" />
-            <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-sm"><span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: activeProduct.accent }} />Captura real</span>
+            <Image key={activeProduct.image} src={activeProduct.image} alt={`Sitio de ${activeProduct.name} desarrollado por SinergIA Tech`} fill priority={activeIndex === 0} sizes="(min-width: 1024px) 420px, 90vw" className="object-cover object-top" />
+            <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-sm"><span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: activeProduct.accent }} />En producción</span>
           </div>
           <div className="p-3.5">
             <div className="flex items-start justify-between gap-3">

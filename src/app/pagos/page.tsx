@@ -6,10 +6,11 @@ import { BankTransferPanel } from './components/BankTransferPanel';
 import { CardGatewaysPanel } from './components/CardGatewaysPanel';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Pagos',
+  title: 'Pagar un servicio por transferencia',
   description:
-    'Paga por transferencia bancaria en Ecuador (Banco del Pichincha cuenta 2204511945) sin comisiones, o con tarjeta vía PayPhone Ecuador y Stripe Internacional.',
+    'Paga tu proyecto con SinergIA Tech por transferencia bancaria en Ecuador, sin comisiones, y registra tu comprobante en línea para confirmar tu orden.',
   path: '/pagos',
+  noIndex: true,
 });
 
 interface PagosPageProps {

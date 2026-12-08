@@ -1,0 +1,87 @@
+/* Tokens semanticos para modo claro, modo oscuro y footer siempre oscuro */
+
+:root {
+  color-scheme: light;
+
+  /* Superficies modo claro (marfil arquitectonico + blanco nitido) */
+  --bg-canvas: #f8f8f6;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1f2ef;
+  --bg-surface-elevated: #ffffff;
+  --bg-nav-scrolled: rgba(248, 248, 246, 0.88);
+
+  /* Tipografia modo claro */
+  --text-primary: #111827;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Bordes y reticula blueprint */
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --grid-line: rgba(15, 23, 42, 0.055);
+  --grid-line-strong: rgba(15, 23, 42, 0.1);
+
+  /* Acentos controlados con contraste WCAG AA */
+  --accent-tech: #1d4ed8;
+  --accent-tech-soft: rgba(29, 78, 216, 0.08);
+  --accent-cyan: #0369a1;
+  --accent-energy: #047857;
+  --accent-energy-soft: rgba(4, 120, 87, 0.08);
+  --accent-ai: #4f46e5;
+  --accent-ai-soft: rgba(79, 70, 229, 0.08);
+
+  /* CTA primario */
+  --btn-primary-bg: #111827;
+  --btn-primary-fg: #f8fafc;
+  --btn-primary-hover: #1e293b;
+
+  /* Foco accesible */
+  --focus-ring: #1d4ed8;
+
+  /* Footer siempre oscuro (invariante en ambos modos) */
+  --footer-bg: #07090e;
+  --footer-surface: #0e121b;
+  --footer-border: rgba(148, 163, 184, 0.16);
+  --footer-text: #f4f5f7;
+  --footer-text-secondary: #98a2b3;
+  --footer-text-muted: #667085;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Superficies modo oscuro (obsidiana tecnica + grafito) */
+  --bg-canvas: #080a0f;
+  --bg-surface: #0f131c;
+  --bg-surface-muted: #141925;
+  --bg-surface-elevated: #171d2b;
+  --bg-nav-scrolled: rgba(8, 10, 15, 0.86);
+
+  /* Tipografia modo oscuro con compensacion optica */
+  --text-primary: #f4f5f7;
+  --text-secondary: #a1abbd;
+  --text-muted: #768399;
+
+  /* Bordes y reticula blueprint */
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --grid-line: rgba(148, 163, 184, 0.065);
+  --grid-line-strong: rgba(148, 163, 184, 0.12);
+
+  /* Acentos tecnologicos electricos moderados */
+  --accent-tech: #38bdf8;
+  --accent-tech-soft: rgba(56, 189, 248, 0.11);
+  --accent-cyan: #67e8f9;
+  --accent-energy: #34d399;
+  --accent-energy-soft: rgba(52, 211, 153, 0.11);
+  --accent-ai: #818cf8;
+  --accent-ai-soft: rgba(129, 140, 248, 0.12);
+
+  /* CTA primario */
+  --btn-primary-bg: #f4f5f7;
+  --btn-primary-fg: #080a0f;
+  --btn-primary-hover: #e2e8f0;
+
+  /* Foco accesible */
+  --focus-ring: #38bdf8;
+}

@@ -49,7 +49,7 @@ export function SmallCarousel({ embedded = false }: SmallCarouselProps) {
     {embedded ? (
       <div className="mb-4">
         <p className="font-mono text-xs font-medium text-[var(--accent-tech)]">Ejemplos reales</p>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Proyectos del ecosistema mostrados con las mismas capturas reales en cualquier pantalla.</p>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Sitios y productos reales que muestran nuestro trabajo.</p>
       </div>
     ) : (
       <SectionHeading eyebrow="Proyectos e iniciativas" title="Proyectos de nuestro ecosistema" description="Marcas independientes y proyectos que forman parte de nuestra experiencia." />

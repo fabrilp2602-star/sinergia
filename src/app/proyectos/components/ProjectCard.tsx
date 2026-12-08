@@ -5,11 +5,11 @@ import { MetaLine } from '@/components/ui/MetaLine';
 import { ProjectVisualBlueprint } from '@/components/home/FeaturedProjects/ProjectVisualBlueprint';
 import { isSafeExternalUrl } from '@/lib/utils';
 
-const projectImages: Record<string, string> = {
-  'energy-engine': '/images/projects/energy-capture.png',
-  electroformacion: '/images/projects/electro-local-capture.png',
-  vermilion: '/images/projects/vermilion-live-desktop.png',
-  'nexo-talento': '/images/projects/nexo-capture.png',
+export const projectImages: Record<string, string> = {
+  'energy-engine': '/images/projects/energy-desktop.webp',
+  electroformacion: '/images/projects/electro-desktop.webp',
+  vermilion: '/images/projects/vermilion-desktop.webp',
+  'nexo-talento': '/images/projects/nexo-desktop.webp',
 };
 
 export function ProjectCard({ project }: { project: ProjectItem }) {
@@ -19,9 +19,9 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
         <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
           <picture>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={projectImages[project.slug]} alt={`Captura real de ${project.name} en escritorio`} className="h-full w-full object-contain object-top" loading="lazy" />
+            <img src={projectImages[project.slug]} alt={`Sitio de ${project.name} desarrollado por SinergIA Tech`} className="h-full w-full object-cover object-top" loading="lazy" />
           </picture>
-          <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] text-slate-200 backdrop-blur">Vista real</span>
+          <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] text-slate-200 backdrop-blur">En producción</span>
         </div>
       ) : <ProjectVisualBlueprint variant={project.previewVariant} title={project.name} />}
 

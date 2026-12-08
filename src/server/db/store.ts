@@ -7,7 +7,10 @@ import type {
   PlatformDatabase,
 } from '@/types/platform';
 
-const DATA_DIR = path.resolve(process.cwd(), '.data');
+// En Vercel el sistema de archivos del proyecto es de solo lectura: se usa /tmp (no persistente).
+const DATA_DIR = process.env.VERCEL
+  ? path.resolve('/tmp', 'sinergia-data')
+  : path.resolve(process.cwd(), '.data');
 const DATA_FILE = path.resolve(DATA_DIR, 'sinergia-platform.json');
 
 const DEFAULT_MEDIA_ASSETS: MediaAssetRecord[] = [

@@ -74,9 +74,6 @@ export function EcosystemMap() {
         </div>
         </div>
 
-        <p className="mt-6 max-w-3xl text-xs leading-relaxed text-[var(--text-muted)]">
-          Nota de independencia: SinergIA Tech no presta asesoría jurídica, intermediación de seguros, servicios financieros ni programas educativos regulados en nombre de otras entidades. Los dominios externos solo se enlazan cuando están confirmados.
-        </p>
       </Container>
     </section>
   );

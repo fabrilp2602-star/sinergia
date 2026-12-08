@@ -5,9 +5,9 @@ import { HomeContactCta } from '@/components/home/HomeContactCta';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Proyectos',
+  title: 'Proyectos web y software en Ecuador',
   description:
-    'Portafolio curado e iniciativas del ecosistema SinergIA presentadas con etiquetas claras de estado y relación.',
+    'Sitios, plataformas de reservas y sistemas en producción para turismo, energía, formación y selección de talento. Mira el reto, la solución y la tecnología.',
   path: '/proyectos',
 });
 

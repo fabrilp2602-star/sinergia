@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 import {
   Briefcase,
-  CreditCard,
+  Tag,
   FolderKanban,
   MessageCircle,
   MessageSquare,
@@ -19,7 +19,7 @@ const LEFT_ITEMS = [
 ];
 
 const RIGHT_ITEMS = [
-  { href: '/pagos', label: 'Pagos', icon: CreditCard },
+  { href: '/#oferta-inicial', label: 'Precios', icon: Tag },
   { href: '/contacto', label: 'Contacto', icon: MessageSquare },
 ];
 

@@ -22,7 +22,7 @@ interface ChatTurn {
 
 const STARTER_PROMPTS = [
   '¿Qué incluye la presencia digital desde USD 50?',
-  '¿Cómo pago por transferencia al Banco del Pichincha?',
+  '¿Cómo pago por transferencia al Banco Pichincha?',
   'Quiero automatizar procesos con IA en mi negocio',
 ];
 

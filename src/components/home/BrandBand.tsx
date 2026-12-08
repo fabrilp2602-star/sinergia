@@ -9,7 +9,7 @@ const brands = [
 export function BrandBand() {
   return (
     <section className="brand-band" aria-labelledby="brand-band-title">
-      <h2 id="brand-band-title">Marcas y proyectos independientes de nuestro ecosistema</h2>
+      <p id="brand-band-title" className="brand-band-label">Marcas y proyectos relacionados</p>
       <div className="brand-band-window">
         <div className="brand-band-track">
           {[0, 1].map((copy) => (

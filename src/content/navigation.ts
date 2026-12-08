@@ -3,7 +3,7 @@ import type { NavItem } from '@/types/content';
 export const primaryNavigation: NavItem[] = [
   { label: 'Servicios', href: '/servicios' },
   { label: 'Proyectos', href: '/proyectos' },
-  { label: 'Pagos', href: '/pagos' },
+  { label: 'Precios', href: '/#oferta-inicial' },
   { label: 'Nosotros', href: '/nosotros' },
   { label: 'Contacto', href: '/contacto' },
 ];
@@ -13,10 +13,9 @@ export const footerNavigation = {
     { label: 'Inicio', href: '/' },
     { label: 'Servicios', href: '/servicios' },
     { label: 'Proyectos', href: '/proyectos' },
-    { label: 'Pagos', href: '/pagos' },
+    { label: 'Pagar un servicio', href: '/pagos' },
     { label: 'Nosotros', href: '/nosotros' },
     { label: 'Contacto', href: '/contacto' },
-    { label: 'Panel Admin / CRM', href: '/login' },
   ] satisfies NavItem[],
   capabilities: [
     { label: 'Experiencias web', href: '/servicios#experiencias-digitales' },
@@ -27,7 +26,7 @@ export const footerNavigation = {
     { label: 'Integración de sistemas', href: '/servicios#analitica-integracion' },
   ] satisfies NavItem[],
   legal: [
-    { label: 'Privacidad (borrador)', href: '/privacidad' },
-    { label: 'Términos (borrador)', href: '/terminos' },
+    { label: 'Privacidad', href: '/privacidad' },
+    { label: 'Términos de uso', href: '/terminos' },
   ] satisfies NavItem[],
 };
