@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
@@ -56,7 +57,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
       {/* Sidebar desktop */}
       <aside className="sticky top-0 hidden h-dvh w-68 shrink-0 flex-col self-start border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:flex">
         <div className="flex h-16 items-center justify-between border-b border-[var(--border-subtle)] px-5">
-          <Link href="/admin" className="font-[family-name:var(--font-display)] text-sm font-semibold">
+          <Link href="/admin" className="inline-flex min-w-0 items-center gap-2 font-[family-name:var(--font-display)] text-sm font-semibold">
+            <Image src="/images/brand/sinergia-icon.png" alt="" width={30} height={30} priority className="h-8 w-8 shrink-0 object-contain" />
             SinergIA <span className="text-[var(--accent-tech)]">ERP / CRM</span>
           </Link>
           <span className="rounded border border-[var(--accent-energy)]/40 bg-[var(--accent-energy-soft)] px-2 py-0.5 font-mono text-[10px] uppercase text-[var(--accent-energy)]">
@@ -120,7 +122,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="w-72 max-w-[85vw] border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 flex flex-col">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-              <span className="font-[family-name:var(--font-display)] text-sm font-semibold">
+              <span className="inline-flex items-center gap-2 font-[family-name:var(--font-display)] text-sm font-semibold">
+                <Image src="/images/brand/sinergia-icon.png" alt="" width={28} height={28} className="h-7 w-7 shrink-0 object-contain" />
                 SinergIA ERP / CRM
               </span>
               <button

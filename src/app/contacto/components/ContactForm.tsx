@@ -52,6 +52,7 @@ export function ContactForm({ initialInterest }: ContactFormProps) {
   });
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
+  const [whatsappHandoff, setWhatsappHandoff] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<ContactSubmissionResult | null>(null);
 
@@ -92,6 +93,7 @@ export function ContactForm({ initialInterest }: ContactFormProps) {
 
       if (!ok) {
         if (data.errors) setErrors(data.errors);
+        setWhatsappHandoff(data.whatsappHandoff ?? null);
         setServerError(data.error ?? 'No pudimos registrar tu consulta. Intenta nuevamente o escríbenos por WhatsApp.');
         return;
       }
@@ -155,6 +157,11 @@ export function ContactForm({ initialInterest }: ContactFormProps) {
           className="mb-5 rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-600 dark:text-red-300"
         >
           {serverError}
+          {whatsappHandoff && (
+            <a href={whatsappHandoff} target="_blank" rel="noopener noreferrer" className="mt-2 block font-semibold underline">
+              Continuar por WhatsApp
+            </a>
+          )}
         </div>
       )}
 

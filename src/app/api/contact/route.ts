@@ -90,10 +90,11 @@ export async function POST(request: Request) {
   const safeString = (value: unknown, max: number) =>
     typeof value === 'string' && value.length <= max ? value : undefined;
 
-  // El guardado local puede fallar en hosting de solo lectura; el lead igual se reenvía.
-  let stored = true;
+  // En Vercel el archivo de /tmp no sobrevive entre invocaciones; no lo contamos
+  // como guardado ni confirmamos el formulario si no hay un webhook duradero.
+  let stored = !process.env.VERCEL;
   try {
-    mutateDatabase((db) => {
+    if (stored) mutateDatabase((db) => {
       const newLead: LeadRecord = {
         id: leadId,
         name: values.name,
@@ -170,13 +171,20 @@ export async function POST(request: Request) {
     }
   );
 
-  if (!stored && forwarded.webhook !== 'sent') {
-    console.error('[contact] Lead sin destino duradero', { leadId, forwarded });
-  }
-
   const handoffText = `Hola SinergIA Tech, soy ${values.name}. Acabo de enviar el formulario (ref ${leadId}) sobre: ${interestLabel}.`;
   const whatsappNumber = siteConfig.contactChannels.whatsapp.match(/wa\.me\/(\d+)/)?.[1] ?? '593958839655';
   const whatsappHandoff = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(handoffText)}`;
+
+  if (!stored && forwarded.webhook !== 'sent') {
+    console.error('[contact] Lead sin destino duradero', { leadId, forwarded });
+    return NextResponse.json(
+      {
+        error: 'No pudimos guardar tu solicitud. Escríbenos por WhatsApp para que no se pierda.',
+        whatsappHandoff,
+      },
+      { status: 503 }
+    );
+  }
 
   return NextResponse.json(
     {

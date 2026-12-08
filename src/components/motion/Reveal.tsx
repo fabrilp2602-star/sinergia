@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 
 interface RevealProps {
@@ -11,28 +10,12 @@ interface RevealProps {
 }
 
 /**
- * Animacion de entrada fluida por scroll basada en motion/react (solo transform + opacity).
- * Respeta automaticamente prefers-reduced-motion mediante MotionProvider.
+ * Mantiene el punto de composición sin ocultar contenido antes de hidratar ni
+ * desplazarlo durante la carga. El contenido permanece visible para usuarios,
+ * motores de búsqueda y herramientas de medición desde el primer render.
  */
-export function Reveal({
-  children,
-  className,
-  delayMs = 0,
-  yOffset = 26,
-}: RevealProps) {
+export function Reveal({ children, className }: RevealProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0.6, y: yOffset, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{
-        duration: 0.48,
-        delay: delayMs / 1000,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div className={className}>{children}</div>
   );
 }

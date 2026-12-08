@@ -65,6 +65,7 @@ export function QuickLeadForm({ source = 'inicio', defaultNeed = 'presencia-inic
     try {
       const { ok, data } = await submitLead(values, source);
       if (!ok) {
+        setHandoff(data.whatsappHandoff ?? null);
         setServerError(data.error ?? 'No pudimos enviar tu solicitud. Escríbenos por WhatsApp.');
         setStatus('idle');
         return;
@@ -231,6 +232,7 @@ export function QuickLeadForm({ source = 'inicio', defaultNeed = 'presencia-inic
             {serverError && (
               <p role="alert" className="mt-4 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300">
                 {serverError}
+                {handoff && <a href={handoff} target="_blank" rel="noopener noreferrer" className="mt-2 block font-semibold underline">Continuar por WhatsApp</a>}
               </p>
             )}
 

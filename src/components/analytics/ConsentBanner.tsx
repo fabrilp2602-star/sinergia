@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 
@@ -60,9 +61,14 @@ interface ConsentBannerProps {
 
 /** Aviso de cookies (LOPDP): activa medición publicitaria solo si la persona acepta. */
 export function ConsentBanner({ metaPixelId }: ConsentBannerProps) {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (pathname?.startsWith('/admin') || pathname === '/login') {
+      setVisible(false);
+      return;
+    }
     const stored = readConsent();
     if (stored) {
       applyConsent(stored, metaPixelId);
@@ -70,7 +76,7 @@ export function ConsentBanner({ metaPixelId }: ConsentBannerProps) {
       const timer = window.setTimeout(() => setVisible(true), 1200);
       return () => window.clearTimeout(timer);
     }
-  }, [metaPixelId]);
+  }, [metaPixelId, pathname]);
 
   const decide = (value: ConsentValue) => {
     saveConsent(value);

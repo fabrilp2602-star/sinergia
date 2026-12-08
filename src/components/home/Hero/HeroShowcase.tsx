@@ -2,8 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useState } from 'react';
 import { ArrowUpRight, Bot, CheckCheck, Gauge, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -14,40 +13,17 @@ const SLIDES = [
   { slug: 'nexo-talento', name: 'Nexo Talento', kind: 'Sitio de selección de talento', domain: 'nexotalento.com', src: '/images/projects/nexo-desktop.webp' },
 ] as const;
 
-const ROTATION_MS = 4800;
-
 /**
- * Vitrina del hero: ventana de navegador que rota proyectos reales,
- * con tarjetas flotantes que ilustran lo que construimos (web + WhatsApp con IA).
- * Con "reducir movimiento" activo, la rotación y la flotación se desactivan.
+ * Vitrina estática en la carga inicial: evita ocultar o mover contenido mientras
+ * se miden las métricas. Los proyectos siguen siendo seleccionables manualmente.
  */
 export function HeroShowcase() {
-  const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const slide = SLIDES[index];
-
-  useEffect(() => {
-    if (reduceMotion || paused) return;
-    const timer = window.setInterval(() => setIndex((i) => (i + 1) % SLIDES.length), ROTATION_MS);
-    return () => window.clearInterval(timer);
-  }, [reduceMotion, paused]);
-
-  const float = (delay: number, distance = 8) =>
-    reduceMotion
-      ? {}
-      : {
-          animate: { y: [0, -distance, 0] },
-          transition: { duration: 6, repeat: Infinity, ease: 'easeInOut' as const, delay },
-        };
 
   return (
     <div
       className="relative mx-auto w-full max-w-[640px] [perspective:1200px] lg:mt-6"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
     >
       {/* Ventana trasera para dar profundidad */}
       <div
@@ -55,12 +31,7 @@ export function HeroShowcase() {
         className="absolute -right-3 -top-5 hidden h-[88%] w-[86%] rotate-[3deg] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/60 shadow-xl backdrop-blur-sm sm:block"
       />
 
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 28, rotateX: 8 }}
-        animate={{ opacity: 1, y: 0, rotateX: 0 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-        className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl shadow-black/40"
-      >
+      <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl shadow-black/40">
         {/* Barra del navegador */}
         <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 px-4 py-2.5">
           <div className="flex gap-1.5" aria-hidden="true">
@@ -69,33 +40,16 @@ export function HeroShowcase() {
             <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
           </div>
           <div className="flex min-w-0 flex-1 items-center justify-center">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={slide.domain}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25 }}
-                className="truncate rounded-md bg-[var(--bg-surface)] px-3 py-1 font-mono text-[11px] text-[var(--text-muted)]"
-              >
-                {slide.domain}
-              </motion.span>
-            </AnimatePresence>
+            <span key={slide.domain} className="truncate rounded-md bg-[var(--bg-surface)] px-3 py-1 font-mono text-[11px] text-[var(--text-muted)]">
+              {slide.domain}
+            </span>
           </div>
           <span className="w-10" aria-hidden="true" />
         </div>
 
         {/* Captura que rota */}
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-canvas)]">
-          <AnimatePresence initial={false}>
-            <motion.div
-              key={slide.src}
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0"
-            >
+          <div key={slide.src} className="absolute inset-0">
               <Image
                 src={slide.src}
                 alt={`Sitio de ${slide.name} desarrollado por SinergIA Tech`}
@@ -104,8 +58,7 @@ export function HeroShowcase() {
                 sizes="(min-width: 1024px) 640px, 100vw"
                 className="object-cover object-top"
               />
-            </motion.div>
-          </AnimatePresence>
+          </div>
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
           <Link
             href={`/proyectos/${slide.slug}`}
@@ -142,16 +95,11 @@ export function HeroShowcase() {
             </button>
           ))}
         </div>
-      </motion.div>
+      </div>
 
       {/* Tarjeta flotante: WhatsApp con IA */}
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, x: -24 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.7, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute -left-12 top-[44%] z-10 hidden w-[15.5rem] md:block xl:-left-20"
-      >
-        <motion.div {...float(0)} className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-3.5 shadow-2xl shadow-black/40 backdrop-blur">
+      <div className="absolute left-2 top-[44%] z-10 hidden w-[15.5rem] md:block">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-3.5 shadow-2xl shadow-black/40 backdrop-blur">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -166,17 +114,12 @@ export function HeroShowcase() {
             <p className="text-[11px] leading-snug text-[var(--text-primary)]">Respuesta automática con precio y siguiente paso.</p>
             <CheckCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
       {/* Tarjeta flotante: calidad técnica */}
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, x: 24 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.7, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute -right-2 top-16 z-10 hidden sm:block lg:-right-8"
-      >
-        <motion.div {...float(1.2, 6)} className="flex items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-3.5 py-2.5 shadow-2xl shadow-black/40 backdrop-blur">
+      <div className="absolute right-2 top-16 z-10 hidden sm:block">
+        <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-3.5 py-2.5 shadow-2xl shadow-black/40 backdrop-blur">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-400">
             <Gauge className="h-4 w-4" aria-hidden="true" />
           </span>
@@ -184,8 +127,8 @@ export function HeroShowcase() {
             <p className="text-xs font-semibold text-[var(--text-primary)]">Rápido y listo para Google</p>
             <p className="text-[11px] text-[var(--text-muted)]">Móvil · SEO técnico · Accesible</p>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </div>
   );
 }
