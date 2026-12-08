@@ -234,3 +234,10 @@
 **Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
 **Próximos pasos:** Definir una contraseña administrativa real y completar las credenciales/IDs de Meta y TikTok antes de integrar sus eventos y campañas.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\proxy.ts; C:\dev\proyectos\sinergia-tech\AVANCE.md; deployment Production en Vercel.
+
+## [2026-12-08] - SinergIA Tech - Codex
+**Qué se hizo:** Se unificó visualmente la oferta inicial de USD 50 con el carrusel de proyectos, eliminando el divisor duplicado y reduciendo los espacios que hacían parecer la sección separada.
+**Resultado:** La transición entre la propuesta, “Ejemplos reales” y las capturas queda continua y compacta. Lint, build y `git diff --check` pasan.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar la sección publicada en escritorio y móvil para validar el resultado final con el viewport real.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\home\EntryOffer\EntryOffer.tsx; C:\dev\proyectos\sinergia-tech\src\components\home\FeaturedProjects\SmallCarousel.tsx; C:\dev\proyectos\sinergia-tech\AVANCE.md.
