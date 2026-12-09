@@ -18,7 +18,7 @@ export function EntryOffer() {
         <Reveal>
           <div className="relative overflow-hidden rounded-2xl border border-[var(--accent-tech)]/45 bg-[linear-gradient(135deg,var(--bg-surface),var(--bg-surface-elevated))] p-6 shadow-[0_22px_70px_-32px_rgba(34,211,238,0.45)] sm:p-10">
             <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl" />
-            <div className="grid grid-cols-1 gap-8 pb-6 lg:grid-cols-12 lg:items-end">
+            <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
                 <p className="font-mono text-xs font-medium text-[var(--accent-energy)]">
                   {offer.eyebrow}

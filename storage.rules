@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// ═══════════════════════════════════════════════════════════════════
+//  SinergIA Tech — Reglas de Seguridad Firebase Storage
+//  Estado actual: Storage configurado pero no utilizado en producción.
+//  Todo bloqueado hasta implementar subida de archivos (media assets).
+//  Cuando se active: definir rutas específicas con validación de tipo,
+//  tamaño y autenticación antes de abrir cualquier bucket path.
+// ═══════════════════════════════════════════════════════════════════
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Bloqueo total hasta implementar gestión de archivos
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+  }
+}

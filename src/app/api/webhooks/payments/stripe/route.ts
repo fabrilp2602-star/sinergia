@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const event = verified.event;
   const now = new Date().toISOString();
 
-  mutateDatabase((db) => {
+  await mutateDatabase((db) => {
     // Idempotencia estricta por ID de evento del proveedor
     if (db.processedWebhookEvents.includes(event.id)) {
       return;

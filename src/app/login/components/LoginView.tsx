@@ -3,27 +3,32 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
+import { sendPasswordResetEmail } from 'firebase/auth';
 import { Eye, EyeOff, Loader2, Lock, ShieldCheck } from 'lucide-react';
 import { useAdminAuth } from '@/components/admin/AdminAuthContext';
+import { ForcePasswordChange } from '@/components/admin/ForcePasswordChange';
+import { getClientFirebaseAuth } from '@/lib/firebase/client';
 import { Button } from '@/components/ui/Button';
 
 interface AuthSetupStatus {
-  adminEmailHint: string;
+  configReady?: boolean;
+  adminSdkReady?: boolean;
 }
 
 export function LoginView() {
   const router = useRouter();
-  const { isAuthenticated, login } = useAdminAuth();
+  const { isAuthenticated, forcePasswordChange, login } = useAdminAuth();
 
   const [status, setStatus] = useState<AuthSetupStatus | null>(null);
-  const [email, setEmail] = useState('PABLOFGARCIAF@gmail.com');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [resetMessage, setResetMessage] = useState('');
 
   useEffect(() => {
-    if (isAuthenticated) {
+    if (isAuthenticated && !forcePasswordChange) {
       router.replace('/admin');
       return;
     }
@@ -32,12 +37,7 @@ export function LoginView() {
       .then((res) => res.json())
       .then((data: AuthSetupStatus & { ok?: boolean }) => {
         if (!active) return;
-        setStatus({
-          adminEmailHint: data.adminEmailHint || 'pablofgarciaf@gmail.com',
-        });
-        if (data.adminEmailHint) {
-          setEmail(data.adminEmailHint);
-        }
+        setStatus({ configReady: data.configReady, adminSdkReady: data.adminSdkReady });
       })
       .catch(() => {
         if (!active) return;
@@ -46,7 +46,7 @@ export function LoginView() {
     return () => {
       active = false;
     };
-  }, [isAuthenticated, router]);
+  }, [isAuthenticated, forcePasswordChange, router]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -61,7 +61,22 @@ export function LoginView() {
       return;
     }
 
-    router.push('/admin');
+    if (!result.forcePasswordChange) router.push('/admin');
+  };
+
+  const recoverPassword = async () => {
+    setError(null);
+    setResetMessage('');
+    try {
+      const auth = await getClientFirebaseAuth();
+      await sendPasswordResetEmail(auth, email.trim());
+      setResetMessage('Si el correo pertenece a una cuenta, recibirás el enlace de recuperación.');
+    } catch (resetError) {
+      const code = (resetError as { code?: string })?.code;
+      setError(code === 'auth/user-not-found'
+        ? 'No encontramos una cuenta con ese correo.'
+        : 'No se pudo enviar el enlace. Verifica la configuración de Firebase e intenta de nuevo.');
+    }
   };
 
   const inputClass =
@@ -131,7 +146,7 @@ export function LoginView() {
           </div>
 
 
-          {error && (
+            {error && (
             <p
               role="alert"
               className="rounded-lg border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-600 dark:text-red-300"
@@ -140,7 +155,9 @@ export function LoginView() {
             </p>
           )}
 
-          <Button type="submit" size="lg" disabled={loading || !status} className="w-full">
+          {resetMessage && <p role="status" className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-300">{resetMessage}</p>}
+
+          <Button type="submit" size="lg" disabled={loading || !status?.configReady || !status?.adminSdkReady} className="w-full">
             {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             <span>
               {loading
@@ -148,6 +165,7 @@ export function LoginView() {
                 : 'Entrar al panel interno'}
             </span>
           </Button>
+          <button type="button" onClick={() => void recoverPassword()} disabled={!status?.configReady} className="w-full text-xs text-[var(--text-secondary)] underline disabled:opacity-50">Olvidé mi contraseña</button>
         </form>
 
         <div className="mt-6 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-muted)]">
@@ -160,6 +178,7 @@ export function LoginView() {
           </Link>
         </div>
       </div>
+      {isAuthenticated && forcePasswordChange && <ForcePasswordChange />}
     </section>
   );
 }

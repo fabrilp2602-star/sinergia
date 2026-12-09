@@ -1,6 +1,11 @@
 import type { Permission, RoleName } from '@/types/platform';
 
-export const ROLE_PERMISSIONS: Record<RoleName, Permission[]> = {
+export const ROLE_PERMISSIONS: Partial<Record<RoleName, Permission[]>> = {
+  super: [
+    'crm.leads.read', 'crm.leads.update', 'clients.read', 'clients.manage',
+    'projects.manage', 'quotes.create', 'payments.read', 'payments.verify',
+    'payments.refund', 'content.publish', 'audit.read', 'settings.manage',
+  ],
   owner: [
     'crm.leads.read',
     'crm.leads.update',

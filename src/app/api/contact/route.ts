@@ -91,11 +91,9 @@ export async function POST(request: Request) {
   const safeString = (value: unknown, max: number) =>
     typeof value === 'string' && value.length <= max ? value : undefined;
 
-  // En Vercel el archivo de /tmp no sobrevive entre invocaciones; no lo contamos
-  // como guardado ni confirmamos el formulario si no hay un webhook duradero.
-  let stored = !process.env.VERCEL;
+  let stored = false;
   try {
-    if (stored) mutateDatabase((db) => {
+    await mutateDatabase((db) => {
       const newLead: LeadRecord = {
         id: leadId,
         name: values.name,
@@ -146,6 +144,7 @@ export async function POST(request: Request) {
         detail: `Canal formulario_web · Área ${interestLabel}`,
       });
     });
+    stored = true;
   } catch {
     stored = false;
   }

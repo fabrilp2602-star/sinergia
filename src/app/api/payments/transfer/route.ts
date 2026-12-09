@@ -72,7 +72,7 @@ export async function POST(request: Request) {
     .toString('hex')
     .toUpperCase()}`;
 
-  mutateDatabase((db) => {
+  await mutateDatabase((db) => {
     const order: OrderRecord = {
       id: orderId,
       reference,

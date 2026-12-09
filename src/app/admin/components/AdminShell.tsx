@@ -14,6 +14,7 @@ import {
   RefreshCw,
   ShieldCheck,
   Users,
+  UserRoundCog,
   X,
 } from 'lucide-react';
 import { useAdminAuth } from '@/components/admin/AdminAuthContext';
@@ -27,6 +28,7 @@ const NAV_ITEMS = [
   { href: '/admin/operaciones', label: 'Clientes, Proyectos & Tareas', icon: Briefcase },
   { href: '/admin/pagos', label: 'Cotizaciones & Pagos ERP', icon: CreditCard },
   { href: '/admin/auditoria', label: 'Medios, Roles & Auditoría', icon: ShieldCheck },
+  { href: '/admin/usuarios', label: 'Usuarios y roles', icon: UserRoundCog, superOnly: true },
 ];
 
 export function AdminShell({ children }: { children: ReactNode }) {
@@ -50,7 +52,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
     );
   }
 
-  const currentItem = NAV_ITEMS.find((item) => item.href === pathname) ?? NAV_ITEMS[0];
+  const visibleItems = NAV_ITEMS.filter((item) => !('superOnly' in item) || actor.role === 'super');
+  const currentItem = visibleItems.find((item) => item.href === pathname) ?? visibleItems[0];
 
   return (
     <div className="flex min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-primary)]">
@@ -72,7 +75,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </div>
 
         <nav aria-label="Navegación administrativa" className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
-          {NAV_ITEMS.map((item) => {
+          {visibleItems.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
             return (
@@ -136,7 +139,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               </button>
             </div>
             <nav className="mt-3 flex-1 space-y-1">
-              {NAV_ITEMS.map((item) => {
+              {visibleItems.map((item) => {
                 const Icon = item.icon;
                 const active = pathname === item.href;
                 return (

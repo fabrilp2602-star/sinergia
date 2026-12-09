@@ -11,15 +11,22 @@ import {
 } from '@/server/crm/handlers';
 import { hasAiConfiguration } from '@/server/ai/gemini-client';
 import { readDatabase } from '@/server/db/store';
+import { getFirebaseFirestore } from '@/server/db/firebase-admin';
 import { getPaymentGatewaysStatus } from '@/server/payments/providers';
 import { requireAdminAuth } from '@/server/security/auth';
 import { ROLE_PERMISSIONS } from '@/server/security/permissions';
+import { TECH_ROLES_COLLECTION } from '@/server/security/firebase-auth';
 
 export async function GET(request: Request) {
-  const auth = requireAdminAuth(request, 'crm.leads.read');
+  const auth = await requireAdminAuth(request, 'crm.leads.read');
   if (!auth.ok) return auth.response;
 
-  const db = readDatabase();
+  const db = await readDatabase();
+  const customRoles = await getFirebaseFirestore().collection(TECH_ROLES_COLLECTION).get();
+  const roleMatrix = {
+    ...ROLE_PERMISSIONS,
+    ...Object.fromEntries(customRoles.docs.map((doc) => [doc.id, doc.data().permissions ?? []])),
+  };
   const verifiedRevenueUsd = db.payments
     .filter((p) => p.status === 'pagado')
     .reduce((sum, p) => sum + p.amountUsd, 0);
@@ -62,7 +69,7 @@ export async function GET(request: Request) {
       ),
       gateways: getPaymentGatewaysStatus(),
     },
-    roleMatrix: ROLE_PERMISSIONS,
+    roleMatrix,
   });
 }
 
@@ -77,24 +84,24 @@ export async function POST(request: Request) {
   const resource = String(body.resource ?? '');
 
   if (resource === 'project') {
-    const auth = requireAdminAuth(request, 'projects.manage');
-    return auth.ok ? createProjectRecord(auth.actor, body) : auth.response;
+    const auth = await requireAdminAuth(request, 'projects.manage');
+    return auth.ok ? await createProjectRecord(auth.actor, body) : auth.response;
   }
   if (resource === 'task') {
-    const auth = requireAdminAuth(request, 'projects.manage');
-    return auth.ok ? createTaskRecord(auth.actor, body) : auth.response;
+    const auth = await requireAdminAuth(request, 'projects.manage');
+    return auth.ok ? await createTaskRecord(auth.actor, body) : auth.response;
   }
   if (resource === 'quote') {
-    const auth = requireAdminAuth(request, 'quotes.create');
-    return auth.ok ? createQuoteRecord(auth.actor, body) : auth.response;
+    const auth = await requireAdminAuth(request, 'quotes.create');
+    return auth.ok ? await createQuoteRecord(auth.actor, body) : auth.response;
   }
   if (resource === 'media') {
-    const auth = requireAdminAuth(request, 'content.publish');
-    return auth.ok ? createMediaRecord(auth.actor, body) : auth.response;
+    const auth = await requireAdminAuth(request, 'content.publish');
+    return auth.ok ? await createMediaRecord(auth.actor, body) : auth.response;
   }
   if (resource === 'whatsapp_test') {
-    const auth = requireAdminAuth(request, 'crm.leads.update');
-    return auth.ok ? runWhatsAppAiTest(auth.actor, body) : auth.response;
+    const auth = await requireAdminAuth(request, 'crm.leads.update');
+    return auth.ok ? await runWhatsAppAiTest(auth.actor, body) : auth.response;
   }
 
   return NextResponse.json({ error: 'Recurso no soportado.' }, { status: 400 });
@@ -112,23 +119,23 @@ export async function PATCH(request: Request) {
   const id = String(body.id ?? '');
 
   if (resource === 'lead') {
-    const auth = requireAdminAuth(request, 'crm.leads.update');
-    return auth.ok ? patchLeadRecord(auth.actor, id, body) : auth.response;
+    const auth = await requireAdminAuth(request, 'crm.leads.update');
+    return auth.ok ? await patchLeadRecord(auth.actor, id, body) : auth.response;
   }
   if (resource === 'payment_verify') {
-    const auth = requireAdminAuth(request, 'payments.verify');
-    return auth.ok ? patchPaymentVerify(auth.actor, id, body) : auth.response;
+    const auth = await requireAdminAuth(request, 'payments.verify');
+    return auth.ok ? await patchPaymentVerify(auth.actor, id, body) : auth.response;
   }
   if (resource === 'project_status' || resource === 'task_status') {
-    const auth = requireAdminAuth(request, 'projects.manage');
+    const auth = await requireAdminAuth(request, 'projects.manage');
     return auth.ok
-      ? patchOperationalStatus(auth.actor, resource, id, String(body.status ?? ''))
+      ? await patchOperationalStatus(auth.actor, resource, id, String(body.status ?? ''))
       : auth.response;
   }
   if (resource === 'quote_status') {
-    const auth = requireAdminAuth(request, 'quotes.create');
+    const auth = await requireAdminAuth(request, 'quotes.create');
     return auth.ok
-      ? patchOperationalStatus(auth.actor, resource, id, String(body.status ?? ''))
+      ? await patchOperationalStatus(auth.actor, resource, id, String(body.status ?? ''))
       : auth.response;
   }
 

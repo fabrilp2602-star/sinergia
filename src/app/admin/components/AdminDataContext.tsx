@@ -59,7 +59,7 @@ export interface AdminCrmSnapshot {
   mediaAssets: MediaAssetRecord[];
   auditLogs: AuditLogRecord[];
   integrations: AdminIntegrationsStatus;
-  roleMatrix: Record<RoleName, Permission[]>;
+  roleMatrix: Partial<Record<RoleName, Permission[]>>;
 }
 
 interface AdminDataContextValue {

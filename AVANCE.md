@@ -282,3 +282,24 @@
 **Skills usadas/modificadas:** reglas-seguridad, registrar-avance, computer-use, built-in-browser.
 **Próximos pasos:** Esperar autorización expresa para aceptar los términos de Google y continuar la ficha; conectar Search Console; revisar datos GA4 después del deploy.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\docs\AUDITORIA_SEO_CAPTACION_2026-12-08.md; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-09] - SinergIA Tech - Codex
+**Qué se hizo:** Se comparó el estado de autenticación de localhost y producción mediante GET de solo lectura.
+**Resultado:** Local tiene credencial Owner almacenada y producción depende de `ADMIN_PASSCODE`; ambas responden 200, pero la credencial local no se sincroniza automáticamente. `SESSION_SECRET` debe ser estable en Vercel para validar tokens entre funciones. No se probó ninguna contraseña ni se alteró configuración externa.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Confirmar que el valor de producción de `ADMIN_PASSCODE` coincida con la contraseña que se intenta usar y que `SESSION_SECRET` esté configurado de forma estable; volver a probar login y acceso a datos.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-09] - SinergIA Tech - Codex
+**Qué se hizo:** Se eliminó el precio duplicado de la oferta inicial, se redujo el espacio antes de los ejemplos y se reescribieron los textos de alcance y costos adicionales en español claro.
+**Resultado:** Se revisó la sección en localhost a resolución amplia; el precio aparece una sola vez y la transición a los proyectos quedó más compacta.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar la página completa antes de publicar; estos cambios son locales.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\content\pricing.ts; C:\dev\proyectos\sinergia-tech\src\components\home\EntryOffer\EntryOffer.tsx; C:\dev\proyectos\sinergia-tech\src\components\home\FeaturedProjects\SmallCarousel.tsx; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-09] - SinergIA Tech - Codex
+**Qué se hizo:** Se sustituyó el login propio por Firebase Authentication, se añadió autorización por perfil Firestore `user_tech`, verificación del correo, cambio obligatorio de contraseña con política de complejidad y recuperación. Se preparó un script idempotente para el primer perfil y una sección de administración para crear usuarios y roles del proyecto.
+**Resultado:** `npm run lint` pasa; `/login` responde 200 y el endpoint informa que falta la configuración pública web de Firebase. No se ejecutó el aprovisionamiento ni se migraron/borraron datos locales porque falta confirmar la rotación de la credencial Admin expuesta anteriormente y completar la configuración web.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Rotar la clave de servicio en Google Cloud y actualizarla directamente en `.env` y Vercel; completar los seis valores `NEXT_PUBLIC_FIREBASE_*`; ejecutar `npm run provision:super`; desplegar y verificar inicio, cambio/recuperación de contraseña y reglas antes de migrar `.data`.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\server\security\firebase-auth.ts; C:\dev\proyectos\sinergia-tech\src\server\security\auth.ts; C:\dev\proyectos\sinergia-tech\src\server\db\firebase-admin.ts; C:\dev\proyectos\sinergia-tech\src\lib\firebase\client.ts; C:\dev\proyectos\sinergia-tech\src\components\admin\AdminAuthContext.tsx; C:\dev\proyectos\sinergia-tech\src\components\admin\ForcePasswordChange.tsx; C:\dev\proyectos\sinergia-tech\src\app\login\components\LoginView.tsx; C:\dev\proyectos\sinergia-tech\src\app\api\admin\auth\route.ts; C:\dev\proyectos\sinergia-tech\src\app\api\admin\crm\route.ts; C:\dev\proyectos\sinergia-tech\src\app\api\admin\users\route.ts; C:\dev\proyectos\sinergia-tech\src\app\admin\usuarios\page.tsx; C:\dev\proyectos\sinergia-tech\src\app\admin\usuarios\UsersRolesManager.tsx; C:\dev\proyectos\sinergia-tech\scripts\provision-super-admin.mjs; C:\dev\proyectos\sinergia-tech\package.json; C:\dev\proyectos\sinergia-tech\src\types\platform.ts; C:\dev\proyectos\sinergia-tech\src\server\security\permissions.ts; C:\dev\proyectos\sinergia-tech\AVANCE.md.

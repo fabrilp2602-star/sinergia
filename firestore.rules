@@ -1,0 +1,111 @@
+rules_version = '2';
+
+// ═══════════════════════════════════════════════════════════════════
+//  SinergIA Tech — Reglas de Seguridad Firestore
+//  Principio: todo acceso de datos ocurre vía Firebase Admin SDK
+//  (server-side, Next.js API routes). El cliente web solo autentica
+//  con Firebase Auth — NUNCA lee ni escribe Firestore directamente.
+//  Admin SDK ignora estas reglas; los clientes están bloqueados.
+// ═══════════════════════════════════════════════════════════════════
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Funciones auxiliares ────────────────────────────────────────
+
+    // Verifica que la solicitud viene de un usuario autenticado
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Verifica que el usuario autenticado tiene el uid dado
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // ── Perfil de usuario técnico ───────────────────────────────────
+    // Lectura propia permitida: el SDK cliente necesita el uid para
+    // construir el bearer token inicial antes de llamar al API route.
+    // Escritura: exclusiva del Admin SDK (server).
+    match /user_tech/{uid} {
+      allow get: if isOwner(uid);
+      allow list:  if false;
+      allow write: if false;
+    }
+
+    // ── Roles de usuario técnico ────────────────────────────────────
+    // Sólo lectura autenticada (para validar permisos en cliente si
+    // se agrega UI de roles en el futuro). Admin SDK escribe.
+    match /user_tech_roles/{roleId} {
+      allow get:   if isAuthenticated();
+      allow list:  if false;
+      allow write: if false;
+    }
+
+    // ── Datos de plataforma (Admin SDK exclusivo) ───────────────────
+    // Leads, clientes, proyectos, tareas, cotizaciones, órdenes,
+    // pagos, conversaciones, assets, auditoría, credenciales, eventos.
+    // Ningún cliente web debe leer ni escribir estos datos directamente.
+
+    match /sinergia_platform_admin_credentials/{docId} {
+      allow read, write: if false;
+    }
+
+    match /sinergia_platform_leads/{docId} {
+      allow read, write: if false;
+    }
+
+    match /sinergia_platform_clients/{docId} {
+      allow read, write: if false;
+    }
+
+    match /sinergia_platform_projects/{docId} {
+      allow read, write: if false;
+    }
+
+    match /sinergia_platform_tasks/{docId} {
+      allow read, write: if false;
+    }
+
+    match /sinergia_platform_quotes/{docId} {
+      allow read, write: if false;
+    }
+
+    match /sinergia_platform_orders/{docId} {
+      allow read, write: if false;
+    }
+
+    match /sinergia_platform_payments/{docId} {
+      allow read, write: if false;
+    }
+
+    match /sinergia_platform_processed_events/{docId} {
+      allow read, write: if false;
+    }
+
+    match /sinergia_platform_conversations/{convId} {
+      allow read, write: if false;
+
+      // Subcolección de mensajes — igualmente bloqueada al cliente
+      match /messages/{msgId} {
+        allow read, write: if false;
+      }
+    }
+
+    match /sinergia_platform_media_assets/{docId} {
+      allow read, write: if false;
+    }
+
+    match /sinergia_platform_audit_logs/{docId} {
+      allow read, write: if false;
+    }
+
+    // ── Regla de cierre (catch-all) ─────────────────────────────────
+    // Cualquier colección futura o no listada arriba queda bloqueada
+    // hasta que se agregue explícitamente con la intención correcta.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+  }
+}

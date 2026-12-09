@@ -1,11 +1,13 @@
 export type RoleName =
+  | 'super'
   | 'owner'
   | 'admin'
   | 'ventas'
   | 'operaciones'
   | 'finanzas'
   | 'editor'
-  | 'readonly';
+  | 'readonly'
+  | (string & {});
 
 export type Permission =
   | 'crm.leads.read'

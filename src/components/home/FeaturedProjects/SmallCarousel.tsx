@@ -49,12 +49,12 @@ export function SmallCarousel({ embedded = false }: SmallCarouselProps) {
     {embedded ? (
       <div className="mb-4">
         <p className="font-mono text-xs font-medium text-[var(--accent-tech)]">Ejemplos reales</p>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Sitios y productos reales que muestran nuestro trabajo.</p>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Sitios web y productos digitales de nuestro ecosistema.</p>
       </div>
     ) : (
       <SectionHeading eyebrow="Proyectos e iniciativas" title="Proyectos de nuestro ecosistema" description="Marcas independientes y proyectos que forman parte de nuestra experiencia." />
     )}
-    <div className="mx-auto mt-6 max-w-[340px] md:max-w-[1020px]" role="region" aria-roledescription="carrusel" aria-label="Proyectos del ecosistema">
+    <div className="mx-auto mt-5 max-w-[340px] md:max-w-[1020px]" role="region" aria-roledescription="carrusel" aria-label="Proyectos del ecosistema">
       <div ref={track} onScroll={onScroll} onPointerDown={() => { pause.current = Date.now() + 5000; }} onTouchEnd={() => { pause.current = Date.now() + 5000; }} className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {[0, 1, 2].map((copy) => items.map((item) => <div key={`${copy}-${item.name}`} className="w-full md:w-1/3 shrink-0 snap-start snap-always px-1" aria-hidden={copy !== 1}>
           <article className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
@@ -71,7 +71,7 @@ export function SmallCarousel({ embedded = false }: SmallCarouselProps) {
   </>;
 
   if (embedded) {
-    return <div id="proyectos" className="mt-6 border-t border-[var(--border-subtle)] pt-6">{content}</div>;
+    return <div id="proyectos" className="mt-0 border-t border-[var(--border-subtle)] pt-4">{content}</div>;
   }
 
   return <section id="proyectos" className="border-b border-[var(--border-subtle)] py-20 sm:py-24"><Container>{content}</Container></section>;

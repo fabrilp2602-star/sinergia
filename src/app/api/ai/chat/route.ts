@@ -99,7 +99,7 @@ export async function POST(request: Request) {
 
   let linkedLeadId: string | undefined;
 
-  mutateDatabase((db) => {
+  await mutateDatabase((db) => {
     let conv: ConversationRecord | undefined = db.conversations.find((c) => c.id === convId);
     if (!conv) {
       conv = {

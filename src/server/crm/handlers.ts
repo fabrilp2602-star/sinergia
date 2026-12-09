@@ -55,7 +55,7 @@ const VALID_QUOTE_STATUSES = new Set<QuoteStatus>([
   'vencida',
 ]);
 
-export function createProjectRecord(actor: SessionActor, body: Record<string, unknown>) {
+export async function createProjectRecord(actor: SessionActor, body: Record<string, unknown>) {
   const now = new Date().toISOString();
   const name = String(body.name ?? '').trim().slice(0, 120);
   const clientId = String(body.clientId ?? '').trim();
@@ -65,7 +65,7 @@ export function createProjectRecord(actor: SessionActor, body: Record<string, un
     return NextResponse.json({ error: 'Nombre del proyecto requerido.' }, { status: 400 });
   }
 
-  const created = mutateDatabase((db) => {
+  const created = await mutateDatabase((db) => {
     const client = db.clients.find((c) => c.id === clientId);
     const record: ProjectRecord = {
       id: generateId('prj'),
@@ -94,7 +94,7 @@ export function createProjectRecord(actor: SessionActor, body: Record<string, un
   return NextResponse.json({ ok: true, project: created }, { status: 201 });
 }
 
-export function createTaskRecord(actor: SessionActor, body: Record<string, unknown>) {
+export async function createTaskRecord(actor: SessionActor, body: Record<string, unknown>) {
   const now = new Date().toISOString();
   const title = String(body.title ?? '').trim().slice(0, 140);
   const projectId = String(body.projectId ?? '').trim();
@@ -102,7 +102,7 @@ export function createTaskRecord(actor: SessionActor, body: Record<string, unkno
     return NextResponse.json({ error: 'Título y proyecto requeridos.' }, { status: 400 });
   }
 
-  const created = mutateDatabase((db) => {
+  const created = await mutateDatabase((db) => {
     const task: TaskRecord = {
       id: generateId('tsk'),
       projectId,
@@ -130,7 +130,7 @@ export function createTaskRecord(actor: SessionActor, body: Record<string, unkno
   return NextResponse.json({ ok: true, task: created }, { status: 201 });
 }
 
-export function createQuoteRecord(actor: SessionActor, body: Record<string, unknown>) {
+export async function createQuoteRecord(actor: SessionActor, body: Record<string, unknown>) {
   const now = new Date().toISOString();
   const clientOrLeadName = String(body.clientOrLeadName ?? '').trim().slice(0, 120);
   const contact = String(body.contact ?? '').trim().slice(0, 120);
@@ -156,7 +156,7 @@ export function createQuoteRecord(actor: SessionActor, body: Record<string, unkn
   const taxUsd = (subtotalUsd * taxRatePercent) / 100;
   const totalUsd = subtotalUsd + taxUsd;
 
-  const created = mutateDatabase((db) => {
+  const created = await mutateDatabase((db) => {
     const quote: QuoteRecord = {
       id: generateId('quo'),
       code: `COT-${new Date().getFullYear()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`,
@@ -188,7 +188,7 @@ export function createQuoteRecord(actor: SessionActor, body: Record<string, unkn
   return NextResponse.json({ ok: true, quote: created }, { status: 201 });
 }
 
-export function createMediaRecord(actor: SessionActor, body: Record<string, unknown>) {
+export async function createMediaRecord(actor: SessionActor, body: Record<string, unknown>) {
   const now = new Date().toISOString();
   const title = String(body.title ?? '').trim();
   const url = String(body.url ?? '').trim();
@@ -205,7 +205,7 @@ export function createMediaRecord(actor: SessionActor, body: Record<string, unkn
     );
   }
 
-  const created = mutateDatabase((db) => {
+  const created = await mutateDatabase((db) => {
     const asset: MediaAssetRecord = {
       id: generateId('med'),
       title: title.slice(0, 100),
@@ -258,7 +258,7 @@ export async function runWhatsAppAiTest(
     );
   }
 
-  mutateDatabase((db) => {
+  await mutateDatabase((db) => {
     const leadId = generateId('lead');
     db.leads.unshift({
       id: leadId,
@@ -313,7 +313,7 @@ export async function runWhatsAppAiTest(
   return NextResponse.json({ ok: true, aiReply }, { status: 201 });
 }
 
-export function patchLeadRecord(
+export async function patchLeadRecord(
   actor: SessionActor,
   id: string,
   body: Record<string, unknown>
@@ -323,7 +323,7 @@ export function patchLeadRecord(
     return NextResponse.json({ error: 'Etapa de CRM no válida.' }, { status: 400 });
   }
 
-  const updated = mutateDatabase((db) => {
+  const updated = await mutateDatabase((db) => {
     const lead = db.leads.find((item) => item.id === id);
     if (!lead) return null;
 
@@ -382,14 +382,14 @@ export function patchLeadRecord(
   return NextResponse.json({ ok: true, lead: updated });
 }
 
-export function patchPaymentVerify(
+export async function patchPaymentVerify(
   actor: SessionActor,
   id: string,
   body: Record<string, unknown>
 ) {
   const now = new Date().toISOString();
   const decision = body.decision === 'approve' ? 'approve' : 'reject';
-  const updated = mutateDatabase((db) => {
+  const updated = await mutateDatabase((db) => {
     const payment = db.payments.find((p) => p.id === id);
     if (!payment) return null;
 
@@ -422,7 +422,7 @@ export function patchPaymentVerify(
   return NextResponse.json({ ok: true, payment: updated });
 }
 
-export function patchOperationalStatus(
+export async function patchOperationalStatus(
   actor: SessionActor,
   resource: 'project_status' | 'task_status' | 'quote_status',
   id: string,
@@ -434,7 +434,7 @@ export function patchOperationalStatus(
     if (!VALID_PROJECT_STATUSES.has(rawStatus as ProjectStatus)) {
       return NextResponse.json({ error: 'Estado de proyecto no válido.' }, { status: 400 });
     }
-    const updated = mutateDatabase((db) => {
+    const updated = await mutateDatabase((db) => {
       const prj = db.projects.find((p) => p.id === id);
       if (!prj) return null;
       prj.status = rawStatus as ProjectStatus;
@@ -457,7 +457,7 @@ export function patchOperationalStatus(
     if (!VALID_TASK_STATUSES.has(rawStatus as TaskStatus)) {
       return NextResponse.json({ error: 'Estado de tarea no válido.' }, { status: 400 });
     }
-    const updated = mutateDatabase((db) => {
+    const updated = await mutateDatabase((db) => {
       const task = db.tasks.find((t) => t.id === id);
       if (!task) return null;
       task.status = rawStatus as TaskStatus;
@@ -478,7 +478,7 @@ export function patchOperationalStatus(
   if (!VALID_QUOTE_STATUSES.has(rawStatus as QuoteStatus)) {
     return NextResponse.json({ error: 'Estado de cotización no válido.' }, { status: 400 });
   }
-  const updated = mutateDatabase((db) => {
+  const updated = await mutateDatabase((db) => {
     const quote = db.quotes.find((q) => q.id === id);
     if (!quote) return null;
     quote.status = rawStatus as QuoteStatus;

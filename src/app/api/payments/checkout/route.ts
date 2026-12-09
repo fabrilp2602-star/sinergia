@@ -112,7 +112,7 @@ export async function POST(request: Request) {
   }
 
   const now = new Date().toISOString();
-  mutateDatabase((db) => {
+  await mutateDatabase((db) => {
     const order: OrderRecord = {
       id: orderId,
       reference,

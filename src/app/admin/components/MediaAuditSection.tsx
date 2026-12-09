@@ -7,8 +7,8 @@ import { Button } from '@/components/ui/Button';
 
 const ENV_VARS_CHECKLIST = [
   { name: 'GEMINI_* / NVIDIA_* / XAI_* / GROK_*', scope: 'Pool de IA para Chatbot, Formulario y WhatsApp' },
-  { name: 'ADMIN_PASSCODE', scope: 'Override opcional de contraseña Owner en servidor' },
-  { name: 'SESSION_SECRET', scope: 'Firma HMAC-SHA256 de tokens Bearer administrativos' },
+  { name: 'FIREBASE_SERVICE_ACCOUNT_JSON', scope: 'Firebase Admin SDK; solo servidor, nunca publicar' },
+  { name: 'NEXT_PUBLIC_FIREBASE_API_KEY / AUTH_DOMAIN / PROJECT_ID / STORAGE_BUCKET / MESSAGING_SENDER_ID / APP_ID', scope: 'Configuración pública de la app Firebase Web' },
   { name: 'PAYPHONE_TOKEN / PAYPHONE_STORE_ID', scope: 'Pasarela tarjetas Ecuador (PayPhone)' },
   { name: 'STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET', scope: 'Pasarela tarjetas Internacional (Stripe)' },
   {
@@ -126,11 +126,11 @@ export function MediaAuditSection() {
         <div className="flex items-center gap-2">
           <KeyRound className="h-4 w-4 text-[var(--accent-ai)]" />
           <h2 className="font-[family-name:var(--font-display)] text-base font-semibold">
-            Checklist de variables de entorno (servidor)
+            Checklist de variables de entorno
           </h2>
         </div>
         <p className="mt-1 text-xs text-[var(--text-muted)]">
-          Por seguridad, aquí solo se listan nombres de variables. Configúralas en Settings &gt; Secrets o en tu proveedor de hosting.
+          Aquí solo se listan nombres, nunca valores. La clave Admin es privada; la configuración NEXT_PUBLIC es visible en el navegador.
         </p>
         <div className="mt-3 divide-y divide-[var(--border-subtle)] text-xs">
           {ENV_VARS_CHECKLIST.map((row) => (
@@ -158,7 +158,7 @@ export function MediaAuditSection() {
             >
               <p className="font-mono font-semibold uppercase text-[var(--accent-tech)]">{role}</p>
               <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-[var(--text-secondary)]">
-                {perms.join(' · ')}
+                {(perms ?? []).join(' · ')}
               </p>
             </div>
           ))}

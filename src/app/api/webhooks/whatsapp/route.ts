@@ -93,7 +93,7 @@ export async function POST(request: Request) {
     aiReply = null;
   }
 
-  mutateDatabase((db) => {
+  await mutateDatabase((db) => {
     let conv: ConversationRecord | undefined = db.conversations.find(
       (c) => c.channel === 'whatsapp_ia' && c.externalPhone === phone
     );
