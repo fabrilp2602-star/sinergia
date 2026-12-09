@@ -176,6 +176,7 @@ export async function POST(request: Request) {
   const whatsappNumber = siteConfig.contactChannels.whatsapp.match(/wa\.me\/(\d+)/)?.[1] ?? '593958839655';
   const whatsappHandoff = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(handoffText)}`;
 
+  // No confirmamos una solicitud que no llegó a un destino duradero.
   if (!stored && forwarded.webhook !== 'sent') {
     console.error('[contact] Lead sin destino duradero', { leadId, forwarded });
     return NextResponse.json(

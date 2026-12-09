@@ -5,9 +5,9 @@ export const siteConfig = {
   locale: 'es_419',
   language: 'es',
   titleTemplate: '%s | SinergIA Tech',
-  defaultTitle: 'SinergIA Tech — De la idea al sistema. Del sistema al crecimiento.',
+  defaultTitle: 'SinergIA Tech — Más clientes. Menos trabajo manual.',
   defaultDescription:
-    'Diseñamos y construimos sitios web, plataformas, automatizaciones e inteligencia artificial aplicada para personas y empresas que quieren avanzar con claridad.',
+    'Diseño web, automatización de procesos y soluciones de inteligencia artificial para empresas en Ecuador.',
   ogImage: '/images/og/sinergia-og.png',
   /**
    * Canales externos pendientes de confirmacion oficial.

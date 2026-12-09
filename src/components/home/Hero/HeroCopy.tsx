@@ -6,9 +6,9 @@ import { brandContent } from '@/content/brand';
 import { LinkButton } from '@/components/ui/Button';
 
 const HERO_HIGHLIGHTS = [
-  'Landing profesional desde USD 50, con hosting del primer año',
-  'Atención automática 24/7 por WhatsApp con inteligencia artificial',
-  'Un solo equipo para web, software y automatización',
+  'Sitios web que explican tu oferta y facilitan el contacto',
+  'Automatización definida a partir de tus procesos y herramientas',
+  'Alcance y costos acordados antes de comenzar',
 ];
 
 export function HeroCopy() {

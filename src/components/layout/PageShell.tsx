@@ -7,6 +7,7 @@ import { SiteFooter } from './SiteFooter';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { MobileBottomNav } from './MobileBottomNav';
 import { SinergiaChatbot } from '@/components/ai/SinergiaChatbot';
+import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat';
 
 export function PageShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? '';
@@ -36,6 +37,7 @@ export function PageShell({ children }: { children: ReactNode }) {
         <SiteFooter />
       </div>
       <SinergiaChatbot />
+      <WhatsAppFloat />
       <MobileBottomNav />
     </div>
   );

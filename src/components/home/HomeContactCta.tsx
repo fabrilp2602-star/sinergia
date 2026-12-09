@@ -5,7 +5,7 @@ import { siteConfig } from '@/lib/site-config';
 import { QuickLeadForm } from '@/components/home/QuickLead/QuickLeadForm';
 
 const PROMISES = [
-  { icon: Clock3, text: 'Respuesta en menos de 24 horas hábiles' },
+  { icon: Clock3, text: 'Revisamos tu solicitud antes de proponer una solución' },
   { icon: ShieldCheck, text: 'Precio cerrado antes de empezar, sin costos ocultos' },
   { icon: MessageCircle, text: 'Todo el seguimiento por WhatsApp' },
 ] as const;

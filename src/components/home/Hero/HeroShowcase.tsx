@@ -105,13 +105,13 @@ export function HeroShowcase() {
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-[var(--text-primary)]">Cliente por WhatsApp</p>
-              <p className="truncate text-[11px] text-[var(--text-muted)]">«¿Cuánto cuesta una web?»</p>
+              <p className="text-xs font-semibold text-[var(--text-primary)]">Soluciones para tu operación</p>
+              <p className="truncate text-[11px] text-[var(--text-muted)]">Web · software · automatización</p>
             </div>
           </div>
           <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-[var(--accent-tech-soft)] px-3 py-2">
             <Bot className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-tech)]" aria-hidden="true" />
-            <p className="text-[11px] leading-snug text-[var(--text-primary)]">Respuesta automática con precio y siguiente paso.</p>
+            <p className="text-[11px] leading-snug text-[var(--text-primary)]">Tecnología elegida según el reto de tu negocio.</p>
             <CheckCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
           </div>
         </div>

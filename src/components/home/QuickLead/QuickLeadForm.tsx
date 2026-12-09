@@ -100,7 +100,7 @@ export function QuickLeadForm({ source = 'inicio', defaultNeed = 'presencia-inic
               ¡Listo, {name.split(' ')[0]}!
             </h3>
             <p className="mt-2 text-base leading-relaxed text-[var(--text-secondary)]">
-              Recibimos tu solicitud de <strong className="text-[var(--text-primary)]">{needLabel}</strong>. Te escribimos por WhatsApp en menos de 24 horas hábiles.
+              Recibimos tu solicitud de <strong className="text-[var(--text-primary)]">{needLabel}</strong>. Te contactaremos por WhatsApp después de revisarla.
             </p>
             {handoff && (
               <a

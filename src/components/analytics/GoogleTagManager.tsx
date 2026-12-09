@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 
-export const GTM_ID = 'GTM-54VT4PBS';
+export const GTM_ID = 'GTM-538C29RD';
 export const GA_MEASUREMENT_ID = 'G-NF720G6B0D';
 const TIKTOK_PIXEL_ID = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
 const CONSENT_KEY = 'sinergia-consent';

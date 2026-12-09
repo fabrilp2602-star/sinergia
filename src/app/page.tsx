@@ -9,7 +9,7 @@ import { createPageMetadata } from '@/lib/metadata';
 export const metadata = createPageMetadata({
   title: 'Desarrollo web y automatización con IA en Ecuador | SinergIA',
   description:
-    'Landing profesional desde USD 50, sitios web, sistemas a medida y WhatsApp con IA para pymes en Ecuador. Cotiza gratis y recibe respuesta en 24 horas.',
+    'Diseño web, automatización de procesos y soluciones de inteligencia artificial para empresas en Ecuador. Cuéntanos qué quieres mejorar y definimos el alcance contigo.',
   path: '/',
 });
 

@@ -8,10 +8,10 @@ export const brandContent = {
     'SinergIA Tech conecta tecnología, estrategia e innovación para convertir ideas y necesidades empresariales en soluciones digitales reales.',
   hero: {
     eyebrow: 'Estudio de software y automatización · Ecuador',
-    headlineLine1: 'De la idea al sistema.',
-    headlineLine2: 'Del sistema al crecimiento.',
+    headlineLine1: 'Más clientes.',
+    headlineLine2: 'Menos trabajo manual.',
     subtitle:
-      'Sitios web, sistemas a medida y WhatsApp con inteligencia artificial para pymes en Ecuador. Precio claro desde el primer mensaje.',
+      'Diseñamos sitios web y conectamos procesos con software e inteligencia artificial para ayudar a empresas en Ecuador a trabajar y vender con más claridad.',
     primaryCta: {
       label: 'Cotiza por WhatsApp',
       href: 'https://wa.me/593958839655?text=Hola%20SinergIA%20Tech%2C%20quiero%20consultar%20mi%20proyecto',
