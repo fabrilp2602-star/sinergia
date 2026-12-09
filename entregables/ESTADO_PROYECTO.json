@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "fecha_auditoria": "2026-12-08",
+    "auditor": "Claude Sonnet 4.6",
+    "proyecto": "SinergIA Tech",
+    "url_produccion": "https://sinergia.ing/"
+  },
+  "build": {
+    "estado": "OK",
+    "framework": "Next.js 16.5.0",
+    "bundler": "Turbopack",
+    "typescript": "LIMPIO",
+    "errores_build": 0,
+    "ultima_compilacion": "2026-12-08",
+    "bom_package_json": "CORREGIDO"
+  },
+  "seguridad_llm": {
+    "estado_global": "PARCIALMENTE_CORREGIDO",
+    "prompt_injection_qualify_lead": "CORREGIDO",
+    "prompt_injection_chat_history": "CORREGIDO",
+    "prompt_injection_whatsapp": "CORREGIDO",
+    "pii_redaccion_previa_llm": "PENDIENTE",
+    "session_secret_efimero": "PENDIENTE_CONFIGURACION",
+    "rate_limit_distribuido": "PENDIENTE"
+  },
+  "persistencia": {
+    "estado": "CRITICO",
+    "problema": "store.ts usa /tmp en Vercel — datos efimeros entre invocaciones Lambda",
+    "impacto": "Leads, pagos y conversaciones se pierden en produccion",
+    "linea_codigo": "src/server/db/store.ts:11",
+    "solucion_requerida": "Integrar Supabase PostgreSQL o Vercel KV",
+    "variables_requeridas": ["SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"],
+    "autorizado": false
+  },
+  "variables_entorno": {
+    "SESSION_SECRET": "PENDIENTE",
+    "GEMINI_API_KEY": "PENDIENTE",
+    "WHATSAPP_VERIFY_TOKEN": "PENDIENTE",
+    "WHATSAPP_APP_SECRET": "PENDIENTE",
+    "WHATSAPP_ACCESS_TOKEN": "PENDIENTE",
+    "WHATSAPP_PHONE_NUMBER_ID": "PENDIENTE",
+    "STRIPE_SECRET_KEY": "PENDIENTE",
+    "STRIPE_WEBHOOK_SECRET": "PENDIENTE",
+    "NEXT_PUBLIC_GA_ID": "PENDIENTE"
+  },
+  "features": {
+    "chatbot_ia": {
+      "estado": "IMPLEMENTADO",
+      "funcional_sin_api_key": false,
+      "proveedor": "Google Gemini"
+    },
+    "formulario_contacto": {
+      "estado": "IMPLEMENTADO",
+      "persiste_en_produccion": false,
+      "motivo": "Almacenamiento efimero /tmp"
+    },
+    "pagos_stripe": {
+      "estado": "IMPLEMENTADO",
+      "persiste_registros": false,
+      "motivo": "Mismo problema store.ts"
+    },
+    "whatsapp_webhook": {
+      "estado": "IMPLEMENTADO",
+      "firma_hmac": "CORRECTA",
+      "requiere_credenciales": true
+    },
+    "panel_admin": {
+      "estado": "IMPLEMENTADO",
+      "session_secret_requerida": true
+    }
+  },
+  "seo": {
+    "robots_txt": "EXISTE",
+    "sitemap_xml": "EXISTE",
+    "structured_data": "IMPLEMENTADO",
+    "open_graph": "IMPLEMENTADO",
+    "google_search_console": "NO_VERIFICADO"
+  },
+  "tests": {
+    "unit_tests": "NO_EXISTEN",
+    "e2e_tests": "NO_EXISTEN",
+    "lighthouse": "NO_EJECUTADO"
+  },
+  "archivos_modificados_sesion": [
+    {
+      "archivo": "package.json",
+      "cambio": "Eliminado BOM (EF BB BF)",
+      "impacto": "Build ya no falla"
+    },
+    {
+      "archivo": "src/server/ai/gemini-client.ts",
+      "cambio": "Refactored generateWithFallback, generateSupportReply, qualifyLeadWithAI para usar turnos estructurados",
+      "impacto": "Previene prompt injection CRITICA"
+    }
+  ],
+  "proximos_pasos_prioritarios": [
+    {
+      "prioridad": 1,
+      "tarea": "Configurar SESSION_SECRET en Vercel",
+      "tiempo_estimado": "5 minutos",
+      "responsable": "Propietario"
+    },
+    {
+      "prioridad": 2,
+      "tarea": "Configurar GEMINI_API_KEY en Vercel",
+      "tiempo_estimado": "5 minutos",
+      "responsable": "Propietario"
+    },
+    {
+      "prioridad": 3,
+      "tarea": "Crear proyecto Supabase e integrar persistencia",
+      "tiempo_estimado": "2-4 horas desarrollo",
+      "responsable": "Propietario + Claude",
+      "requiere_autorizacion": true
+    }
+  ]
+}

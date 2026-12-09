@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SinergIA Tech — Panel de Control</title>
+<style>
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a24;
+    --surface2: #22222f;
+    --border: #2e2e42;
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --danger: #ef4444;
+    --warn: #f59e0b;
+    --ok: #10b981;
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+
+  header {
+    background: linear-gradient(135deg, #1a1a24 0%, #0f0f1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  header h1 { font-size: 1.5rem; font-weight: 700; }
+  header .badge { background: var(--accent); color: white; padding: .2rem .6rem; border-radius: 999px; font-size: .75rem; }
+  header .date { color: var(--muted); font-size: .85rem; margin-left: auto; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; padding: 2rem; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .card h2 { font-size: .9rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 1rem; }
+
+  .status-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .5rem 0; border-bottom: 1px solid var(--border);
+  }
+  .status-row:last-child { border-bottom: none; }
+  .status-row .label { font-size: .9rem; }
+  .status-row .detail { font-size: .75rem; color: var(--muted); margin-top: .15rem; }
+
+  .pill {
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pill.ok    { background: rgba(16,185,129,.15); color: var(--ok); }
+  .pill.warn  { background: rgba(245,158,11,.15);  color: var(--warn); }
+  .pill.crit  { background: rgba(239,68,68,.15);   color: var(--danger); }
+  .pill.pend  { background: rgba(100,116,139,.15); color: var(--muted); }
+
+  .section-title {
+    font-size: 1rem; font-weight: 700; padding: 1.5rem 2rem .5rem;
+    color: var(--accent2); border-top: 1px solid var(--border); margin-top: .5rem;
+  }
+
+  .priority-list { padding: 0 2rem 2rem; display: flex; flex-direction: column; gap: .75rem; }
+  .priority-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .priority-item.p1 { border-left-color: var(--danger); }
+  .priority-item.p2 { border-left-color: var(--warn); }
+  .priority-item.p3 { border-left-color: var(--accent2); }
+  .priority-item .num { font-size: 1.5rem; font-weight: 800; color: var(--muted); min-width: 2rem; }
+  .priority-item h3 { font-size: .95rem; margin-bottom: .25rem; }
+  .priority-item p  { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+  .priority-item .time { font-size: .75rem; color: var(--accent2); margin-top: .4rem; }
+
+  .changed-files { padding: 0 2rem 2rem; }
+  .file-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: .75rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .file-row code { font-size: .8rem; color: var(--accent2); font-family: 'Cascadia Code', 'Consolas', monospace; }
+  .file-row p { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+
+  .env-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .5rem; padding: 0 2rem 2rem; }
+  .env-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .env-item code { font-size: .8rem; font-family: 'Cascadia Code', 'Consolas', monospace; color: var(--text); }
+
+  .summary-bar {
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    font-size: .85rem;
+  }
+  .summary-bar span { color: var(--muted); }
+  .summary-bar strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>⚡ SinergIA Tech</h1>
+    <div style="color:var(--muted);font-size:.85rem;margin-top:.2rem">Panel de Control del Proyecto</div>
+  </div>
+  <span class="badge">v1.0 Auditoría</span>
+  <div class="date">Auditoría: 2026-12-08</div>
+</header>
+
+<!-- Estado general -->
+<div class="grid">
+  <div class="card">
+    <h2>🏗️ Build & TypeScript</h2>
+    <div class="status-row">
+      <div><div class="label">next build</div><div class="detail">Turbopack</div></div>
+      <span class="pill ok">✓ COMPILA</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">tsc --noEmit</div><div class="detail">src/ (excl. _respaldo)</div></div>
+      <span class="pill ok">0 errores</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">BOM en package.json</div><div class="detail">EF BB BF eliminado</div></div>
+      <span class="pill ok">CORREGIDO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Tests unitarios</div></div>
+      <span class="pill pend">NO EXISTEN</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Lighthouse</div></div>
+      <span class="pill pend">NO EJECUTADO</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔒 Seguridad LLM</h2>
+    <div class="status-row">
+      <div><div class="label">Prompt injection — qualifyLeadWithAI</div><div class="detail">gemini-client.ts:272</div></div>
+      <span class="pill ok">CORREGIDO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Prompt injection — historial cliente</div><div class="detail">gemini-client.ts:240</div></div>
+      <span class="pill ok">CORREGIDO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Prompt injection — userMessage</div><div class="detail">gemini-client.ts:247</div></div>
+      <span class="pill ok">CORREGIDO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">PII sin redactar antes de Gemini</div><div class="detail">nombre, empresa, challenge</div></div>
+      <span class="pill warn">PENDIENTE</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">SESSION_SECRET efímero en Vercel</div><div class="detail">auth.ts:15</div></div>
+      <span class="pill warn">SIN CONFIG</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Rate limit en memoria</div><div class="detail">rate-limit.ts:7</div></div>
+      <span class="pill warn">INEFECTIVO</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💾 Persistencia de datos</h2>
+    <div class="status-row">
+      <div><div class="label">Almacenamiento en producción</div><div class="detail">store.ts usa /tmp (Vercel)</div></div>
+      <span class="pill crit">CRÍTICO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Leads guardados en prod</div></div>
+      <span class="pill crit">NUNCA</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Pagos registrados en prod</div></div>
+      <span class="pill crit">NUNCA</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Conversaciones persistidas</div></div>
+      <span class="pill crit">NUNCA</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Supabase/PostgreSQL</div></div>
+      <span class="pill pend">NO INTEGRADO</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🌐 SEO & Presencia</h2>
+    <div class="status-row">
+      <div><div class="label">robots.txt</div></div>
+      <span class="pill ok">EXISTE</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">sitemap.xml</div></div>
+      <span class="pill ok">EXISTE</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Structured Data (JSON-LD)</div></div>
+      <span class="pill ok">IMPLEMENTADO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Open Graph / Twitter Card</div></div>
+      <span class="pill ok">IMPLEMENTADO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Google Search Console</div></div>
+      <span class="pill pend">NO VERIFICADO</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💳 Pagos & Integraciones</h2>
+    <div class="status-row">
+      <div><div class="label">Stripe Checkout</div></div>
+      <span class="pill ok">IMPLEMENTADO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Webhook Stripe (firma)</div></div>
+      <span class="pill ok">CORRECTO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Transferencia bancaria</div></div>
+      <span class="pill ok">IMPLEMENTADO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Webhook WhatsApp (HMAC)</div></div>
+      <span class="pill ok">CORRECTO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Credenciales configuradas</div></div>
+      <span class="pill warn">PENDIENTES</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🤖 Chatbot IA</h2>
+    <div class="status-row">
+      <div><div class="label">Proveedor principal</div><div class="detail">Google Gemini</div></div>
+      <span class="pill ok">IMPLEMENTADO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Fallback provider</div><div class="detail">NVIDIA NIM / xAI</div></div>
+      <span class="pill ok">IMPLEMENTADO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Protección prompt injection</div></div>
+      <span class="pill ok">CORREGIDO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">Lead scoring con IA</div></div>
+      <span class="pill ok">IMPLEMENTADO</span>
+    </div>
+    <div class="status-row">
+      <div><div class="label">GEMINI_API_KEY en Vercel</div></div>
+      <span class="pill warn">PENDIENTE</span>
+    </div>
+  </div>
+</div>
+
+<!-- Prioridades -->
+<div class="section-title">🚨 Acciones prioritarias</div>
+<div class="priority-list">
+  <div class="priority-item p1">
+    <div class="num">1</div>
+    <div>
+      <h3>Configurar SESSION_SECRET en Vercel</h3>
+      <p>Sin esta variable, el panel admin falla aleatoriamente cuando distintas instancias Lambda usan secretos diferentes. Ir a Vercel → Settings → Environment Variables.</p>
+      <div class="time">⏱ 5 minutos · Responsable: Propietario</div>
+    </div>
+  </div>
+  <div class="priority-item p1">
+    <div class="num">2</div>
+    <div>
+      <h3>Configurar GEMINI_API_KEY en Vercel</h3>
+      <p>Sin esta clave el chatbot no funciona en producción. Obtener en Google AI Studio y configurar en Vercel Secrets.</p>
+      <div class="time">⏱ 5 minutos · Responsable: Propietario</div>
+    </div>
+  </div>
+  <div class="priority-item p1">
+    <div class="num">3</div>
+    <div>
+      <h3>Integrar base de datos persistente (Supabase)</h3>
+      <p>BLOQUEANTE para clientes reales. store.ts usa /tmp en Vercel que se reinicia entre invocaciones. Todos los leads y pagos se pierden. Requiere autorización del propietario antes de implementar.</p>
+      <div class="time">⏱ 2-4 horas de desarrollo · Requiere autorización</div>
+    </div>
+  </div>
+  <div class="priority-item p2">
+    <div class="num">4</div>
+    <div>
+      <h3>Rate limiting distribuido con Vercel KV</h3>
+      <p>El rate limiter actual usa memoria en proceso. Con múltiples instancias Vercel, cada una tiene su propio contador, haciendo la protección inefectiva.</p>
+      <div class="time">⏱ 1-2 horas · Depende de integración BD</div>
+    </div>
+  </div>
+  <div class="priority-item p2">
+    <div class="num">5</div>
+    <div>
+      <h3>Redacción de PII antes de envío a Gemini</h3>
+      <p>Nombre, empresa y descripción del reto se envían sin filtrar a Google. Implementar regex de PII (email, teléfono, cédula/RUC) y reemplazar antes del envío.</p>
+      <div class="time">⏱ 2-3 horas</div>
+    </div>
+  </div>
+  <div class="priority-item p3">
+    <div class="num">6</div>
+    <div>
+      <h3>Verificar sinergia.ing en Google Search Console</h3>
+      <p>Enviar sitemap.xml y verificar propiedad para comenzar a monitorear indexación y tráfico orgánico.</p>
+      <div class="time">⏱ 15 minutos · Responsable: Propietario</div>
+    </div>
+  </div>
+</div>
+
+<!-- Archivos modificados -->
+<div class="section-title">📝 Archivos modificados en esta sesión</div>
+<div class="changed-files">
+  <div class="file-row">
+    <div>
+      <code>package.json</code>
+      <p>Eliminado BOM (EF BB BF) que causaba SyntaxError en Turbopack. Build ahora compila exitosamente.</p>
+    </div>
+    <span class="pill ok">BUG FIX</span>
+  </div>
+  <div class="file-row">
+    <div>
+      <code>src/server/ai/gemini-client.ts</code>
+      <p>Refactorizado generateWithFallback() para usar MessageTurn[] estructurado. Corregida vulnerabilidad de prompt injection crítica en qualifyLeadWithAI() y generateSupportReply().</p>
+    </div>
+    <span class="pill ok">SECURITY FIX</span>
+  </div>
+</div>
+
+<!-- Variables de entorno -->
+<div class="section-title">🔑 Variables de entorno en Vercel</div>
+<div class="env-grid">
+  <div class="env-item"><code>SESSION_SECRET</code><span class="pill crit">FALTA</span></div>
+  <div class="env-item"><code>GEMINI_API_KEY</code><span class="pill crit">FALTA</span></div>
+  <div class="env-item"><code>SUPABASE_URL</code><span class="pill crit">FALTA</span></div>
+  <div class="env-item"><code>SUPABASE_ANON_KEY</code><span class="pill crit">FALTA</span></div>
+  <div class="env-item"><code>SUPABASE_SERVICE_ROLE_KEY</code><span class="pill crit">FALTA</span></div>
+  <div class="env-item"><code>WHATSAPP_VERIFY_TOKEN</code><span class="pill warn">PENDIENTE</span></div>
+  <div class="env-item"><code>WHATSAPP_APP_SECRET</code><span class="pill warn">PENDIENTE</span></div>
+  <div class="env-item"><code>WHATSAPP_ACCESS_TOKEN</code><span class="pill warn">PENDIENTE</span></div>
+  <div class="env-item"><code>WHATSAPP_PHONE_NUMBER_ID</code><span class="pill warn">PENDIENTE</span></div>
+  <div class="env-item"><code>STRIPE_SECRET_KEY</code><span class="pill warn">PENDIENTE</span></div>
+  <div class="env-item"><code>STRIPE_WEBHOOK_SECRET</code><span class="pill warn">PENDIENTE</span></div>
+  <div class="env-item"><code>NEXT_PUBLIC_GA_ID</code><span class="pill warn">PENDIENTE</span></div>
+</div>
+
+<div class="summary-bar">
+  <div><span>Build: </span><strong style="color:var(--ok)">OK</strong></div>
+  <div><span>TypeScript: </span><strong style="color:var(--ok)">0 errores</strong></div>
+  <div><span>Prompt Injection: </span><strong style="color:var(--ok)">3 corregidos</strong></div>
+  <div><span>Persistencia: </span><strong style="color:var(--danger)">CRÍTICA — sin BD</strong></div>
+  <div><span>Vars Vercel críticas: </span><strong style="color:var(--danger)">5 faltantes</strong></div>
+  <div style="margin-left:auto; color:var(--muted); font-size:.8rem">SinergIA Tech · Panel local · 2026-12-08</div>
+</div>
+
+</body>
+</html>
