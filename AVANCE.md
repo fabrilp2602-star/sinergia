@@ -324,3 +324,10 @@
 **Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
 **Próximos pasos:** Publicar el cambio de GTM tras revisión; verificar que `FIREBASE_SERVICE_ACCOUNT_JSON` esté disponible en producción sin copiar su valor al chat; probar GA4 en tiempo real y comprobar persistencia real de leads. Antes de pagar publicidad, revisar webhooks/Meta CAPI y añadir persistencia en CRM de los clics de contacto.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\analytics\GoogleTagManager.tsx; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-09] - SinergIA Tech - Codex
+**Qué se hizo:** Se publicó en `main` el conjunto de cambios locales, incluida la corrección del GTM a `GTM-538C29RD`.
+**Resultado:** Push exitoso en `cc89fa2`. La verificación previa de GA4 mostró 0 usuarios/eventos/vistas en 28 días; no se verificó el despliegue ni se confirmó la causa en tiempo real. El 500 de `/api/admin/auth` de la captura queda pendiente de revisar en producción.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar el despliegue y errores actuales; comprobar `/api/admin/auth`, el consentimiento de cookies y GA4 Tiempo real. Pablo compartirá los errores que vea.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\AVANCE.md.
