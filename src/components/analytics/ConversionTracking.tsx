@@ -18,12 +18,16 @@ export function ConversionTracking() {
       const placement = link.getAttribute('data-placement') || undefined;
 
       if (href.startsWith('https://wa.me/')) {
+        void recordCrmContactEvent('contact_whatsapp', placement);
         trackEvent('contact_whatsapp', { link_url: href, placement }, { meta: 'Contact', eventId: newEventId('wa') });
       } else if (href.startsWith('tel:')) {
+        void recordCrmContactEvent('contact_call', placement);
         trackEvent('contact_call', { link_url: href, placement }, { meta: 'Contact', eventId: newEventId('tel') });
       } else if (href.startsWith('/contacto')) {
+        void recordCrmContactEvent('contact_form_start', placement);
         trackEvent('contact_form_start', { link_url: href, placement });
       } else if (href.startsWith('/pagos')) {
+        void recordCrmContactEvent('begin_checkout', placement);
         trackEvent('begin_checkout', { link_url: href }, { meta: 'InitiateCheckout' });
       }
     };
@@ -33,4 +37,20 @@ export function ConversionTracking() {
   }, []);
 
   return null;
+}
+
+type CrmContactEvent = 'contact_whatsapp' | 'contact_call' | 'contact_form_start' | 'begin_checkout';
+
+function recordCrmContactEvent(event: CrmContactEvent, placement?: string) {
+  try {
+    if (window.localStorage.getItem('sinergia-consent') !== 'granted') return Promise.resolve();
+  } catch {
+    return Promise.resolve();
+  }
+  return fetch('/api/analytics/events', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event, placement, page: window.location.pathname }),
+    keepalive: true,
+  }).catch(() => undefined);
 }

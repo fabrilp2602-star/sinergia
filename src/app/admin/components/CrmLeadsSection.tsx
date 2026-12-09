@@ -50,6 +50,7 @@ export function CrmLeadsSection() {
     if (stageFilter !== 'all' && lead.stage !== stageFilter) return false;
     return true;
   });
+  const contactEvents = data.auditLogs.filter((log) => log.entity === 'contact_event').slice(0, 40);
 
   const handleLeadUpdate = async (
     leadId: string,
@@ -87,6 +88,26 @@ export function CrmLeadsSection() {
 
   return (
     <div className="space-y-6">
+      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-[family-name:var(--font-display)] text-base font-semibold">Clics de contacto recientes</h2>
+          <span className="text-xs text-[var(--text-muted)]">{contactEvents.length} eventos · con cookies aceptadas</span>
+        </div>
+        {contactEvents.length === 0 ? (
+          <p className="mt-3 text-sm text-[var(--text-muted)]">Aún no hay clics registrados. Se mostrarán aquí después de aceptar las cookies y usar un canal de contacto.</p>
+        ) : (
+          <div className="mt-3 max-h-64 space-y-1.5 overflow-y-auto font-mono text-[11px]">
+            {contactEvents.map((event) => (
+              <div key={event.id} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[var(--text-secondary)]">
+                <span className="text-[var(--text-muted)]">[{event.at.slice(0, 19).replace('T', ' ')}]</span>{' '}
+                <strong className="text-[var(--text-primary)]">{event.action.replace('contact.', '')}</strong>
+                {event.detail ? ` · ${event.detail}` : ''}
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Filtros del pipeline */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
         <div className="flex flex-wrap items-center gap-3">
