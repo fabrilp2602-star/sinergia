@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 
 export const GTM_ID = 'GTM-538C29RD';
 export const GA_MEASUREMENT_ID = 'G-NF720G6B0D';
@@ -20,7 +21,8 @@ function loadAnalytics() {
     ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted',
   });
   window.gtag('js', new Date());
-  window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: true });
+  // Page views are sent explicitly by the route tracker below, including App Router transitions.
+  window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
 
   const ga = document.createElement('script');
   ga.id = 'sinergia-gtag';
@@ -44,10 +46,27 @@ function loadAnalytics() {
 }
 
 export function GoogleTagManager() {
+  const pathname = usePathname() ?? '/';
+  const lastTrackedPath = useRef<string | null>(null);
+
   useEffect(() => {
     const activateIfAllowed = () => {
       try {
-        if (window.localStorage.getItem(CONSENT_KEY) === 'granted') loadAnalytics();
+        if (window.localStorage.getItem(CONSENT_KEY) !== 'granted') return;
+
+        loadAnalytics();
+        if (pathname.startsWith('/admin') || pathname === '/login') {
+          lastTrackedPath.current = pathname;
+          return;
+        }
+        if (lastTrackedPath.current === pathname || !window.gtag) return;
+
+        window.gtag('event', 'page_view', {
+          page_title: document.title,
+          page_location: `${window.location.origin}${pathname}`,
+          page_path: pathname,
+        });
+        lastTrackedPath.current = pathname;
       } catch {
         // Si el almacenamiento está bloqueado, no cargamos rastreadores opcionales.
       }
@@ -55,7 +74,7 @@ export function GoogleTagManager() {
     activateIfAllowed();
     window.addEventListener(CONSENT_EVENT, activateIfAllowed);
     return () => window.removeEventListener(CONSENT_EVENT, activateIfAllowed);
-  }, []);
+  }, [pathname]);
 
   return null;
 }

@@ -59,26 +59,7 @@ export function SinergiaChatbot({
   const [visitorName, setVisitorName] = useState('');
   const [visitorContact, setVisitorContact] = useState('');
   const [linkedLeadId, setLinkedLeadId] = useState<string | null>(null);
-  const [contactZoneBlocked, setContactZoneBlocked] = useState(false);
-
   const listRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const zones = Array.from(document.querySelectorAll<HTMLElement>('[data-contact-zone]'));
-    if (!zones.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const blocked = entries.some((entry) => entry.isIntersecting);
-        setContactZoneBlocked(blocked);
-        if (blocked && open) setOpen(false);
-      },
-      { threshold: 0.08 }
-    );
-    zones.forEach((zone) => observer.observe(zone));
-    return () => observer.disconnect();
-  }, [open]);
 
   useEffect(() => {
     if (open && listRef.current) {
@@ -149,12 +130,16 @@ export function SinergiaChatbot({
   };
 
   return (
-    <div className={cn('hidden md:block fixed right-6 bottom-6 z-50 transition-all duration-300', contactZoneBlocked && 'pointer-events-none translate-y-4 opacity-0')}>
+    <div
+      className={cn(
+        'fixed right-4 bottom-[calc(7rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 transition-all duration-300 md:right-6 md:bottom-20'
+      )}
+    >
       {open && (
         <div
           role="dialog"
           aria-label="Asistente IA de SinergIA Tech"
-          className="kowalski-popover origin-bottom-right glass-panel mb-3 flex h-[min(540px,70dvh)] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] shadow-2xl"
+          className="kowalski-popover origin-bottom-right glass-panel mb-1 flex h-[min(540px,70dvh)] max-h-[calc(100dvh-17rem)] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] shadow-2xl"
         >
           {/* Cabecera */}
           <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-4 py-3">
@@ -342,26 +327,38 @@ export function SinergiaChatbot({
         </div>
       )}
 
-      {!open && !contactZoneBlocked && (
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col items-center gap-2" aria-label="Accesos de contacto">
+          <a
+            href={siteConfig.contactChannels.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-placement="floating-whatsapp"
+            aria-label="Escribir a SinergIA Tech por WhatsApp"
+            title="WhatsApp"
+            className="tactile-press inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#25D366] text-[#082414] shadow-[0_8px_24px_rgba(37,211,102,0.3)] transition-transform hover:-translate-y-0.5 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] md:h-14 md:w-14"
+          >
+            <MessageCircle className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
+          </a>
           <a
             href="tel:+593958839655"
             aria-label="Llamar a SinergIA Tech"
-            className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xl transition-colors hover:border-[var(--accent-tech)] hover:text-[var(--accent-tech)]"
+            title="Llamar"
+            data-placement="floating-call"
+            className="tactile-press inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--accent-tech)] shadow-xl transition-colors hover:border-[var(--accent-tech)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-tech)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] md:h-14 md:w-14"
           >
-            <PhoneCall className="h-4 w-4" aria-hidden="true" />
+            <PhoneCall className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
           </a>
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Abrir contacto de SinergIA Tech"
-            className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-full border border-cyan-300/40 bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-600 px-4 text-sm font-semibold text-slate-950 shadow-[0_8px_26px_rgba(34,211,238,0.35)] transition-transform hover:-translate-y-0.5"
+            aria-label="Abrir asistente de inteligencia artificial"
+            aria-expanded={open}
+            title="Asistente de IA"
+            className="tactile-press inline-flex h-12 w-12 items-center justify-center rounded-full border border-cyan-200/40 bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 text-slate-950 shadow-[0_8px_26px_rgba(34,211,238,0.38)] transition-transform hover:-translate-y-0.5 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] md:h-14 md:w-14"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            Contacto
+            <Bot className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
           </button>
-        </div>
-      )}
+      </div>
 
     </div>
   );
