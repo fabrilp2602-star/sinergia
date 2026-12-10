@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   Bot,
   Loader2,
   MessageCircle,
-  PhoneCall,
   Send,
   Sparkles,
   UserPlus,
@@ -35,6 +35,7 @@ export function SinergiaChatbot({
   open: controlledOpen,
   onOpenChange,
 }: SinergiaChatbotProps = {}) {
+  const pathname = usePathname();
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
   const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
@@ -59,10 +60,54 @@ export function SinergiaChatbot({
   const [visitorName, setVisitorName] = useState('');
   const [visitorContact, setVisitorContact] = useState('');
   const [linkedLeadId, setLinkedLeadId] = useState<string | null>(null);
+  const [blocked, setBlocked] = useState(true);
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (open && listRef.current) {
+    const update = () => {
+      const hero = document.querySelector<HTMLElement>('#contenido-principal section, #contenido-principal header');
+      const footer = document.querySelector<HTMLElement>('footer[data-contact-zone]');
+      const contactForm = document.querySelector<HTMLElement>('#formulario-contacto, #quick-lead-inicio');
+      const headerBottom = document.querySelector<HTMLElement>('header')?.getBoundingClientRect().bottom ?? 0;
+      const bottomNavTop = document.querySelector<HTMLElement>('nav[aria-label="Barra de navegación móvil"]')?.getBoundingClientRect().top ?? window.innerHeight;
+      const visible = (element: HTMLElement | null) => {
+        if (!element) return false;
+        const rect = element.getBoundingClientRect();
+        // Ignore the part hidden behind fixed navigation and tiny edge intersections.
+        const visibleHeight = Math.min(rect.bottom, bottomNavTop) - Math.max(rect.top, headerBottom);
+        return visibleHeight > 32;
+      };
+      setBlocked(pathname === '/contacto' || visible(hero) || visible(footer) || visible(contactForm));
+    };
+    const scheduleUpdate = () => {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(update));
+    };
+    // Wait for browser hash restoration and fixed-header layout on first paint.
+    scheduleUpdate();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('hashchange', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      window.removeEventListener('hashchange', scheduleUpdate);
+      window.removeEventListener('pageshow', scheduleUpdate);
+    };
+  }, [pathname]);
+
+  useEffect(() => { if (blocked && open) setOpen(false); }, [blocked, open]);
+
+  useEffect(() => {
+    if (open && listRef.current && messages.length === 1) {
+      listRef.current.scrollTop = 0;
+    }
+  }, [open, messages.length]);
+
+  useEffect(() => {
+    // Al abrir por primera vez, deja visible el saludo y las preguntas rápidas.
+    // Desplaza al final solo cuando se agrega una respuesta al historial.
+    if (open && messages.length > 1 && listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;
     }
   }, [messages, open, sending]);
@@ -132,17 +177,22 @@ export function SinergiaChatbot({
   return (
     <div
       className={cn(
-        'fixed right-4 bottom-[calc(7rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 transition-all duration-300 md:right-6 md:bottom-20'
+        'fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-end md:right-6 md:bottom-6',
+        blocked && 'pointer-events-none invisible'
       )}
     >
       {open && (
         <div
           role="dialog"
           aria-label="Asistente IA de SinergIA Tech"
-          className="kowalski-popover origin-bottom-right glass-panel mb-1 flex h-[min(540px,70dvh)] max-h-[calc(100dvh-17rem)] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] shadow-2xl"
+          className="kowalski-popover origin-bottom-right fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[70] flex min-h-0 w-[min(340px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl md:right-6 md:bottom-[5.5rem]"
+          style={{
+            height: 'min(390px, calc(100dvh - 13rem))',
+            maxHeight: 'calc(100dvh - 13rem)',
+          }}
         >
           {/* Cabecera */}
-          <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-4 py-3">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
             <div className="flex items-center gap-2.5">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-tech-soft)] text-[var(--accent-tech)]">
                 <Bot className="h-4 w-4" aria-hidden="true" />
@@ -211,7 +261,7 @@ export function SinergiaChatbot({
           )}
 
           {/* Historial de mensajes */}
-          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
             {messages.map((turn, index) => (
               <div
                 key={`${turn.role}-${index}`}
@@ -271,7 +321,7 @@ export function SinergiaChatbot({
           </div>
 
           {/* Accesos directos + input */}
-          <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-3">
+          <div className="shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
             <div className="mb-2 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
               <div className="flex items-center gap-3">
                 <a
@@ -291,7 +341,7 @@ export function SinergiaChatbot({
                   Ir a Pagos
                 </Link>
                 <Link
-                  href="/contacto"
+                  href="/contacto#formulario-contacto"
                   onClick={() => setOpen(false)}
                   className="hover:text-[var(--accent-tech)] underline"
                 >
@@ -335,18 +385,9 @@ export function SinergiaChatbot({
             data-placement="floating-whatsapp"
             aria-label="Escribir a SinergIA Tech por WhatsApp"
             title="WhatsApp"
-            className="tactile-press inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#25D366] text-[#082414] shadow-[0_8px_24px_rgba(37,211,102,0.3)] transition-transform hover:-translate-y-0.5 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] md:h-14 md:w-14"
+            className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#25D366] text-[#082414] shadow-[0_8px_24px_rgba(37,211,102,0.3)] transition-transform hover:-translate-y-0.5 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] md:h-14 md:w-14"
           >
             <MessageCircle className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
-          </a>
-          <a
-            href="tel:+593958839655"
-            aria-label="Llamar a SinergIA Tech"
-            title="Llamar"
-            data-placement="floating-call"
-            className="tactile-press inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--accent-tech)] shadow-xl transition-colors hover:border-[var(--accent-tech)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-tech)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] md:h-14 md:w-14"
-          >
-            <PhoneCall className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
           </a>
           <button
             type="button"
@@ -354,7 +395,7 @@ export function SinergiaChatbot({
             aria-label="Abrir asistente de inteligencia artificial"
             aria-expanded={open}
             title="Asistente de IA"
-            className="tactile-press inline-flex h-12 w-12 items-center justify-center rounded-full border border-cyan-200/40 bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 text-slate-950 shadow-[0_8px_26px_rgba(34,211,238,0.38)] transition-transform hover:-translate-y-0.5 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] md:h-14 md:w-14"
+            className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-cyan-200/40 bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 text-slate-950 shadow-[0_8px_26px_rgba(34,211,238,0.38)] transition-transform hover:-translate-y-0.5 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] md:h-14 md:w-14"
           >
             <Bot className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
           </button>

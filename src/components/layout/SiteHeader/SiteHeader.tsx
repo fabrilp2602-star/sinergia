@@ -102,8 +102,9 @@ export function SiteHeader() {
             className="hidden items-center gap-5 lg:gap-7 md:flex"
           >
             {primaryNavigation.map((item) => {
+              const itemPath = item.href.split('#')[0] || '/';
               const active =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
+                pathname === itemPath || (itemPath !== '/' && pathname.startsWith(`${itemPath}/`));
               return (
                 <Link
                   key={item.href}

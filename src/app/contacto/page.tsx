@@ -8,7 +8,7 @@ import Link from 'next/link';
 export const metadata = createPageMetadata({
   title: 'Cotiza tu web o automatización en Ecuador',
   description:
-    'Cuéntanos qué necesitas y recibe una propuesta con precio y plazo en menos de 24 horas. Landing desde USD 50, sitios web, software y WhatsApp con IA.',
+    'Cuéntanos qué necesitas para tu sitio web, software o automatización. Revisamos tu idea y te orientamos sobre un primer paso claro.',
   path: '/contacto',
 });
 
@@ -23,7 +23,7 @@ export default async function ContactoPage({ searchParams }: ContactoPageProps) 
     <>
       <ContactHero />
 
-      <section aria-label="Formulario y contexto de contacto" className="py-16 sm:py-20">
+      <section id="formulario-contacto" aria-label="Formulario y contexto de contacto" className="scroll-mt-[4.5rem] py-5 sm:py-8">
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">

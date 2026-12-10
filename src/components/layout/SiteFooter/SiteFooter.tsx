@@ -44,7 +44,7 @@ export function SiteFooter() {
               </a>
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <LinkButton href="/contacto" variant="dark-primary" size="sm">
+              <LinkButton href="/contacto#formulario-contacto" variant="dark-primary" size="sm">
                 <span>Iniciar conversación</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </LinkButton>

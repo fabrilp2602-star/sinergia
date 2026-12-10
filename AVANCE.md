@@ -331,3 +331,73 @@
 **Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
 **Próximos pasos:** Revisar el despliegue y errores actuales; comprobar `/api/admin/auth`, el consentimiento de cookies y GA4 Tiempo real. Pablo compartirá los errores que vea.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-09] - SinergIA Tech - Codex
+**Qué se hizo:** Se añadió el registro de clics de WhatsApp, llamadas, inicio de formulario y pagos al registro operativo que consulta el CRM, limitado a eventos permitidos y a consentimiento aceptado. Se incorporó una tarjeta en CRM y se alineó GTM con el contenedor confirmado por Pablo.
+**Resultado:** `npm run lint` y `git diff --check` pasan. El panel muestra los últimos clics que existan en los registros disponibles; su operación en producción requiere publicar el código y que Firestore esté configurado.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Publicar el commit, probar un clic en producción y verificar que aparece en el CRM y en GA4.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\app\api\analytics\events\route.ts; C:\dev\proyectos\sinergia-tech\src\components\analytics\ConversionTracking.tsx; C:\dev\proyectos\sinergia-tech\src\app\admin\components\CrmLeadsSection.tsx; C:\dev\proyectos\sinergia-tech\src\components\analytics\GoogleTagManager.tsx; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-09] - SinergIA Tech - Codex
+**Qué se hizo:** Se reprodujo el 500 de producción en `GET /api/admin/auth` y se contrastó el CRM/ERP con Vermilion Routes.
+**Resultado:** `/login` y `/api/health` responden 200, pero `/api/admin/auth` devuelve 500 sin cuerpo. El GET del código debería responder 200 con indicadores de configuración, incluso si Firebase Admin no inicializa; la causa requiere logs de función de Vercel. Firebase Authentication y Firestore muestran usuario/perfil `super` activo. SinergIA define CRM de leads/contactos, proyectos, tareas, cotizaciones, órdenes, pagos y auditoría; el acceso impide verificar esos flujos en producción. Vermilion cuenta con leads, reservas, métricas comerciales y clics de WhatsApp persistidos en Firestore; su foco es reservas/marketing y no se encontró ERP de proyectos/tareas/cotizaciones equivalente. Los fallos de DNS de Google y React #418 son independientes del login.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar logs de Vercel para la invocación `api/admin/auth`; corregir y probar el acceso antes de comparar flujos autenticados.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-09] - SinergIA Tech - Codex
+**Qué se hizo:** Se inició el entorno local en el puerto 3000 para probar el acceso CRM/ERP después del 500 de producción.
+**Resultado:** `http://localhost:3000/login` responde 200; `GET /api/admin/auth` devuelve `configReady:true` y `adminSdkReady:true`, y `/api/health` devuelve 200. No se envió ninguna credencial ni se completó el inicio de sesión. El DNS de este entorno tampoco resuelve `www.googletagmanager.com`, así que ese error de Analytics no se corrige cambiando el código del sitio. El navegador automatizado ya estaba ocupado y no se pudo reproducir el React #418 localmente.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Pablo debe probar el login en localhost:3000 y comunicar el resultado; luego continuar con el error de autenticación si persiste.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-09] - SinergIA Tech - Codex
+**Qué se hizo:** Se cambió el script de tema del layout al componente `next/script` con estrategia `beforeInteractive` y se hicieron más claros los errores del inicio Firebase/backend.
+**Resultado:** `npm run lint` pasa. En localhost:3000, login y GET de auth responden 200; POST con token inválido responde 403 como corresponde. DNS de Firebase resuelve, pero el DNS de `www.googletagmanager.com` falla en este entorno. El login real queda pendiente de un nuevo intento; no se usaron credenciales.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Recargar localhost:3000/login sin extensiones y probar acceso; el mensaje ahora distingue credenciales, red/configuración Firebase y errores HTTP del backend.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\app\layout.tsx; C:\dev\proyectos\sinergia-tech\src\components\admin\AdminAuthContext.tsx; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-09] - SinergIA Tech - Codex
+**Qué se hizo:** Se auditó el rastreo público de `https://sinergia.ing/`, sus metadatos, robots, sitemap, `llms.txt` y señales de captación/medición relevantes para publicidad.
+**Resultado:** Inicio, robots, sitemap, health y llms.txt respondieron 200; el sitemap lista 11 páginas indexables. La captura de Screaming Frog señala 6 URLs con imágenes sin ALT, 7 con imágenes >100 kB, 14 sin dimensiones, 6 con poco contenido, metadescripciones fuera de longitud en 4, y falta `X-Frame-Options` en 49 respuestas. `/pagos` está intencionalmente `noindex,nofollow` y fuera del sitemap. El endpoint health prueba disponibilidad, no Firebase ni entrega de leads. La pauta debe quedar temporalmente pausada o con presupuesto mínimo hasta confirmar conversiones/leads reales; la última revisión anotada de GA4 reportó cero datos en 28 días y no hay verificación actual de campaña ni de su rentabilidad. No se editaron archivos SEO ni se publicó nada.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar Search Console/Bing Webmaster, corregir ALT/imágenes y reforzar contenido de servicios/casos con evidencia; probar formulario, persistencia, eventos GA4/GTM y conversiones publicitarias en producción antes de reanudar inversión.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-09] - SinergIA Tech - Codex
+**Qué se hizo:** Se corrigió el seguimiento de vistas para registrar `page_view` tras aceptar cookies y en cada cambio de ruta del App Router; el rastreo sigue condicionado al consentimiento. Se rehízo la columna de accesos flotantes con WhatsApp, llamada e IA en ese orden y se eliminó la regla que ocultaba el conjunto sobre el hero o el pie.
+**Resultado:** `npm run lint` y `git diff --check` pasan. La vista local mostró los tres accesos; no se aceptaron cookies para evitar contaminar GA4 con tráfico de desarrollo. La recepción de datos en producción queda pendiente de publicar y verificar que el ID de medición `G-...` del flujo activo coincide con el configurado en código.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Publicar el cambio, verificar en GA4 Tiempo real con consentimiento aceptado y confirmar el ID de medición del flujo web si sigue sin registrar vistas.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\analytics\GoogleTagManager.tsx; C:\dev\proyectos\sinergia-tech\src\components\ai\SinergiaChatbot.tsx; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-10] - SinergIA Tech - Codex
+**Qué se hizo:** Se ajustaron los accesos flotantes de escritorio, ocultándolos sobre el primer bloque y el pie; se ocultaron en móvil. Se rediseñó el hero de proyectos y se añadieron acentos de color a la navegación inferior móvil.
+**Resultado:** `npm run lint` y `git diff --check` pasan. Se revisaron visualmente proyectos en escritorio y móvil de 360 px en ambos temas, y la posición del panel de IA en escritorio. La revisión móvil no cubre todas las rutas ni dispositivos.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Completar auditoría móvil del resto de rutas y verificar el despliegue antes de publicar.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\ai\SinergiaChatbot.tsx; C:\dev\proyectos\sinergia-tech\src\components\layout\MobileBottomNav.tsx; C:\dev\proyectos\sinergia-tech\src\app\proyectos\components\ProjectsHero.tsx; C:\dev\proyectos\sinergia-tech\src\app\proyectos\components\ProjectCatalog.tsx; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-10] - SinergIA Tech - Codex
+**Qué se hizo:** Se acotó el panel de IA al viewport y se posicionó inmediatamente sobre el botón flotante; se actualizó el hero de Proyectos con un diagrama animado que respeta movimiento reducido y una propuesta de valor más concreta. Se ajustaron el titular principal, el destino de Precios, la composición del bloque de oferta y el hero/formulario de Contacto.
+**Resultado:** `npm run lint` y `git diff --check` pasan; `/proyectos` responde 200 en localhost:3001. La revisión visual con navegador quedó bloqueada porque la sesión estaba ocupada; no se publicó.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar la vista en navegador local, incluyendo tamaños bajos de ventana y movimiento reducido; revisar las bifurcaciones de cada proyecto cuando terminen.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\ai\SinergiaChatbot.tsx; C:\dev\proyectos\sinergia-tech\src\app\proyectos\components\ProjectsHero.tsx; C:\dev\proyectos\sinergia-tech\src\app\contacto\components\ContactHero.tsx; C:\dev\proyectos\sinergia-tech\src\app\contacto\page.tsx; C:\dev\proyectos\sinergia-tech\src\components\home\EntryOffer\EntryOffer.tsx; C:\dev\proyectos\sinergia-tech\src\components\home\Hero\HeroCopy.tsx; C:\dev\proyectos\sinergia-tech\src\app\globals.css; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-10] - SinergIA Tech - Codex
+**Qué se hizo:** Se refinó el panel de IA para que el saludo quede visible al abrirlo y el panel se ajuste a la ventana; se mejoró el hero de Proyectos con imágenes reales y movimiento sutil, y se pulieron navegación a Precios/Contacto y textos de contacto sin plazos no verificados.
+**Resultado:** `npm run lint` (`tsc --noEmit`) y `git diff --check` pasan. Revisado visualmente en localhost:3001 en escritorio y móvil; el chat muestra el saludo y en móvil no se superponen los accesos flotantes con hero o pie. Sin publicación.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Verificar page_view y despliegue en producción tras una publicación autorizada; revisar las bifurcaciones de proyectos cuando terminen.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\ai\SinergiaChatbot.tsx; C:\dev\proyectos\sinergia-tech\src\app\proyectos\components\ProjectsHero.tsx; C:\dev\proyectos\sinergia-tech\src\app\contacto\components\ContactHero.tsx; C:\dev\proyectos\sinergia-tech\src\app\contacto\components\ContactForm.tsx; C:\dev\proyectos\sinergia-tech\src\app\contacto\page.tsx; C:\dev\proyectos\sinergia-tech\src\components\home\EntryOffer\EntryOffer.tsx; C:\dev\proyectos\sinergia-tech\src\components\home\Hero\HeroCopy.tsx; C:\dev\proyectos\sinergia-tech\src\app\globals.css; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-10] - SinergIA Tech - Codex
+**Qué se hizo:** Se completó la revisión responsive pendiente: los accesos flotantes aparecen solo fuera del hero, el pie y el formulario; el chat queda compacto y sobre sus botones. Se afinó la navegación a los anclajes de Precios y Contacto, y se revisó el flujo de carga de GA4/GTM tras consentimiento.
+**Resultado:** La vista local se revisó en escritorio y móvil (360 × 740): los anclajes quedan visibles bajo la cabecera, el formulario no queda tapado y el chat conserva su campo de entrada. `npx tsc --noEmit` y `git diff --check` pasan. La carga local de las etiquetas tras aceptar cookies fue visible; la recepción de eventos en GA4 de producción queda pendiente de una publicación autorizada y comprobación en Tiempo real.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Cuando Pablo autorice publicar, verificar en GA4 Tiempo real que `G-NF720G6B0D` recibe page_view y revisar los datos de producción.
+**Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\ai\SinergiaChatbot.tsx; C:\dev\proyectos\sinergia-tech\src\components\analytics\GoogleTagManager.tsx; C:\dev\proyectos\sinergia-tech\src\app\proyectos\components\ProjectsHero.tsx; C:\dev\proyectos\sinergia-tech\src\app\contacto\components\ContactHero.tsx; C:\dev\proyectos\sinergia-tech\src\app\contacto\page.tsx; C:\dev\proyectos\sinergia-tech\src\components\home\EntryOffer\EntryOffer.tsx; C:\dev\proyectos\sinergia-tech\src\components\layout\MobileBottomNav.tsx; C:\dev\proyectos\sinergia-tech\src\components\layout\SiteFooter\SiteFooter.tsx; C:\dev\proyectos\sinergia-tech\src\components\layout\SiteHeader\SiteHeader.tsx; C:\dev\proyectos\sinergia-tech\src\content\brand.ts; C:\dev\proyectos\sinergia-tech\src\content\navigation.ts; C:\dev\proyectos\sinergia-tech\AVANCE.md.

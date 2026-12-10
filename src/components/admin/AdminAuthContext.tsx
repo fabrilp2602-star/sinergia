@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { reload, sendEmailVerification, signInWithEmailAndPassword, signOut, updatePassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, signOut, updatePassword } from 'firebase/auth';
 import type { RoleName } from '@/types/platform';
 import { getClientFirebaseAuth } from '@/lib/firebase/client';
 
@@ -12,7 +12,7 @@ export interface AdminActor {
   emailVerified: boolean;
 }
 
-interface AuthResult { ok: boolean; error?: string; forcePasswordChange?: boolean; verificationSent?: boolean }
+interface AuthResult { ok: boolean; error?: string; forcePasswordChange?: boolean }
 interface AdminAuthContextValue {
   token: string | null;
   actor: AdminActor | null;
@@ -20,8 +20,6 @@ interface AdminAuthContextValue {
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<AuthResult>;
   changeInitialPassword: (password: string) => Promise<AuthResult>;
-  resendVerificationEmail: () => Promise<AuthResult>;
-  refreshEmailVerification: () => Promise<AuthResult>;
   logout: () => void;
   adminFetch: (input: string, init?: RequestInit) => Promise<Response>;
 }
@@ -43,62 +41,47 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idToken }),
       });
-      const data = await response.json() as {
+      const data = await response.json().catch(() => null) as {
         ok?: boolean; actor?: AdminActor; forcePasswordChange?: boolean; error?: string;
-      };
-      if (!response.ok || !data.ok || !data.actor) {
+      } | null;
+      if (!response.ok) {
         await signOut(auth);
-        return { ok: false, error: data.error ?? 'Este usuario no tiene acceso al panel.' };
+        return {
+          ok: false,
+          error: data?.error ?? `El servidor de autenticación respondió con error (${response.status}).`,
+        };
+      }
+      if (!data?.ok || !data.actor) {
+        await signOut(auth);
+        return { ok: false, error: data?.error ?? 'Este usuario no tiene acceso al panel.' };
       }
       setToken(idToken);
       setActor(data.actor);
-      const mustChange = data.forcePasswordChange === true || !data.actor.emailVerified;
+      const mustChange = data.forcePasswordChange === true;
       setForcePasswordChange(mustChange);
-      let verificationSent = false;
-      if (!data.actor.emailVerified) {
-        try { await sendEmailVerification(credential.user); verificationSent = true; } catch { /* Se puede reenviar desde la pantalla. */ }
-      }
-      return { ok: true, forcePasswordChange: mustChange, verificationSent };
+      return { ok: true, forcePasswordChange: mustChange };
     } catch (error) {
       const code = (error as { code?: string })?.code;
-      const message = code === 'auth/invalid-credential'
-        ? 'Correo o contraseña incorrectos.'
-        : error instanceof Error && error.message.includes('configuración pública')
+      const messages: Record<string, string> = {
+        'auth/invalid-credential': 'Correo o contraseña incorrectos.',
+        'auth/wrong-password': 'Correo o contraseña incorrectos.',
+        'auth/user-not-found': 'Correo o contraseña incorrectos.',
+        'auth/network-request-failed': 'Firebase no respondió. Revisa la conexión a internet e inténtalo otra vez.',
+        'auth/too-many-requests': 'Firebase bloqueó temporalmente los intentos. Espera unos minutos y vuelve a probar.',
+        'auth/operation-not-allowed': 'El acceso con correo y contraseña está desactivado en Firebase.',
+        'auth/user-disabled': 'Esta cuenta está desactivada en Firebase.',
+        'auth/unauthorized-domain': 'Firebase no autoriza este dominio para iniciar sesión.',
+        'auth/invalid-api-key': 'La clave pública de Firebase no es válida para esta aplicación.',
+        'auth/configuration-not-found': 'La autenticación por correo no está configurada en Firebase.',
+      };
+      const message = (code && messages[code])
+        || (error instanceof Error && error.message.includes('configuración pública')
           ? 'Falta completar la configuración pública de Firebase para este sitio.'
-          : 'No se pudo iniciar sesión. Verifica tu conexión e intenta de nuevo.';
+          : 'No se pudo iniciar sesión. Intenta otra vez y comparte el mensaje que aparece.');
       return { ok: false, error: message };
     }
   }, []);
 
-  const resendVerificationEmail = useCallback(async (): Promise<AuthResult> => {
-    try {
-      const auth = await getClientFirebaseAuth();
-      if (!auth.currentUser) return { ok: false, error: 'Vuelve a iniciar sesión.' };
-      await sendEmailVerification(auth.currentUser);
-      return { ok: true };
-    } catch {
-      return { ok: false, error: 'No se pudo enviar el enlace. Revisa los dominios autorizados de Firebase.' };
-    }
-  }, []);
-
-  const refreshEmailVerification = useCallback(async (): Promise<AuthResult> => {
-    try {
-      const auth = await getClientFirebaseAuth();
-      if (!auth.currentUser) return { ok: false, error: 'Vuelve a iniciar sesión.' };
-      await reload(auth.currentUser);
-      if (!auth.currentUser.emailVerified) return { ok: false, error: 'Todavía no aparece confirmada. Abre el enlace del correo y vuelve a comprobar.' };
-      const idToken = await auth.currentUser.getIdToken(true);
-      const response = await fetch('/api/admin/auth', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }),
-      });
-      const data = await response.json() as { ok?: boolean; actor?: AdminActor; forcePasswordChange?: boolean; error?: string };
-      if (!response.ok || !data.ok || !data.actor) return { ok: false, error: data.error ?? 'No se pudo validar la cuenta.' };
-      setToken(idToken); setActor(data.actor); setForcePasswordChange(data.forcePasswordChange === true);
-      return { ok: true, forcePasswordChange: data.forcePasswordChange === true };
-    } catch {
-      return { ok: false, error: 'No se pudo comprobar la verificación del correo.' };
-    }
-  }, []);
 
   const changeInitialPassword = useCallback(async (password: string): Promise<AuthResult> => {
     try {
@@ -145,8 +128,8 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({
     token, actor, forcePasswordChange, isAuthenticated: Boolean(token && actor),
-    login, changeInitialPassword, resendVerificationEmail, refreshEmailVerification, logout, adminFetch,
-  }), [token, actor, forcePasswordChange, login, changeInitialPassword, resendVerificationEmail, refreshEmailVerification, logout, adminFetch]);
+    login, changeInitialPassword, logout, adminFetch,
+  }), [token, actor, forcePasswordChange, login, changeInitialPassword, logout, adminFetch]);
 
   return <AdminAuthContext.Provider value={value}>{children}</AdminAuthContext.Provider>;
 }

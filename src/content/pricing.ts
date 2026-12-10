@@ -27,5 +27,5 @@ export const entryOfferContent: EntryOfferContent = {
   scaleNote:
     '¿Necesitas más páginas o funciones? Cuéntanos qué quieres lograr y cotizamos una solución a tu medida.',
   ctaLabel: 'Consultar por la opción inicial',
-  ctaHref: '/contacto?interes=presencia-inicial',
+  ctaHref: '/contacto?interes=presencia-inicial#formulario-contacto',
 };

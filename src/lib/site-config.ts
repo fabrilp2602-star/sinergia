@@ -4,8 +4,8 @@ export const siteConfig = {
   baseUrl: 'https://sinergia.ing',
   locale: 'es_419',
   language: 'es',
-  titleTemplate: '%s | SinergIA Tech',
-  defaultTitle: 'SinergIA Tech — Más clientes. Menos trabajo manual.',
+  titleTemplate: 'SinergIA Tech | %s',
+  defaultTitle: 'SinergIA Tech — Sitios web, software y automatización',
   defaultDescription:
     'Diseño web, automatización de procesos y soluciones de inteligencia artificial para empresas en Ecuador.',
   ogImage: '/images/og/sinergia-og.png',

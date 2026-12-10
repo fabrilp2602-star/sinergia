@@ -24,7 +24,7 @@ export function ProjectCatalog({ projects }: { projects: ProjectItem[] }) {
       : projects.filter((project) => project.relationship === filter);
 
   return (
-    <section aria-label="Listado de proyectos" className="py-18 sm:py-22">
+    <section id="proyectos-listado" aria-label="Listado de proyectos" className="scroll-mt-24 py-18 sm:py-22">
       <Container>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div

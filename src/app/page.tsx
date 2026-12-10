@@ -7,7 +7,7 @@ import { BrandBand } from '@/components/home/BrandBand';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Desarrollo web y automatización con IA en Ecuador | SinergIA',
+  title: 'Desarrollo web y automatización con IA en Ecuador',
   description:
     'Diseño web, automatización de procesos y soluciones de inteligencia artificial para empresas en Ecuador. Cuéntanos qué quieres mejorar y definimos el alcance contigo.',
   path: '/',
@@ -17,8 +17,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <EntryOffer />
       <BrandBand />
+      <EntryOffer />
       <CapabilitiesBento />
       <Process />
       <HomeContactCta />

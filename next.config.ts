@@ -9,6 +9,11 @@ const isProd = process.env.NODE_ENV === 'production';
  */
 // Dominios de medición (GA4/GTM, Meta Pixel, TikTok). Sin ellos la CSP bloquea los scripts
 // y ninguna conversión publicitaria llega a las plataformas.
+// Firebase Auth necesita apis.google.com para su iframe de autenticación (signInWithPopup,
+// sendEmailVerification, etc.). Sin esto la CSP bloquea la inicialización del SDK.
+const firebaseAuthScriptHosts = [
+  'https://apis.google.com',
+];
 const analyticsScriptHosts = [
   'https://www.googletagmanager.com',
   'https://*.googletagmanager.com',
@@ -25,17 +30,23 @@ const analyticsConnectHosts = [
   'https://connect.facebook.net',
   'https://analytics.tiktok.com',
 ];
+const firebaseAuthConnectHosts = [
+  'https://identitytoolkit.googleapis.com',
+  'https://securetoken.googleapis.com',
+];
+const connectHosts = [...analyticsConnectHosts, ...firebaseAuthConnectHosts];
 
 const cspDirectives = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${analyticsScriptHosts.join(' ')}`,
+  `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${firebaseAuthScriptHosts.join(' ')} ${analyticsScriptHosts.join(' ')}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   isProd
-    ? `connect-src 'self' ${analyticsConnectHosts.join(' ')}`
-    : `connect-src 'self' ws: wss: ${analyticsConnectHosts.join(' ')}`,
-  "frame-src 'self' https://www.googletagmanager.com https://www.facebook.com",
+    ? `connect-src 'self' ${connectHosts.join(' ')}`
+    : `connect-src 'self' ws: wss: ${connectHosts.join(' ')}`,
+  // Firebase Auth usa un iframe en {projectId}.firebaseapp.com para gestionar tokens cross-origin
+  "frame-src 'self' https://apis.google.com https://*.firebaseapp.com https://www.googletagmanager.com https://www.facebook.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

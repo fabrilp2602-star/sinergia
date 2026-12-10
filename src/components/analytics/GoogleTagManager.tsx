@@ -34,6 +34,7 @@ function loadAnalytics() {
   gtm.id = 'sinergia-gtm';
   gtm.async = true;
   gtm.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   document.head.appendChild(gtm);
 
   if (TIKTOK_PIXEL_ID && !document.getElementById('sinergia-tiktok')) {

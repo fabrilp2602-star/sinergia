@@ -391,7 +391,7 @@ export function ContactForm({ initialInterest }: ContactFormProps) {
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6">
         <p className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
           <ShieldCheck className="h-4 w-4 text-[var(--accent-energy)]" aria-hidden="true" />
-          <span>Respondemos en menos de 24 horas hábiles</span>
+          <span>Te orientaremos sobre el alcance y el siguiente paso.</span>
         </p>
 
         <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">

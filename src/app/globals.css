@@ -234,6 +234,10 @@ div[id] {
   scroll-margin-top: 5.5rem;
 }
 
+#oferta-inicial {
+  scroll-margin-top: 4rem;
+}
+
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
@@ -310,6 +314,61 @@ header[data-scrolled="true"] {
   }
 }
 
+@keyframes portfolio-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.portfolio-float {
+  animation: portfolio-float 7s ease-in-out infinite;
+}
+
+.portfolio-float-delay { animation-delay: -3.5s; }
+
+@keyframes project-orbit-drift {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+@keyframes project-step-enter {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.project-orbit {
+  animation: project-orbit-drift 46s linear infinite;
+}
+
+.project-orbit-delay {
+  animation-direction: reverse;
+  animation-duration: 36s;
+}
+
+.project-step {
+  animation: project-step-enter 5s ease-in-out infinite;
+}
+
+.project-step-delay-1 { animation-delay: 700ms; }
+.project-step-delay-2 { animation-delay: 1400ms; }
+
+.project-flow-line {
+  background-size: 100% 200%;
+  animation: project-flow 3.2s linear infinite;
+}
+
+@keyframes project-flow {
+  from { background-position: 0 0; }
+  to { background-position: 0 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-orbit, .project-step, .project-flow-line { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-float { animation: none; }
+}
+
 .blueprint-flow-line {
   stroke-dasharray: 6 5;
   animation: blueprint-dash 1.3s linear infinite;
@@ -322,6 +381,15 @@ header[data-scrolled="true"] {
 
 .kowalski-popover {
   animation: popover-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ClipPathReveal — wipe horizontal garantizado via CSS puro */
+@keyframes clip-reveal {
+  from { clip-path: inset(0% 100% 0% 0%); }
+  to   { clip-path: inset(0% 0%   0% 0%); }
+}
+.clip-reveal {
+  animation: clip-reveal 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next';
+
 import { DM_Sans, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { MotionProvider } from '@/components/motion/MotionProvider';
+import { MotionEngineProvider } from '@/motion/MotionEngine';
 import { AdminAuthProvider } from '@/components/admin/AdminAuthContext';
 import { PageShell } from '@/components/layout/PageShell';
 import { ConversionTracking } from '@/components/analytics/ConversionTracking';
@@ -101,10 +103,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="es"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${dmSans.variable} ${jetBrainsMono.variable}`}
     >
       <head>
+        {/* Script de inicialización de tema: debe correr antes del primer paint
+            para evitar FOUC. Se usa <script> nativo en lugar de next/script
+            porque Next 15 no permite <Script> dentro de <head> en el layout. */}
+        {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="antialiased">
@@ -112,9 +119,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <GoogleTagManager />
         <ThemeProvider>
           <MotionProvider>
-            <AdminAuthProvider>
-              <PageShell>{children}</PageShell>
-            </AdminAuthProvider>
+            <MotionEngineProvider>
+              <AdminAuthProvider>
+                <PageShell>{children}</PageShell>
+              </AdminAuthProvider>
+            </MotionEngineProvider>
           </MotionProvider>
         </ThemeProvider>
         <ConversionTracking />

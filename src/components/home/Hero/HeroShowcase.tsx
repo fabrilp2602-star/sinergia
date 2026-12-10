@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowUpRight, Bot, CheckCheck, Gauge, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ClipPathReveal, MetallicSweep } from '@/components/motion/KineticPrimitives';
+import { Reveal } from '@/components/motion/Reveal';
 
 const SLIDES = [
   { slug: 'vermilion', name: 'Vermilion', kind: 'Plataforma de reservas de tours', domain: 'vermilionroutes.com', src: '/images/projects/vermilion-desktop.webp' },
@@ -14,24 +16,25 @@ const SLIDES = [
 ] as const;
 
 /**
- * Vitrina estática en la carga inicial: evita ocultar o mover contenido mientras
- * se miden las métricas. Los proyectos siguen siendo seleccionables manualmente.
+ * Vitrina de proyectos con ClipPathReveal (wipe horizontal) en la carga
+ * y MetallicSweep en las tarjetas flotantes.
  */
 export function HeroShowcase() {
   const [index, setIndex] = useState(0);
   const slide = SLIDES[index];
 
   return (
-    <div
-      className="relative mx-auto w-full max-w-[640px] [perspective:1200px] lg:mt-6"
-    >
-      {/* Ventana trasera para dar profundidad */}
+    <div className="relative mx-auto w-full max-w-[640px] [perspective:1200px] lg:mt-6">
+
+      {/* Ventana trasera de profundidad */}
       <div
         aria-hidden="true"
         className="absolute -right-3 -top-5 hidden h-[88%] w-[86%] rotate-[3deg] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/60 shadow-xl backdrop-blur-sm sm:block"
       />
 
-      <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl shadow-black/40">
+      {/* Vitrina principal — wipe horizontal al cargar */}
+      <ClipPathReveal delayMs={300} className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl shadow-black/40">
+
         {/* Barra del navegador */}
         <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 px-4 py-2.5">
           <div className="flex gap-1.5" aria-hidden="true">
@@ -47,17 +50,17 @@ export function HeroShowcase() {
           <span className="w-10" aria-hidden="true" />
         </div>
 
-        {/* Captura que rota */}
+        {/* Captura de proyecto */}
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-canvas)]">
           <div key={slide.src} className="absolute inset-0">
-              <Image
-                src={slide.src}
-                alt={`Sitio de ${slide.name} desarrollado por SinergIA Tech`}
-                fill
-                priority={index === 0}
-                sizes="(min-width: 1024px) 640px, 100vw"
-                className="object-cover object-top"
-              />
+            <Image
+              src={slide.src}
+              alt={`Sitio de ${slide.name} desarrollado por SinergIA Tech`}
+              fill
+              priority={index === 0}
+              sizes="(min-width: 1024px) 640px, 100vw"
+              className="object-cover object-top"
+            />
           </div>
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
           <Link
@@ -74,7 +77,7 @@ export function HeroShowcase() {
           </Link>
         </div>
 
-        {/* Indicadores */}
+        {/* Indicadores de slide */}
         <div className="flex items-center justify-center gap-2 py-3" role="tablist" aria-label="Proyectos destacados">
           {SLIDES.map((item, i) => (
             <button
@@ -95,40 +98,45 @@ export function HeroShowcase() {
             </button>
           ))}
         </div>
-      </div>
+      </ClipPathReveal>
 
-      {/* Tarjeta flotante: WhatsApp con IA */}
-      <div className="absolute left-2 top-[44%] z-10 hidden w-[15.5rem] md:block">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-3.5 shadow-2xl shadow-black/40 backdrop-blur">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-[var(--text-primary)]">Soluciones para tu operación</p>
-              <p className="truncate text-[11px] text-[var(--text-muted)]">Web · software · automatización</p>
+      {/* Tarjeta flotante izq — MetallicSweep + Reveal */}
+      <Reveal variant="fade-up" delayMs={520} className="absolute left-2 top-[44%] z-10 hidden w-[15.5rem] md:block">
+        <MetallicSweep className="rounded-2xl">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-3.5 shadow-2xl shadow-black/40 backdrop-blur">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-[var(--text-primary)]">Soluciones para tu operación</p>
+                <p className="truncate text-[11px] text-[var(--text-muted)]">Web · software · automatización</p>
+              </div>
+            </div>
+            <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-[var(--accent-tech-soft)] px-3 py-2">
+              <Bot className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-tech)]" aria-hidden="true" />
+              <p className="text-[11px] leading-snug text-[var(--text-primary)]">Tecnología elegida según el reto de tu negocio.</p>
+              <CheckCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
             </div>
           </div>
-          <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-[var(--accent-tech-soft)] px-3 py-2">
-            <Bot className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-tech)]" aria-hidden="true" />
-            <p className="text-[11px] leading-snug text-[var(--text-primary)]">Tecnología elegida según el reto de tu negocio.</p>
-            <CheckCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
-          </div>
-        </div>
-      </div>
+        </MetallicSweep>
+      </Reveal>
 
-      {/* Tarjeta flotante: calidad técnica */}
-      <div className="absolute right-2 top-16 z-10 hidden sm:block">
-        <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-3.5 py-2.5 shadow-2xl shadow-black/40 backdrop-blur">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-400">
-            <Gauge className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div>
-            <p className="text-xs font-semibold text-[var(--text-primary)]">Rápido y listo para Google</p>
-            <p className="text-[11px] text-[var(--text-muted)]">Móvil · SEO técnico · Accesible</p>
+      {/* Tarjeta flotante dcha — MetallicSweep + Reveal */}
+      <Reveal variant="fade-up" delayMs={440} className="absolute right-2 top-16 z-10 hidden sm:block">
+        <MetallicSweep className="rounded-2xl">
+          <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-3.5 py-2.5 shadow-2xl shadow-black/40 backdrop-blur">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-400">
+              <Gauge className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-xs font-semibold text-[var(--text-primary)]">Rápido y listo para Google</p>
+              <p className="text-[11px] text-[var(--text-muted)]">Móvil · SEO técnico · Accesible</p>
+            </div>
           </div>
-        </div>
-      </div>
+        </MetallicSweep>
+      </Reveal>
+
     </div>
   );
 }

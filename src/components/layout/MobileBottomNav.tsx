@@ -7,28 +7,27 @@ import {
   Briefcase,
   Tag,
   FolderKanban,
-  MessageCircle,
   MessageSquare,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { siteConfig } from '@/lib/site-config';
 
 const LEFT_ITEMS = [
-  { href: '/servicios', label: 'Servicios', icon: Briefcase },
-  { href: '/proyectos', label: 'Proyectos', icon: FolderKanban },
+  { href: '/servicios', label: 'Servicios', icon: Briefcase, color: 'text-cyan-600 dark:text-cyan-300' },
+  { href: '/proyectos', label: 'Proyectos', icon: FolderKanban, color: 'text-violet-600 dark:text-violet-300' },
 ];
 
 const RIGHT_ITEMS = [
-  { href: '/#oferta-inicial', label: 'Precios', icon: Tag },
-  { href: '/contacto', label: 'Contacto', icon: MessageSquare },
+  { href: '/#oferta-inicial', label: 'Precios', icon: Tag, color: 'text-amber-700 dark:text-amber-300' },
+  { href: '/contacto#formulario-contacto', label: 'Contacto', icon: MessageSquare, color: 'text-emerald-700 dark:text-emerald-300' },
 ];
 
 export function MobileBottomNav() {
   const pathname = usePathname() ?? '/';
 
-  const renderTab = (item: { href: string; label: string; icon: typeof Briefcase }) => {
+  const renderTab = (item: { href: string; label: string; icon: typeof Briefcase; color: string }) => {
     const Icon = item.icon;
-    const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+    const itemPath = item.href.split('#')[0];
+    const active = pathname === itemPath || (itemPath !== '/' && pathname.startsWith(`${itemPath}/`));
     return (
       <Link
         key={item.href}
@@ -37,11 +36,11 @@ export function MobileBottomNav() {
         className={cn(
           'tactile-press relative flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition-colors',
           active
-            ? 'text-[var(--accent-tech)]'
+            ? item.color
             : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
         )}
       >
-        <Icon className="h-[20px] w-[20px] shrink-0" strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
+        <Icon className={cn('h-[20px] w-[20px] shrink-0', item.color)} strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
         <span className="text-[10px] font-medium tracking-tight leading-none whitespace-nowrap">
           {item.label}
         </span>
@@ -49,7 +48,7 @@ export function MobileBottomNav() {
           <motion.span
             layoutId="mobile-bottom-active"
             transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-            className="absolute bottom-0.5 h-[3px] w-5 rounded-full bg-[var(--accent-tech)]"
+            className={cn('absolute bottom-0.5 h-[3px] w-5 rounded-full bg-current', item.color)}
           />
         )}
       </Link>
@@ -62,28 +61,8 @@ export function MobileBottomNav() {
       className="fixed inset-x-0 bottom-0 z-40 md:hidden"
     >
       <div className="relative mx-auto max-w-lg rounded-t-[26px] border-t border-[var(--border-strong)] bg-[var(--bg-nav-scrolled)] px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-10px_36px_rgba(0,0,0,0.22)] backdrop-blur-xl dark:shadow-[0_-12px_40px_rgba(0,0,0,0.72)]">
-        <div className="grid grid-cols-5 items-end">
+        <div className="grid grid-cols-4 items-end">
           {LEFT_ITEMS.map(renderTab)}
-
-          {/* WhatsApp es la acción principal de contacto en móvil. */}
-          <div className="flex flex-col items-center justify-end pb-1">
-            <motion.a
-              href={siteConfig.contactChannels.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileTap={{ scale: 0.92 }}
-              animate={{ boxShadow: ['0 0 0 0 rgba(34,211,238,0.45)', '0 0 0 12px rgba(34,211,238,0)', '0 0 0 0 rgba(34,211,238,0)'] }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeOut' }}
-              aria-label="Abrir WhatsApp de SinergIA Tech"
-              className="relative -mt-7 flex h-14 w-14 items-center justify-center rounded-full border-2 border-cyan-300/60 bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 text-slate-950 shadow-[0_8px_24px_rgba(34,211,238,0.45)]"
-            >
-              <MessageCircle className="h-6 w-6 stroke-[2.2]" aria-hidden="true" />
-            </motion.a>
-            <span className="mt-1 font-mono text-[10px] font-semibold tracking-tight text-[var(--accent-tech)] whitespace-nowrap">
-              WhatsApp
-            </span>
-          </div>
-
           {RIGHT_ITEMS.map(renderTab)}
         </div>
       </div>

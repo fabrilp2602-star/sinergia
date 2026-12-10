@@ -19,7 +19,7 @@ export function WhatsAppFloat() {
       data-placement="whatsapp-float"
       className={[
         // Base
-        'fixed z-40 flex items-center justify-center rounded-full shadow-lg',
+        'fixed z-40 hidden items-center justify-center rounded-full shadow-lg md:flex',
         // Posición: esquina inferior derecha, arriba del nav móvil
         'bottom-20 right-4 sm:bottom-6 sm:right-6',
         // Tamaño
