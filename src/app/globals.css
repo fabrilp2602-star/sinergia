@@ -39,17 +39,19 @@
   --grid-line: rgba(15, 23, 42, 0.05);
   --grid-line-strong: rgba(15, 23, 42, 0.1);
   --glass-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
-  --neon-glow-tech: 0 0 0 1px rgba(2, 132, 199, 0.2), 0 10px 30px -10px rgba(2, 132, 199, 0.18);
-  --neon-glow-ai: 0 0 0 1px rgba(99, 102, 241, 0.22), 0 10px 30px -10px rgba(99, 102, 241, 0.18);
+  --neon-glow-tech: 0 0 0 1px rgba(14, 165, 233, 0.24), 0 10px 30px -10px rgba(14, 165, 233, 0.22);
+  --neon-glow-ai: 0 0 0 1px rgba(124, 58, 237, 0.24), 0 10px 30px -10px rgba(124, 58, 237, 0.2);
 
   /* Acentos tecnologicos con contraste accesible */
-  --accent-tech: #0284c7;
-  --accent-tech-soft: rgba(2, 132, 199, 0.09);
-  --accent-cyan: #0891b2;
-  --accent-energy: #059669;
-  --accent-energy-soft: rgba(5, 150, 105, 0.09);
-  --accent-ai: #4f46e5;
-  --accent-ai-soft: rgba(79, 70, 229, 0.09);
+  --accent-tech: #0ea5e9;
+  --accent-tech-soft: rgba(14, 165, 233, 0.1);
+  --accent-cyan: #06b6d4;
+  --accent-energy: #10b981;
+  --accent-energy-soft: rgba(16, 185, 129, 0.09);
+  --accent-ai: #7c3aed;
+  --accent-ai-soft: rgba(124, 58, 237, 0.09);
+  --accent-fire: #f97316;
+  --accent-fire-soft: rgba(249, 115, 22, 0.09);
 
   /* CTA primario */
   --btn-primary-bg: #0f172a;
@@ -57,7 +59,7 @@
   --btn-primary-hover: #1e293b;
 
   /* Foco accesible */
-  --focus-ring: #0284c7;
+  --focus-ring: #0ea5e9;
 
   /* Footer siempre oscuro (invariante en ambos modos) */
   --footer-bg: #060911;
@@ -79,7 +81,7 @@ html[data-theme="dark"] {
   --bg-surface-elevated: rgba(32, 53, 61, 0.94);
   --bg-glass: rgba(24, 43, 52, 0.88);
   --bg-nav-scrolled: rgba(13, 21, 38, 0.95);
-  --border-nav-scrolled: rgba(56, 189, 248, 0.28);
+  --border-nav-scrolled: rgba(34, 211, 238, 0.32);
   --shadow-nav-scrolled: 0 12px 36px -8px rgba(0, 0, 0, 0.72);
   --bg-nav: rgba(13, 21, 38, 0.88);
   --bg-nav-solid: #0d1526;
@@ -93,21 +95,23 @@ html[data-theme="dark"] {
 
   /* Bordes, glassmorphism y brillo neon controlado */
   --border-subtle: rgba(148, 163, 184, 0.15);
-  --border-strong: rgba(56, 189, 248, 0.34);
-  --grid-line: rgba(56, 189, 248, 0.06);
-  --grid-line-strong: rgba(56, 189, 248, 0.14);
+  --border-strong: rgba(34, 211, 238, 0.36);
+  --grid-line: rgba(34, 211, 238, 0.07);
+  --grid-line-strong: rgba(34, 211, 238, 0.17);
   --glass-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.65);
-  --neon-glow-tech: 0 0 0 1px rgba(56, 189, 248, 0.32), 0 0 28px -8px rgba(56, 189, 248, 0.35);
-  --neon-glow-ai: 0 0 0 1px rgba(129, 140, 248, 0.34), 0 0 28px -8px rgba(129, 140, 248, 0.34);
+  --neon-glow-tech: 0 0 0 1px rgba(34, 211, 238, 0.42), 0 0 32px -6px rgba(34, 211, 238, 0.45);
+  --neon-glow-ai: 0 0 0 1px rgba(167, 139, 250, 0.38), 0 0 32px -6px rgba(167, 139, 250, 0.4);
 
-  /* Acentos neon controlados */
-  --accent-tech: #38bdf8;
-  --accent-tech-soft: rgba(56, 189, 248, 0.12);
-  --accent-cyan: #22d3ee;
+  /* Acentos neon — cyan eléctrico, no azul corporativo */
+  --accent-tech: #22d3ee;
+  --accent-tech-soft: rgba(34, 211, 238, 0.13);
+  --accent-cyan: #00e5ff;
   --accent-energy: #34d399;
-  --accent-energy-soft: rgba(52, 211, 153, 0.12);
-  --accent-ai: #818cf8;
-  --accent-ai-soft: rgba(129, 140, 248, 0.13);
+  --accent-energy-soft: rgba(52, 211, 153, 0.13);
+  --accent-ai: #a78bfa;
+  --accent-ai-soft: rgba(167, 139, 250, 0.13);
+  --accent-fire: #fb923c;
+  --accent-fire-soft: rgba(251, 146, 60, 0.12);
 
   /* CTA primario */
   --btn-primary-bg: #f4f7fb;
@@ -115,7 +119,7 @@ html[data-theme="dark"] {
   --btn-primary-hover: #e2e8f0;
 
   /* Foco accesible */
-  --focus-ring: #38bdf8;
+  --focus-ring: #22d3ee;
 }
 
 /* Base documental y accesibilidad */

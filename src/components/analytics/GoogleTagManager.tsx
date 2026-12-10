@@ -9,19 +9,27 @@ const TIKTOK_PIXEL_ID = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
 const CONSENT_KEY = 'sinergia-consent';
 const CONSENT_EVENT = 'sinergia-consent-change';
 
-function loadAnalytics() {
+/**
+ * Inicializa el script de GA4 / GTM inmediatamente con Consent Mode v2.
+ * - analytics_storage: 'denied' por defecto (modo sin cookies).
+ * - Google igual cuenta visitas de forma anónima con este modo.
+ * - Solo cuando el usuario acepta cookies se actualiza a 'granted'.
+ */
+function initAnalytics() {
   if (document.getElementById('sinergia-gtag')) return;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || ((...args: unknown[]) => window.dataLayer?.push(args));
+
+  // Consent Mode v2: defaults denied → Google hace medición sin cookies
   window.gtag('consent', 'default', {
-    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
-  });
-  window.gtag('consent', 'update', {
-    ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
   });
   window.gtag('js', new Date());
-  // Page views are sent explicitly by the route tracker below, including App Router transitions.
+  // page_view se envía explícitamente en el tracker de rutas de abajo.
   window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
 
   const ga = document.createElement('script');
@@ -46,35 +54,60 @@ function loadAnalytics() {
   }
 }
 
+/** Actualiza el consentimiento según lo que el usuario eligió en el banner. */
+function applyStoredConsent() {
+  try {
+    const stored = window.localStorage.getItem(CONSENT_KEY);
+    if (stored === 'granted' || stored === 'denied') {
+      window.gtag?.('consent', 'update', {
+        ad_storage: stored,
+        ad_user_data: stored,
+        ad_personalization: stored,
+        analytics_storage: stored,
+      });
+    }
+  } catch {
+    // localStorage bloqueado (modo incógnito estricto) — continúa con denied.
+  }
+}
+
 export function GoogleTagManager() {
   const pathname = usePathname() ?? '/';
   const lastTrackedPath = useRef<string | null>(null);
+  const initialized = useRef(false);
 
   useEffect(() => {
-    const activateIfAllowed = () => {
-      try {
-        if (window.localStorage.getItem(CONSENT_KEY) !== 'granted') return;
+    // Inicializar analytics inmediatamente la primera vez (sin bloquear por consent)
+    if (!initialized.current) {
+      initialized.current = true;
+      initAnalytics();
+      applyStoredConsent(); // Si ya tenía respuesta guardada, aplicarla al instante
+    }
 
-        loadAnalytics();
-        if (pathname.startsWith('/admin') || pathname === '/login') {
-          lastTrackedPath.current = pathname;
-          return;
-        }
-        if (lastTrackedPath.current === pathname || !window.gtag) return;
-
-        window.gtag('event', 'page_view', {
-          page_title: document.title,
-          page_location: `${window.location.origin}${pathname}`,
-          page_path: pathname,
-        });
+    const trackPage = () => {
+      if (pathname.startsWith('/admin') || pathname === '/login') {
         lastTrackedPath.current = pathname;
-      } catch {
-        // Si el almacenamiento está bloqueado, no cargamos rastreadores opcionales.
+        return;
       }
+      if (lastTrackedPath.current === pathname || !window.gtag) return;
+
+      window.gtag('event', 'page_view', {
+        page_title: document.title,
+        page_location: `${window.location.origin}${pathname}`,
+        page_path: pathname,
+      });
+      lastTrackedPath.current = pathname;
     };
-    activateIfAllowed();
-    window.addEventListener(CONSENT_EVENT, activateIfAllowed);
-    return () => window.removeEventListener(CONSENT_EVENT, activateIfAllowed);
+
+    // Escuchar cambios de consentimiento del banner
+    const onConsentChange = () => {
+      applyStoredConsent();
+      trackPage();
+    };
+
+    trackPage();
+    window.addEventListener(CONSENT_EVENT, onConsentChange);
+    return () => window.removeEventListener(CONSENT_EVENT, onConsentChange);
   }, [pathname]);
 
   return null;

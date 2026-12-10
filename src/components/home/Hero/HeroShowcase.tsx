@@ -32,8 +32,8 @@ export function HeroShowcase() {
         className="absolute -right-3 -top-5 hidden h-[88%] w-[86%] rotate-[3deg] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/60 shadow-xl backdrop-blur-sm sm:block"
       />
 
-      {/* Vitrina principal — wipe horizontal al cargar */}
-      <ClipPathReveal delayMs={300} className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl shadow-black/40">
+      {/* Vitrina principal — sin animación, visible inmediatamente */}
+      <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl shadow-black/40">
 
         {/* Barra del navegador */}
         <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 px-4 py-2.5">
@@ -98,7 +98,7 @@ export function HeroShowcase() {
             </button>
           ))}
         </div>
-      </ClipPathReveal>
+      </div>
 
       {/* Tarjeta flotante izq — MetallicSweep + Reveal */}
       <Reveal variant="fade-up" delayMs={520} className="absolute left-2 top-[44%] z-10 hidden w-[15.5rem] md:block">
