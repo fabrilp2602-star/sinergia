@@ -422,3 +422,10 @@
 **Skills usadas/modificadas:** modularidad-archivos, registrar-avance.
 **Próximos pasos:** Verificar despliegue y repetir rastreo y Lighthouse en producción.
 **Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/Hero/HeroCopy.tsx, C:/dev/proyectos/sinergia-tech/src/lib/site-config.ts, C:/dev/proyectos/sinergia-tech/scripts/generate-og.mjs, C:/dev/proyectos/sinergia-tech/public/images/og/sinergia-og.svg, C:/dev/proyectos/sinergia-tech/public/images/og/sinergia-og-logo.png, C:/dev/proyectos/sinergia-tech/AVANCE.md
+
+## [2026-12-10] - sinergia-tech - Codex
+**Qué se hizo:** Se actualizó el mensaje principal del sitio y se publicó una presentación en Facebook desde Meta Business Suite. Se creó una tarea diaria para publicaciones y se preparó un catálogo de servicios profesionales en Meta.
+**Resultado:** Compilación correcta y publicación de Facebook confirmada. La creación del catálogo queda pendiente de confirmar las condiciones de Meta.
+**Skills usadas/modificadas:** publicar-contenido, registrar-avance.
+**Próximos pasos:** Finalizar el catálogo tras confirmar las condiciones y comprobar el funcionamiento de las publicaciones diarias.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/content/brand.ts, C:/dev/proyectos/sinergia-tech/AVANCE.md
