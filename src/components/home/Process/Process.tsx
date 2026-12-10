@@ -64,8 +64,8 @@ export function Process() {
 
         <ol className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
           {process.steps.map((step, idx) => (
-            <Reveal key={step.step} delayMs={idx * 65} className="h-full">
-              <li className="h-full list-none">
+            <li key={step.step} className="h-full list-none">
+              <Reveal delayMs={idx * 65} className="h-full">
                 <ProcessStep
                   item={step}
                   active={idx === activeIndex}
@@ -75,8 +75,8 @@ export function Process() {
                     setActiveIndex(idx);
                   }}
                 />
-              </li>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
         </ol>
       </Container>

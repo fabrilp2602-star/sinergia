@@ -54,7 +54,7 @@ function BrandTrack() {
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={ariaHidden ? -1 : undefined}
-            aria-label={`Visitar ${brand.name} (abre en una nueva pestaña)`}
+            aria-label={`Visitar ${brand.style === 'electro' ? 'Electro Formación' : brand.name} (abre en una nueva pestaña)`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={brand.image} alt="" loading="lazy" />

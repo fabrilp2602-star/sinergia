@@ -10,8 +10,8 @@ import { ProjectVisualBlueprint } from './ProjectVisualBlueprint';
 import { isSafeExternalUrl } from '@/lib/utils';
 
 const projectImages: Record<string, string> = {
-  'energy-engine': '/images/projects/energy-capture.png',
-  electroformacion: '/images/projects/electro-local-capture.png',
+  'energy-engine': '/images/projects/energy-capture-optimized.webp',
+  electroformacion: '/images/projects/electro-local-capture-optimized.webp',
 };
 
 export function FeaturedProjects() {

@@ -401,3 +401,24 @@
 **Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
 **Próximos pasos:** Cuando Pablo autorice publicar, verificar en GA4 Tiempo real que `G-NF720G6B0D` recibe page_view y revisar los datos de producción.
 **Archivos modificados:** C:\dev\proyectos\sinergia-tech\src\components\ai\SinergiaChatbot.tsx; C:\dev\proyectos\sinergia-tech\src\components\analytics\GoogleTagManager.tsx; C:\dev\proyectos\sinergia-tech\src\app\proyectos\components\ProjectsHero.tsx; C:\dev\proyectos\sinergia-tech\src\app\contacto\components\ContactHero.tsx; C:\dev\proyectos\sinergia-tech\src\app\contacto\page.tsx; C:\dev\proyectos\sinergia-tech\src\components\home\EntryOffer\EntryOffer.tsx; C:\dev\proyectos\sinergia-tech\src\components\layout\MobileBottomNav.tsx; C:\dev\proyectos\sinergia-tech\src\components\layout\SiteFooter\SiteFooter.tsx; C:\dev\proyectos\sinergia-tech\src\components\layout\SiteHeader\SiteHeader.tsx; C:\dev\proyectos\sinergia-tech\src\content\brand.ts; C:\dev\proyectos\sinergia-tech\src\content\navigation.ts; C:\dev\proyectos\sinergia-tech\AVANCE.md.
+
+## [2026-12-10] - sinergia-tech - Codex
+**Qué se hizo:** Se integró una utilidad local de auditoría SEO que combina Lighthouse y Screaming Frog SEO Spider CLI, con entrada de URL y exportaciones Markdown/CSV.
+**Resultado:** Instaladas las dependencias de desarrollo `lighthouse` y `chrome-launcher`; confirmado que la CLI local de Screaming Frog admite los argumentos y filtros configurados. No se ejecutó un rastreo real por falta de URL.
+**Skills usadas/modificadas:** modularidad-archivos, registrar-avance.
+**Próximos pasos:** Ejecutar `npm run seo:audit -- https://dominio.com` para generar el primer paquete de informes.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/.gitignore, C:/dev/proyectos/sinergia-tech/README.md, C:/dev/proyectos/sinergia-tech/package.json, C:/dev/proyectos/sinergia-tech/package-lock.json, C:/dev/proyectos/sinergia-tech/scripts/seo-audit.mjs, C:/dev/proyectos/sinergia-tech/scripts/seo-audit/lighthouse.mjs, C:/dev/proyectos/sinergia-tech/scripts/seo-audit/screaming-frog.mjs, C:/dev/proyectos/sinergia-tech/scripts/seo-audit/report.mjs, C:/dev/proyectos/sinergia-tech/AVANCE.md
+
+## [2026-12-10] - sinergia-tech - Codex
+**Qué se hizo:** Se analizaron el resumen de Screaming Frog y la medición Lighthouse; se corrigieron la URL base canónica, estructura de listas, contraste, botones táctiles y se optimizaron cuatro capturas.
+**Resultado:** La comprobación TypeScript y la compilación de producción terminaron correctamente. Las incidencias de Frog requieren exportaciones con URLs individuales y una nueva medición tras publicar; la CLI indicó licencia inválida.
+**Skills usadas/modificadas:** modularidad-archivos, registrar-avance.
+**Próximos pasos:** Comparar rastreo detallado y volver a medir Lighthouse tras el despliegue autorizado.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/lib/site-config.ts, C:/dev/proyectos/sinergia-tech/src/components/home/Process/Process.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/Hero/HeroShowcase.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/BrandBand.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/FeaturedProjects/, C:/dev/proyectos/sinergia-tech/src/app/globals.css, C:/dev/proyectos/sinergia-tech/src/styles/tokens.css, C:/dev/proyectos/sinergia-tech/public/llms.txt, C:/dev/proyectos/sinergia-tech/public/images/projects/, C:/dev/proyectos/sinergia-tech/AVANCE.md
+
+## [2026-12-10] - sinergia-tech - Codex
+**Qué se hizo:** Se revisó el rastreo interno de Screaming Frog; se añadió H1 a la portada y se corrigió la generación de la imagen social para incluir el logo con una URL nueva.
+**Resultado:** Compilación de producción correcta; el HTML generado contiene H1, dominio canónico con www e imagen social nueva. Los detalles de enlaces e imágenes requieren exportaciones adicionales de Screaming Frog.
+**Skills usadas/modificadas:** modularidad-archivos, registrar-avance.
+**Próximos pasos:** Verificar despliegue y repetir rastreo y Lighthouse en producción.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/components/home/Hero/HeroCopy.tsx, C:/dev/proyectos/sinergia-tech/src/lib/site-config.ts, C:/dev/proyectos/sinergia-tech/scripts/generate-og.mjs, C:/dev/proyectos/sinergia-tech/public/images/og/sinergia-og.svg, C:/dev/proyectos/sinergia-tech/public/images/og/sinergia-og-logo.png, C:/dev/proyectos/sinergia-tech/AVANCE.md

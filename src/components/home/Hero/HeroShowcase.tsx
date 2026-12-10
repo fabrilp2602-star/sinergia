@@ -87,7 +87,7 @@ export function HeroShowcase() {
               aria-selected={i === index}
               aria-label={`Ver ${item.name}`}
               onClick={() => setIndex(i)}
-              className="group flex h-6 items-center"
+              className="group flex h-8 min-w-8 items-center justify-center"
             >
               <span
                 className={cn(

@@ -4,10 +4,10 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
 const items = [
-  { name: 'Electroformación', image: '/images/projects/electro-local-capture.png', interest: 'sitio-corporativo' },
-  { name: 'Vermilion', image: '/images/projects/vermilion-live-desktop.png', interest: 'sitio-corporativo' },
-  { name: 'EnergyEngine', image: '/images/projects/energy-capture.png', interest: 'software-medida' },
-  { name: 'Nexo Talento', image: '/images/projects/nexo-capture.png', interest: 'sitio-corporativo' },
+  { name: 'Electroformación', image: '/images/projects/electro-local-capture-optimized.webp', interest: 'sitio-corporativo' },
+  { name: 'Vermilion', image: '/images/projects/vermilion-live-desktop-optimized.webp', interest: 'sitio-corporativo' },
+  { name: 'EnergyEngine', image: '/images/projects/energy-capture-optimized.webp', interest: 'software-medida' },
+  { name: 'Nexo Talento', image: '/images/projects/nexo-capture-optimized.webp', interest: 'sitio-corporativo' },
 ];
 
 interface SmallCarouselProps {
@@ -66,6 +66,8 @@ export function SmallCarousel({ embedded = false }: SmallCarouselProps) {
               <img
                 src={item.image}
                 alt={`Vista real del inicio de ${item.name}`}
+                width={900}
+                height={563}
                 className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                 loading="lazy"
               />

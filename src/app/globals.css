@@ -67,7 +67,7 @@
   --footer-border: rgba(148, 163, 184, 0.16);
   --footer-text: #f4f5f7;
   --footer-text-secondary: #98a2b3;
-  --footer-text-muted: #667085;
+  --footer-text-muted: #98a2b3;
 }
 
 .dark,
@@ -205,7 +205,7 @@ body {
 .brand-lockup small { display: block; margin-top: .35rem; font: 700 .43rem/1.15 sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
 .brand-lockup-nexo b { color: #00a9a3; }
 .brand-lockup-modulares small { color: #a16207; }
-.brand-lockup-electro b { color: #b77900; }
+.brand-lockup-electro b { color: #895a00; }
 .brand-lockup-smile span { font: bold 1.3rem/.85 Georgia, serif; letter-spacing: -.06em; }
 .brand-lockup-smile small { color: #16877d; letter-spacing: .2em; }
 .brand-lockup-vermilion img { max-width: 180px; height: 54px; }

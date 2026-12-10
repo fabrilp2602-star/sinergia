@@ -18,3 +18,14 @@ View your app in AI Studio: https://ai.studio/apps/6473f990-7563-4dfe-892e-b1335
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+# Auditoría SEO local
+
+La utilidad `npm run seo:audit` recibe una URL (o la pide en la terminal), la analiza con Lighthouse y lanza el rastreo de Screaming Frog SEO Spider instalado en Windows.
+
+```powershell
+npm run seo:audit
+# También puedes pasarla directamente:
+npm run seo:audit -- https://midominio.com
+```
+
+Los informes se guardan en `reportes-seo/<dominio>-<fecha>/`: `informe.md`, `resumen.csv`, el HTML y JSON de Lighthouse, y las exportaciones CSV del rastreo. Se requiere Google Chrome. Para instalaciones en otra ruta, define `CHROME_PATH` y/o `SCREAMING_FROG_CLI`.

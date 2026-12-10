@@ -43,10 +43,10 @@ Tiempo de entrega típico: 7–21 días dependiendo del alcance.
 
 ## Contacto
 
-- Sitio: https://sinergia.ing/
+- Sitio: https://www.sinergia.ing/
 - WhatsApp: https://wa.me/593958839655
 - Teléfono: +593 95 883 9655
-- Formulario: https://sinergia.ing/contacto
+- Formulario: https://www.sinergia.ing/contacto
 
 ## Términos importantes
 
@@ -54,4 +54,4 @@ Dominio, renovaciones, mantenimiento continuo, e-commerce, integraciones y autom
 
 ## Sitemap
 
-https://sinergia.ing/sitemap.xml
+https://www.sinergia.ing/sitemap.xml

@@ -1,14 +1,14 @@
 export const siteConfig = {
   brandName: 'SinergIA Tech',
   domain: 'sinergia.ing',
-  baseUrl: 'https://sinergia.ing',
+  baseUrl: 'https://www.sinergia.ing',
   locale: 'es_419',
   language: 'es',
   titleTemplate: 'SinergIA Tech | %s',
   defaultTitle: 'SinergIA Tech — Sitios web, software y automatización',
   defaultDescription:
     'Diseño web, automatización de procesos y soluciones de inteligencia artificial para empresas en Ecuador.',
-  ogImage: '/images/og/sinergia-og.png',
+  ogImage: '/images/og/sinergia-og-logo.png',
   /**
    * Canales externos pendientes de confirmacion oficial.
    * Mantener en null hasta definir cuentas corporativas definitivas para evitar datos inventados.
