@@ -14,11 +14,6 @@ export function EntryOffer() {
       aria-labelledby="titulo-oferta-inicial"
       className="blueprint-grid scroll-mt-[4.5rem] border-b border-[var(--border-subtle)] pb-12 pt-4 sm:pb-16 sm:pt-5"
     >
-      {/* Carrusel de ejemplos reales — va ANTES del copy para que las imágenes anclen la propuesta */}
-      <div className="mb-10 border-b border-[var(--border-subtle)] pb-10">
-        <SmallCarousel embedded />
-      </div>
-
       <Container>
         <Reveal>
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.7fr)] lg:gap-12">
@@ -57,7 +52,17 @@ export function EntryOffer() {
             </aside>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+        </Reveal>
+      </Container>
+
+      {/* Carrusel de ejemplos reales — después del copy de precio, antes del detalle */}
+      <div className="my-10 border-y border-[var(--border-subtle)] py-10">
+        <SmallCarousel embedded />
+      </div>
+
+      <Container>
+        <Reveal>
+          <div className="mt-0 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
             <article className="rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.045] p-5 sm:p-7">
               <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
                 {offer.includedTitle}
@@ -93,5 +98,6 @@ export function EntryOffer() {
         </Reveal>
       </Container>
     </section>
+
   );
 }
