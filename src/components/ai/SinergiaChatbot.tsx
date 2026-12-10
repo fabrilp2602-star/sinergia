@@ -177,7 +177,7 @@ export function SinergiaChatbot({
   return (
     <div
       className={cn(
-        'fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-end md:right-6 md:bottom-6',
+        'fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 hidden flex-col items-end md:flex md:right-6 md:bottom-6',
         blocked && 'pointer-events-none invisible'
       )}
     >
