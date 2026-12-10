@@ -21,12 +21,13 @@ function initAnalytics() {
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || ((...args: unknown[]) => window.dataLayer?.push(args));
 
-  // Consent Mode v2: defaults denied → Google hace medición sin cookies
+  // Consent Mode v2: analytics granted por defecto (medición anónima legítima),
+  // ads siguen denied hasta que el usuario acepte explícitamente.
   window.gtag('consent', 'default', {
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
-    analytics_storage: 'denied',
+    analytics_storage: 'granted',
   });
   window.gtag('js', new Date());
   // page_view se envía explícitamente en el tracker de rutas de abajo.
