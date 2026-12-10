@@ -429,3 +429,24 @@
 **Skills usadas/modificadas:** publicar-contenido, registrar-avance.
 **Próximos pasos:** Finalizar el catálogo tras confirmar las condiciones y comprobar el funcionamiento de las publicaciones diarias.
 **Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/content/brand.ts, C:/dev/proyectos/sinergia-tech/AVANCE.md
+
+## [2026-12-10] - sinergia-tech - Codex
+**Qué se hizo:** Se preparó un publicador local para Facebook basado en la API oficial de Meta y una cola de texto, sin uso continuo de IA.
+**Resultado:** La sintaxis se comprobó; el envío y el programador no están configurados ni probados con Meta. La frecuencia se limitó a una publicación cada 24 horas por precaución y el proceso se detiene ante envíos inciertos.
+**Skills usadas/modificadas:** registrar-avance.
+**Próximos pasos:** Configurar permisos y token de página, preparar contenido, probar publicación y definir métricas antes de activar el programador.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/scripts/social-publisher/publish.mjs, C:/dev/proyectos/sinergia-tech/scripts/social-publisher/README.md, C:/dev/proyectos/sinergia-tech/AVANCE.md
+
+## [2026-12-10] - sinergia-tech - Codex
+**Qué se hizo:** Se prepararon 14 textos para Facebook y un informe CSV de visualizaciones y clics para las publicaciones registradas por el bot; se revisaron los permisos de Pages API en la app SinergIA.
+**Resultado:** Meta muestra los permisos de publicación y estadísticas como listos para prueba, pero la conexión y la programación del bot siguen pendientes de autorización y verificación real; la automatización diaria anterior continúa activa.
+**Skills usadas/modificadas:** reglas-seguridad, publicar-contenido, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Autorizar el acceso a la página, configurar token seguro, validar la API y cambiar de programador sin duplicar publicaciones.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/scripts/social-publisher/contenido.json, C:/dev/proyectos/sinergia-tech/scripts/social-publisher/metrics.mjs, C:/dev/proyectos/sinergia-tech/scripts/social-publisher/README.md, C:/dev/proyectos/sinergia-tech/AVANCE.md
+
+## [2026-12-10] - sinergia-tech - Codex
+**Qué se hizo:** Se completó el consentimiento de Meta para la app SinergIA con acceso de publicación y estadísticas, limitado a la página Sinergia Tech.
+**Resultado:** Meta confirmó la vinculación de la cuenta. El token de página, su almacenamiento seguro y la ejecución programada del bot siguen pendientes de configurar y verificar.
+**Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
+**Próximos pasos:** Obtener y validar un token de página apropiado, configurar el programador y comprobar la medición real antes de sustituir la tarea diaria existente.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/AVANCE.md
