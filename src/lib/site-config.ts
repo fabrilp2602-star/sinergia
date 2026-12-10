@@ -8,7 +8,7 @@ export const siteConfig = {
   defaultTitle: 'SinergIA Tech — Sitios web, software y automatización',
   defaultDescription:
     'Diseño web, automatización de procesos y soluciones de inteligencia artificial para empresas en Ecuador.',
-  ogImage: '/images/og/sinergia-og-v3.png',
+  ogImage: '/images/og/sinergia-og-v4.png',
   /**
    * Canales externos pendientes de confirmacion oficial.
    * Mantener en null hasta definir cuentas corporativas definitivas para evitar datos inventados.
