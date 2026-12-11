@@ -36,9 +36,9 @@ export function ServicesHeroVisual() {
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--accent-ai)]"><Code2 className="h-4 w-4" aria-hidden="true" /></span>
         </div>
 
-        <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-          <div className="relative aspect-[1.45] overflow-hidden bg-[var(--bg-surface-muted)]">
-            <Image key={activeProduct.image} src={activeProduct.image} alt={`Sitio de ${activeProduct.name} desarrollado por SinergIA Tech`} fill priority={activeIndex === 0} sizes="(min-width: 1024px) 420px, 90vw" className="object-cover object-top" />
+        <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-[var(--bg-surface-muted)]">
+            <Image key={activeProduct.image} src={activeProduct.image} alt={`Sitio de ${activeProduct.name} desarrollado por SinergIA Tech`} fill priority={activeIndex === 0} sizes="(min-width: 1024px) 380px, 90vw" className="object-cover object-top" />
             <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-sm"><span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: activeProduct.accent }} />En producción</span>
           </div>
           <div className="p-3.5">
