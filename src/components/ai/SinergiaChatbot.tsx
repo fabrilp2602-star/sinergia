@@ -26,6 +26,22 @@ const STARTER_PROMPTS = [
   'Quiero automatizar procesos con IA en mi negocio',
 ];
 
+/** Detecta si el viewport está solapando hero o footer para ocultar el widget */
+function useContactZoneVisible() {
+  const [inZone, setInZone] = useState(false);
+  useEffect(() => {
+    const zones = document.querySelectorAll('[data-contact-zone]');
+    if (!zones.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => setInZone(entries.some((e) => e.isIntersecting)),
+      { threshold: 0.05 }
+    );
+    zones.forEach((z) => observer.observe(z));
+    return () => observer.disconnect();
+  }, []);
+  return inZone;
+}
+
 interface SinergiaChatbotProps {
   open?: boolean;
   onOpenChange?: (nextOpen: boolean) => void;
@@ -36,6 +52,7 @@ export function SinergiaChatbot({
   onOpenChange,
 }: SinergiaChatbotProps = {}) {
   const pathname = usePathname();
+  const inContactZone = useContactZoneVisible();
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
   const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
@@ -178,7 +195,8 @@ export function SinergiaChatbot({
     <div
       className={cn(
         'fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 hidden flex-col items-end md:flex md:right-6 md:bottom-6',
-        blocked && 'pointer-events-none invisible'
+        'transition-opacity duration-300',
+        (blocked || inContactZone) && 'pointer-events-none opacity-0'
       )}
     >
       {open && (
