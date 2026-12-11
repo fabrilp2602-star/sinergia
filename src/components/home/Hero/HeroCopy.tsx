@@ -1,7 +1,6 @@
 'use client';
 
-import Link from 'next/link';
-import { ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react';
+import { CheckCircle2, MessageCircle } from 'lucide-react';
 import { brandContent } from '@/content/brand';
 import { LinkButton } from '@/components/ui/Button';
 import { Reveal } from '@/components/motion/Reveal';
@@ -82,22 +81,6 @@ export function HeroCopy() {
             </li>
           ))}
         </ul>
-      </Reveal>
-
-      {/* Entry link */}
-      <Reveal variant="fade-up" delayMs={580}>
-        <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
-          <Link
-            href={hero.entryLink.href}
-            className="group inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)]"
-          >
-            <span>{hero.entryLink.label}</span>
-            <ArrowRight
-              className="h-3.5 w-3.5 text-[var(--accent-tech)] transition-transform duration-200 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
       </Reveal>
 
     </div>

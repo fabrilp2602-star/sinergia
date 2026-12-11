@@ -1,8 +1,12 @@
+import Link from 'next/link';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
+import { brandContent } from '@/content/brand';
 import { HeroCopy } from './HeroCopy';
 import { HeroShowcase } from './HeroShowcase';
 
 export function Hero() {
+  const { hero } = brandContent;
   return (
     <section
       aria-label="Presentación de SinergIA Tech"
@@ -62,6 +66,25 @@ export function Hero() {
           </div>
           <div className="relative pb-8 lg:col-span-6 lg:pb-0">
             <HeroShowcase />
+
+            {/* Teaser entry-offer — debajo del showcase, alineado a la derecha */}
+            <Link
+              href={hero.entryLink.href}
+              className="group mt-5 flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-gradient-to-r from-cyan-500/8 via-sky-500/5 to-indigo-500/8 px-4 py-3.5 backdrop-blur-sm transition-all duration-200 hover:border-[var(--accent-tech)]/50 hover:from-cyan-500/14 hover:via-sky-500/10 hover:to-indigo-500/14"
+              aria-label={hero.entryLink.label}
+            >
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 text-[var(--accent-tech)]">
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--accent-tech)]">Oferta de entrada</span>
+                <span className="block text-sm font-medium text-[var(--text-primary)] leading-snug">{hero.entryLink.label}</span>
+              </span>
+              <ArrowRight
+                className="h-4 w-4 shrink-0 text-[var(--accent-tech)] transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
           </div>
         </div>
       </Container>
