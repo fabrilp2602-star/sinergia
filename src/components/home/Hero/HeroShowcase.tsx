@@ -5,8 +5,6 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowUpRight, Bot, CheckCheck, Gauge, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { ClipPathReveal, MetallicSweep } from '@/components/motion/KineticPrimitives';
-import { Reveal } from '@/components/motion/Reveal';
 
 const SLIDES = [
   { slug: 'vermilion', name: 'Vermilion', kind: 'Plataforma de reservas de tours', domain: 'vermilionroutes.com', src: '/images/projects/vermilion-desktop.webp' },
@@ -65,7 +63,7 @@ export function HeroShowcase() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
           <Link
             href={`/proyectos/${slide.slug}`}
-            className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-xl bg-black/55 px-3.5 py-2.5 text-white backdrop-blur-md transition-colors hover:bg-black/70"
+            className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-xl bg-black/55 px-3.5 py-2.5 text-white backdrop-blur-md"
           >
             <span className="min-w-0">
               <span className="block font-mono text-[10px] uppercase tracking-wider text-cyan-300">Proyecto real</span>
@@ -91,7 +89,7 @@ export function HeroShowcase() {
             >
               <span
                 className={cn(
-                  'block h-1.5 rounded-full transition-all duration-300',
+                  'block h-1.5 rounded-full',
                   i === index ? 'w-8 bg-[var(--accent-tech)]' : 'w-3 bg-[var(--border-strong)] group-hover:bg-[var(--text-muted)]'
                 )}
               />
@@ -101,8 +99,7 @@ export function HeroShowcase() {
       </div>
 
       {/* Tarjeta flotante izq — MetallicSweep + Reveal */}
-      <Reveal variant="fade-up" delayMs={520} className="absolute left-2 top-[44%] z-10 hidden w-[15.5rem] md:block">
-        <MetallicSweep className="rounded-2xl">
+      <div className="absolute left-2 top-[44%] z-10 hidden w-[15.5rem] md:block">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-3.5 shadow-2xl shadow-black/40 backdrop-blur">
             <div className="flex items-center gap-2.5">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
@@ -119,12 +116,10 @@ export function HeroShowcase() {
               <CheckCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
             </div>
           </div>
-        </MetallicSweep>
-      </Reveal>
+      </div>
 
       {/* Tarjeta flotante dcha — MetallicSweep + Reveal */}
-      <Reveal variant="fade-up" delayMs={440} className="absolute right-2 top-16 z-10 hidden sm:block">
-        <MetallicSweep className="rounded-2xl">
+      <div className="absolute right-2 top-16 z-10 hidden sm:block">
           <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-3.5 py-2.5 shadow-2xl shadow-black/40 backdrop-blur">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-400">
               <Gauge className="h-4 w-4" aria-hidden="true" />
@@ -134,8 +129,7 @@ export function HeroShowcase() {
               <p className="text-[11px] text-[var(--text-muted)]">Móvil · SEO técnico · Accesible</p>
             </div>
           </div>
-        </MetallicSweep>
-      </Reveal>
+      </div>
 
     </div>
   );
