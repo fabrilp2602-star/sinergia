@@ -6,20 +6,20 @@ import { Container } from '@/components/ui/Container';
 
 export function AboutHero() {
   return (
-    <section className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[#09131f] py-20 text-white sm:py-24 lg:py-28">
+    <section data-contact-zone="hero" className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--brand-night)] py-20 text-white sm:py-24 lg:py-28">
       <div className="pointer-events-none absolute inset-0 opacity-60" aria-hidden="true">
-        <div className="absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-teal-500/20 blur-[120px]" />
-        <div className="absolute -right-28 bottom-0 h-[480px] w-[480px] rounded-full bg-violet-500/20 blur-[140px]" />
+        <div className="absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-cyan-500/20 blur-[120px]" />
+        <div className="absolute -right-28 bottom-0 h-[480px] w-[480px] rounded-full bg-fuchsia-500/10 blur-[140px]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_92%)]" />
       </div>
 
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">Quiénes somos</p>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Quiénes somos</p>
             <h1 className="mt-5 max-w-3xl font-[family-name:var(--font-display)] text-[clamp(2.5rem,5vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
               Tecnología con criterio.
-              <span className="mt-2 block bg-gradient-to-r from-teal-300 via-cyan-300 to-violet-300 bg-clip-text text-transparent">Diseño con intención.</span>
+              <span className="mt-2 block bg-gradient-to-r from-cyan-300 via-sky-300 to-fuchsia-300 bg-clip-text text-transparent">Diseño con intención.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
               {brandContent.positioning} No somos una agencia que entrega pantallas: somos un equipo que convierte ideas, procesos y oportunidades en productos digitales que pueden crecer.
@@ -42,10 +42,10 @@ export function AboutHero() {
 
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-[470px]">
-              <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-teal-400/20 via-transparent to-violet-500/30 blur-2xl" />
+              <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-cyan-400/20 via-transparent to-fuchsia-500/20 blur-2xl" />
               <div className="relative overflow-hidden rounded-[1.75rem] border border-white/20 bg-[#111e2c] p-3 shadow-2xl">
                 <div className="flex items-center justify-between border-b border-white/10 px-2 pb-3">
-                  <div className="flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-rose-300" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300" /></div>
+                  <div className="flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-cyan-300" /><span className="h-2.5 w-2.5 rounded-full bg-sky-300" /><span className="h-2.5 w-2.5 rounded-full bg-fuchsia-300" /></div>
                   <span className="font-mono text-[10px] text-slate-400">SinergIA Tech · Ecuador</span>
                   <Code2 className="h-4 w-4 text-teal-300" aria-hidden="true" />
                 </div>
@@ -58,9 +58,9 @@ export function AboutHero() {
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-2 pt-3">
-                  <Signal icon={Layers3} label="producto" color="text-teal-300" />
-                  <Signal icon={Bot} label="inteligencia" color="text-violet-300" />
-                  <Signal icon={Sparkles} label="evolución" color="text-amber-300" />
+                  <Signal icon={Layers3} label="producto" color="text-cyan-300" />
+                  <Signal icon={Bot} label="inteligencia" color="text-sky-300" />
+                  <Signal icon={Sparkles} label="evolución" color="text-fuchsia-300" />
                 </div>
               </div>
             </div>
@@ -68,7 +68,7 @@ export function AboutHero() {
         </div>
 
         <div className="mt-16 grid gap-5 border-t border-white/15 pt-8 md:grid-cols-[1.1fr_2fr] md:items-start">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-teal-300">Lo que pasó este año</p>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Nuestra forma de construir</p>
           <p className="max-w-3xl text-lg leading-relaxed text-slate-200 sm:text-xl">Exploramos, diseñamos, rompimos prototipos, auditamos flujos y volvimos a construir. Usamos inteligencia artificial para entregar más rápido; cada decisión de diseño y de código la revisa una persona.</p>
         </div>
       </Container>

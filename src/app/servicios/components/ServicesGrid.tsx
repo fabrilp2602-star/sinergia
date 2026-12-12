@@ -3,42 +3,32 @@ import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { serviceCapabilities } from '@/content/services';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/motion/Reveal';
-import { cn } from '@/lib/utils';
-import { ServiceVisual, type ServiceVisualKind } from './ServiceVisual';
 
 const WHATSAPP_NUMBER = '593958839655';
 
-/** Presentación comercial por servicio: precio de entrada, visual y ejemplo real. */
+/** Presentación comercial por servicio, con ejemplos reales cuando aplican. */
 const SERVICE_EXTRAS: Record<
   string,
   {
     price: string;
-    visual: ServiceVisualKind;
-    image?: { src: string; alt: string; domain: string };
     example?: { label: string; href: string };
   }
 > = {
   'experiencias-digitales': {
     price: 'Landing desde USD 50 · sitios completos a cotizar',
-    visual: 'browser',
-    image: { src: '/images/projects/vermilion-desktop.webp', alt: 'Sitio de Vermilion desarrollado por SinergIA Tech', domain: 'vermilionroutes.com' },
     example: { label: 'Ver caso Vermilion', href: '/proyectos/vermilion' },
   },
-  automatizacion: { price: 'Cotización en 24 horas', visual: 'flow' },
+  automatizacion: { price: 'Cotización en 24 horas' },
   'software-a-medida': {
     price: 'Cotización por fases',
-    visual: 'browser',
-    image: { src: '/images/projects/nexo-desktop.webp', alt: 'Sitio de Nexo Talento desarrollado por SinergIA Tech', domain: 'nexotalento.com' },
     example: { label: 'Ver caso Nexo Talento', href: '/proyectos/nexo-talento' },
   },
-  'ia-aplicada': { price: 'WhatsApp con IA · cotización en 24 horas', visual: 'chat' },
+  'ia-aplicada': { price: 'WhatsApp con IA · cotización en 24 horas' },
   'diseno-producto': {
     price: 'Incluido en cada proyecto o por separado',
-    visual: 'browser',
-    image: { src: '/images/projects/electro-desktop.webp', alt: 'Sitio de Electroformación desarrollado por SinergIA Tech', domain: 'electroformacion.com' },
     example: { label: 'Ver caso Electroformación', href: '/proyectos/electroformacion' },
   },
-  'analitica-integracion': { price: 'Cotización en 24 horas', visual: 'dashboard' },
+  'analitica-integracion': { price: 'Cotización en 24 horas' },
 };
 
 export function ServicesGrid() {
@@ -65,15 +55,14 @@ export function ServicesGrid() {
         </Container>
       </nav>
 
-      <Container className="mt-16 space-y-24 sm:space-y-32">
-        {serviceCapabilities.map((service, i) => {
-          const extra = SERVICE_EXTRAS[service.id] ?? { price: 'Cotización en 24 horas', visual: 'dashboard' as const };
-          const reversed = i % 2 === 1;
+      <Container className="mt-12 divide-y divide-[var(--border-subtle)]">
+        {serviceCapabilities.map((service) => {
+          const extra = SERVICE_EXTRAS[service.id] ?? { price: 'Cotización en 24 horas' };
           const waText = encodeURIComponent(`Hola SinergIA Tech, quiero cotizar: ${service.title}.`);
           return (
-            <article key={service.id} id={service.id} className="scroll-mt-36">
-              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-                <Reveal className={cn(reversed && 'lg:order-2')}>
+            <article key={service.id} id={service.id} className="scroll-mt-36 py-12 first:pt-0 last:pb-0 sm:py-16">
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(15rem,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+                <Reveal>
                   <p className="font-mono text-xs text-[var(--accent-tech)]">
                     {service.index} · {service.shortTitle}
                   </p>
@@ -81,57 +70,49 @@ export function ServicesGrid() {
                     {service.title}
                   </h2>
                   <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">{service.summary}</p>
+                  <p className="mt-6 text-sm text-[var(--text-muted)]">
+                    <span className="font-medium text-[var(--text-primary)]">Ideal para:</span> {service.idealFor}
+                  </p>
+                </Reveal>
 
-                  <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl border border-red-400/20 bg-red-400/5 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-red-300">Antes</p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">{service.problem}</p>
+                <Reveal delayMs={80}>
+                  <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+                    <div className="border-l-2 border-[var(--border-strong)] pl-4">
+                      <p className="font-mono text-xs uppercase tracking-wide text-[var(--text-muted)]">El reto</p>
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{service.problem}</p>
                     </div>
-                    <div className="rounded-xl border border-emerald-400/25 bg-emerald-400/5 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Con nosotros</p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">{service.deliverable}</p>
+                    <div className="border-l-2 border-[var(--accent-tech)] pl-4">
+                      <p className="font-mono text-xs uppercase tracking-wide text-[var(--accent-tech)]">La solución</p>
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{service.deliverable}</p>
                     </div>
                   </div>
-
-                  <ul className="mt-6 space-y-2.5">
+                  <ul className="mt-7 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                     {service.details.map((detail) => (
-                      <li key={detail} className="flex items-start gap-3 text-base text-[var(--text-secondary)]">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-energy)]" aria-hidden="true" />
+                      <li key={detail} className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-energy)]" aria-hidden="true" />
                         <span>{detail}</span>
                       </li>
                     ))}
                   </ul>
-
-                  <p className="mt-6 text-sm text-[var(--text-muted)]">
-                    <span className="font-medium text-[var(--text-primary)]">Ideal para:</span> {service.idealFor}
-                  </p>
-
-                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[var(--border-subtle)] pt-5">
                     <a
                       href={`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-placement={`servicio-${service.id}`}
-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent-tech)] px-6 text-base font-semibold text-[#04121a] transition-transform hover:-translate-y-0.5"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--accent-tech)] decoration-2 underline-offset-4 hover:text-[var(--accent-tech)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-tech)]"
                     >
-                      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       Cotizar este servicio
                     </a>
                     {extra.example && (
-                      <Link
-                        href={extra.example.href}
-                        className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 text-base font-medium text-[var(--text-primary)] hover:text-[var(--accent-tech)]"
-                      >
+                      <Link href={extra.example.href} className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-tech)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-tech)]">
                         {extra.example.label}
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </Link>
                     )}
+                    <p className="font-mono text-xs text-[var(--accent-tech)]">{extra.price}</p>
                   </div>
-                  <p className="mt-3 font-mono text-xs text-[var(--accent-tech)]">{extra.price}</p>
-                </Reveal>
-
-                <Reveal delayMs={120} className={cn(reversed && 'lg:order-1')}>
-                  <ServiceVisual kind={extra.visual} image={extra.image} />
                 </Reveal>
               </div>
             </article>

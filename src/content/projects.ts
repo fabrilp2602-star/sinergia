@@ -114,7 +114,14 @@ export function getPublicProjects(): ProjectItem[] {
 }
 
 export function getFeaturedProjects(): ProjectItem[] {
-  return getPublicProjects().filter((project) => project.displayOnHome);
+  const featuredOrder = ['energy-engine', 'electroformacion', 'vermilion', 'nexo-talento'];
+  const publicFeaturedProjects = getPublicProjects().filter(
+    (project) => project.displayOnHome && featuredOrder.includes(project.slug),
+  );
+
+  return featuredOrder
+    .map((slug) => publicFeaturedProjects.find((project) => project.slug === slug))
+    .filter((project): project is ProjectItem => project !== undefined);
 }
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {

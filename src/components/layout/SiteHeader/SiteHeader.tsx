@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu } from 'lucide-react';
 import { primaryNavigation } from '@/content/navigation';
 import { Container } from '@/components/ui/Container';
@@ -16,6 +16,7 @@ export function SiteHeader() {
   const [darkTheme, setDarkTheme] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const closeMenu = useCallback(() => setMobileOpen(false), []);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -77,6 +78,7 @@ export function SiteHeader() {
         className="pointer-events-none absolute inset-x-0 top-0 h-3"
       />
       <header
+        data-contact-zone="navigation"
         data-scrolled={scrolled ? 'true' : 'false'}
         className={cn(
           'fixed inset-x-0 top-0 z-[60] border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,padding,box-shadow] duration-200 ease-out',
@@ -104,7 +106,7 @@ export function SiteHeader() {
             {primaryNavigation.map((item) => {
               const itemPath = item.href.split('#')[0] || '/';
               const active =
-                pathname === itemPath || (itemPath !== '/' && pathname.startsWith(`${itemPath}/`));
+                itemPath !== '/' && (pathname === itemPath || pathname.startsWith(`${itemPath}/`));
               return (
                 <Link
                   key={item.href}
@@ -155,7 +157,7 @@ export function SiteHeader() {
       <MobileMenu
         open={mobileOpen}
         pathname={pathname}
-        onClose={() => setMobileOpen(false)}
+        onClose={closeMenu}
       />
     </>
   );

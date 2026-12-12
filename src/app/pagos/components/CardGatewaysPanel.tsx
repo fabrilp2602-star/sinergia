@@ -125,7 +125,7 @@ export function CardGatewaysPanel() {
   return (
     <section id="pago-tarjetas" className="scroll-mt-24 pt-16 sm:pt-20">
       <div className="mb-4 flex items-center gap-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-tech)] text-sm font-semibold text-slate-950">2</span>
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--btn-primary-bg)] text-sm font-semibold text-[var(--btn-primary-fg)]">2</span>
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-tech)]">Checkout alojado</p>
           <h2 className="mt-0.5 font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--text-primary)]">Paga con tarjeta</h2>

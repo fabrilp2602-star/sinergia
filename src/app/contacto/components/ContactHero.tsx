@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/site-config';
 
 export function ContactHero() {
   return (
-    <section className="blueprint-grid border-b border-[var(--border-subtle)] pb-7 pt-24 sm:pb-9 sm:pt-28">
+    <section data-contact-zone="hero" className="blueprint-grid border-b border-[var(--border-subtle)] pb-7 pt-24 sm:pb-9 sm:pt-28">
       <Container>
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-3xl">

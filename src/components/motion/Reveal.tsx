@@ -13,7 +13,7 @@
  */
 
 import { useRef, type ReactNode } from 'react';
-import { motion, useInView } from 'motion/react';
+import { motion, useInView, useReducedMotion } from 'motion/react';
 
 export type RevealVariant = 'fade-up' | 'masked-line' | 'wipe' | 'dissolve';
 
@@ -73,6 +73,7 @@ export function Reveal({
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once, amount: threshold });
+  const reducedMotion = useReducedMotion();
 
   const v = variants[variant];
   // yOffset override para fade-up/masked-line
@@ -83,10 +84,11 @@ export function Reveal({
   return (
     <motion.div
       ref={ref}
+      data-motion-reveal
       className={variant === 'wipe' ? `overflow-hidden${className ? ` ${className}` : ''}` : className}
       initial={hidden}
-      animate={isInView ? v.visible : hidden}
-      transition={{ ...transitions[variant], delay: delayMs / 1000 }}
+      animate={isInView || reducedMotion ? v.visible : hidden}
+      transition={reducedMotion ? { duration: 0 } : { ...transitions[variant], delay: delayMs / 1000 }}
     >
       {children}
     </motion.div>

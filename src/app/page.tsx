@@ -1,9 +1,11 @@
 import { Hero } from '@/components/home/Hero/Hero';
 import { CapabilitiesBento } from '@/components/home/CapabilitiesBento/CapabilitiesBento';
-import { EntryOffer } from '@/components/home/EntryOffer/EntryOffer';
 import { Process } from '@/components/home/Process/Process';
 import { HomeContactCta } from '@/components/home/HomeContactCta';
 import { BrandBand } from '@/components/home/BrandBand';
+import { FeaturedProjects } from '@/components/home/FeaturedProjects/FeaturedProjects';
+import { EntryOffer } from '@/components/home/EntryOffer/EntryOffer';
+import { AboutPreview } from '@/components/home/AboutPreview';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
@@ -18,9 +20,11 @@ export default function HomePage() {
     <>
       <Hero />
       <BrandBand />
-      <EntryOffer />
+      <FeaturedProjects />
       <CapabilitiesBento />
       <Process />
+      <EntryOffer />
+      <AboutPreview />
       <HomeContactCta />
     </>
   );

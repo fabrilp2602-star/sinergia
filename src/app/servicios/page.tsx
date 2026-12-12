@@ -2,6 +2,7 @@ import { ServicesHero } from './components/ServicesHero';
 import { ServicesGrid } from './components/ServicesGrid';
 import { ServiceFaq } from './components/ServiceFaq';
 import { EntryOffer } from '@/components/home/EntryOffer/EntryOffer';
+import { Process } from '@/components/home/Process/Process';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
@@ -16,6 +17,7 @@ export default function ServiciosPage() {
     <>
       <ServicesHero />
       <ServicesGrid />
+      <Process />
       <EntryOffer />
       <ServiceFaq />
     </>

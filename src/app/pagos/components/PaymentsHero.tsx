@@ -8,7 +8,7 @@ interface PaymentsHeroProps {
 
 export function PaymentsHero({ statusParam, refParam }: PaymentsHeroProps) {
   return (
-    <section className="blueprint-grid relative overflow-x-clip border-b border-[var(--border-subtle)] pt-28 pb-14 sm:pt-34 sm:pb-16">
+    <section data-contact-zone="hero" className="blueprint-grid relative overflow-x-clip border-b border-[var(--border-subtle)] pt-28 pb-14 sm:pt-34 sm:pb-16">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-20 left-1/3 h-64 w-64 rounded-full bg-[var(--accent-tech)]/12 blur-3xl dark:bg-[var(--accent-cyan)]/16"

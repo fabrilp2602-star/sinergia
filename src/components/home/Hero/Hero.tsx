@@ -11,18 +11,16 @@ export function Hero() {
     <section
       aria-label="Presentación de SinergIA Tech"
       data-contact-zone="hero"
-      className="relative overflow-hidden border-b border-[var(--border-subtle)] pt-24 pb-16 sm:pt-28 sm:pb-20"
+      className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[image:var(--hero-bg)] pt-24 pb-16 sm:pt-28 sm:pb-20"
     >
       {/* Fondo estático para proteger LCP, estabilidad visual y métricas publicitarias. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-28 -left-24 h-[420px] w-[420px] rounded-full bg-cyan-400/14 blur-[100px] dark:bg-cyan-400/16" />
         <div
-          className="absolute -top-28 -left-24 h-[420px] w-[420px] rounded-full bg-cyan-400/18 blur-[100px] dark:bg-cyan-400/20"
+          className="absolute top-12 right-0 h-[440px] w-[440px] rounded-full bg-[var(--brand-magenta)]/5 blur-[110px] dark:bg-[var(--brand-magenta)]/8"
         />
         <div
-          className="absolute top-12 right-0 h-[440px] w-[440px] rounded-full bg-indigo-500/14 blur-[110px] dark:bg-indigo-500/22"
-        />
-        <div
-          className="absolute -bottom-24 left-1/3 h-[340px] w-[340px] rounded-full bg-emerald-400/12 blur-[95px] dark:bg-emerald-400/14"
+          className="absolute -bottom-24 left-1/3 h-[340px] w-[340px] rounded-full bg-cyan-500/10 blur-[95px] dark:bg-cyan-500/12"
         />
 
         {/* Curvas organicas luminosas sutiles */}
@@ -46,13 +44,13 @@ export function Hero() {
             <linearGradient id="heroWaveA" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
               <stop stopColor="#22d3ee" stopOpacity="0" />
               <stop offset="0.35" stopColor="#22d3ee" stopOpacity="0.65" />
-              <stop offset="0.7" stopColor="#818cf8" stopOpacity="0.55" />
-              <stop offset="1" stopColor="#34d399" stopOpacity="0" />
+              <stop offset="0.7" stopColor="var(--brand-magenta)" stopOpacity="0.24" />
+              <stop offset="1" stopColor="#22d3ee" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="heroWaveB" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#818cf8" stopOpacity="0" />
+              <stop stopColor="var(--brand-magenta)" stopOpacity="0" />
               <stop offset="0.45" stopColor="#38bdf8" stopOpacity="0.5" />
-              <stop offset="0.8" stopColor="#34d399" stopOpacity="0.45" />
+              <stop offset="0.8" stopColor="var(--brand-magenta)" stopOpacity="0.2" />
               <stop offset="1" stopColor="#22d3ee" stopOpacity="0" />
             </linearGradient>
           </defs>

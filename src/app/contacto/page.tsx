@@ -23,7 +23,7 @@ export default async function ContactoPage({ searchParams }: ContactoPageProps) 
     <>
       <ContactHero />
 
-      <section id="formulario-contacto" aria-label="Formulario y contexto de contacto" className="scroll-mt-[4.5rem] py-5 sm:py-8">
+      <section id="formulario-contacto" data-contact-zone="form" aria-label="Formulario y contexto de contacto" className="scroll-mt-[4.5rem] py-5 sm:py-8">
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">

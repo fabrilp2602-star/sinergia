@@ -3,6 +3,7 @@ import { Principles } from './components/Principles';
 import { ProcessTimeline } from './components/ProcessTimeline';
 import { HomeContactCta } from '@/components/home/HomeContactCta';
 import { createPageMetadata } from '@/lib/metadata';
+import { EntryOffer } from '@/components/home/EntryOffer/EntryOffer';
 
 export const metadata = createPageMetadata({
   title: 'Nosotros: estudio de software en Ecuador',
@@ -17,6 +18,7 @@ export default function NosotrosPage() {
       <AboutHero />
       <Principles />
       <ProcessTimeline />
+      <EntryOffer />
       <HomeContactCta />
     </>
   );

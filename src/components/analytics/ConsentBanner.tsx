@@ -90,6 +90,7 @@ export function ConsentBanner({ metaPixelId }: ConsentBannerProps) {
       {visible && (
         <motion.div
           role="region"
+          data-contact-zone="consent"
           aria-label="Preferencias de cookies"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -106,7 +107,7 @@ export function ConsentBanner({ metaPixelId }: ConsentBannerProps) {
             <button
               type="button"
               onClick={() => decide('granted')}
-              className="min-h-11 rounded-full bg-[var(--accent-tech)] px-4 text-sm font-semibold text-[#04121a] transition-opacity hover:opacity-90"
+              className="min-h-11 rounded-full bg-[var(--btn-primary-bg)] px-4 text-sm font-semibold text-[var(--btn-primary-fg)] transition-colors hover:bg-[var(--btn-primary-hover)]"
             >
               Aceptar
             </button>

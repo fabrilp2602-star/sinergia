@@ -6,9 +6,6 @@ export function ScrollProgress() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
     let frame = 0;
 
     const update = () => {
@@ -39,7 +36,7 @@ export function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-[var(--accent-tech)]/80"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[61] h-[2px] origin-left bg-[var(--accent-tech)]/80 motion-reduce:hidden"
       style={{ transform: `scaleX(${progress})` }}
     />
   );

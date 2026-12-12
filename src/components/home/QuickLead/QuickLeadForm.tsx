@@ -239,7 +239,7 @@ export function QuickLeadForm({ source = 'inicio', defaultNeed = 'presencia-inic
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="group mt-6 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent-tech)] to-[var(--accent-ai)] px-6 py-3.5 text-base font-semibold text-[#04121a] shadow-lg shadow-[var(--accent-tech)]/25 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-70"
+              className="group mt-6 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[var(--btn-primary-bg)] px-6 py-3.5 text-base font-semibold text-[var(--btn-primary-fg)] transition-colors hover:bg-[var(--btn-primary-hover)] disabled:opacity-70"
             >
               {status === 'sending' ? (
                 <>

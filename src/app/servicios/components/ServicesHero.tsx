@@ -1,8 +1,6 @@
-import Link from 'next/link';
 import { ArrowRight, MessageCircle, CheckCircle2 } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import { LinkButton } from '@/components/ui/Button';
-import { ServicesHeroVisual } from './ServicesHeroVisual';
+import { serviceCapabilities } from '@/content/services';
 
 const HIGHLIGHTS = [
   'Apps web a medida, desde landing hasta plataforma compleja',
@@ -48,10 +46,8 @@ export function ServicesHero() {
       </div>
 
       <Container className="relative">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-
-          {/* Columna izquierda — copy */}
-          <div className="flex flex-col justify-center lg:col-span-6">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="flex flex-col justify-center lg:col-span-7">
             <p className="font-mono text-xs font-medium tracking-wide text-[var(--accent-tech)]">
               Servicios y capacidades
             </p>
@@ -59,7 +55,7 @@ export function ServicesHero() {
             <h1 className="mt-4 font-[family-name:var(--font-display)] text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.06] tracking-tight text-[var(--text-primary)]">
               <span className="block">Construimos aplicaciones web</span>
               <span className="block bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 bg-clip-text text-transparent dark:from-cyan-300 dark:via-sky-400 dark:to-indigo-400">
-                a medida que resuelven problemas reales.
+                a tu medida.
               </span>
             </h1>
 
@@ -67,22 +63,16 @@ export function ServicesHero() {
               Desde una primera presencia digital hasta plataformas complejas con IA integrada. Cada solución nace de un problema concreto y crece por etapas claras.
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Link
+            <div className="mt-7">
+              <a
                 href="https://wa.me/593958839655?text=Hola%20SinergIA%20Tech%2C%20quiero%20consultar%20mi%20proyecto"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 px-6 py-3 text-base font-semibold text-slate-950 shadow-[0_10px_30px_-8px_rgba(34,211,238,0.5)] transition-[filter] hover:brightness-105 sm:w-auto"
               >
                 <span>Cotiza por WhatsApp</span>
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Link>
-              <LinkButton
-                href="/contacto#formulario-contacto"
-                variant="secondary"
-                size="lg"
-                className="w-full sm:w-auto rounded-xl glass-panel"
-              >
-                Cuéntanos tu proyecto
-              </LinkButton>
+              </a>
             </div>
 
             <ul className="mt-6 space-y-2">
@@ -95,11 +85,28 @@ export function ServicesHero() {
             </ul>
           </div>
 
-          {/* Columna derecha — visual */}
-          <div className="relative lg:col-span-6">
-            <ServicesHeroVisual />
-          </div>
-
+          <nav aria-label="Explora nuestras capacidades" className="lg:col-span-5 lg:pt-2">
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              Explora por necesidad
+            </p>
+            <ol className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+              {serviceCapabilities.map((service) => (
+                <li key={service.id}>
+                  <a
+                    href={`#${service.id}`}
+                    className="group flex min-h-14 items-center gap-4 py-3 text-[var(--text-primary)] transition-colors hover:text-[var(--accent-tech)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-tech)]"
+                  >
+                    <span className="font-mono text-xs text-[var(--accent-tech)]">{service.index}</span>
+                    <span className="flex-1 text-sm font-medium sm:text-base">{service.shortTitle}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent-tech)]" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Seis capacidades que pueden combinarse y crecer por etapas, según lo que tu operación necesita.
+            </p>
+          </nav>
         </div>
       </Container>
     </section>

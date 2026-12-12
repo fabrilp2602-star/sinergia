@@ -63,7 +63,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           <span>Volver a proyectos</span>
         </Link>
 
-        <header className="mt-8 border-b border-[var(--border-subtle)] pb-8">
+        <header data-contact-zone="hero" className="mt-8 border-b border-[var(--border-subtle)] pb-8">
           <MetaLine
             accentFirst
             items={[project.relationshipLabel, project.category, project.statusLabel]}
@@ -100,7 +100,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   fill
                   priority
                   sizes="(min-width: 1024px) 960px, 100vw"
-                  className="object-cover object-top"
+                  className="object-contain"
                 />
               </div>
             </div>

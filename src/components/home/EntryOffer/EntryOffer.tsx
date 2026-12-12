@@ -3,7 +3,6 @@ import { entryOfferContent } from '@/content/pricing';
 import { Container } from '@/components/ui/Container';
 import { LinkButton } from '@/components/ui/Button';
 import { Reveal } from '@/components/motion/Reveal';
-import { SmallCarousel } from '@/components/home/FeaturedProjects/SmallCarousel';
 
 export function EntryOffer() {
   const offer = entryOfferContent;
@@ -55,22 +54,17 @@ export function EntryOffer() {
         </Reveal>
       </Container>
 
-      {/* Carrusel de ejemplos reales — después del copy de precio, antes del detalle */}
-      <div className="my-10 border-y border-[var(--border-subtle)] py-10">
-        <SmallCarousel embedded />
-      </div>
-
       <Container>
         <Reveal>
           <div className="mt-0 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
-            <article className="rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.045] p-5 sm:p-7">
+            <article className="rounded-2xl border border-[var(--accent-tech)]/20 bg-[var(--accent-tech-soft)] p-5 sm:p-7">
               <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
                 {offer.includedTitle}
               </h3>
               <ul className="mt-4 space-y-3">
                 {offer.included.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-energy)]" aria-hidden="true" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-tech)]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}

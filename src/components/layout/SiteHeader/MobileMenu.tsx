@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { primaryNavigation } from '@/content/navigation';
 import { Logo } from '@/components/ui/Logo';
@@ -15,46 +15,57 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
-  useEffect(() => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
     if (!open) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const desktop = window.matchMedia('(min-width: 48rem)');
+    if (desktop.matches) {
+      onClose();
+      return;
+    }
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    dialog.showModal();
+    closeRef.current?.focus();
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
+    const onBreakpointChange = () => {
+      if (desktop.matches) onClose();
     };
 
-    window.addEventListener('keydown', handleKeyDown);
+    desktop.addEventListener('change', onBreakpointChange);
     return () => {
+      dialog.close();
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
+      desktop.removeEventListener('change', onBreakpointChange);
     };
   }, [open, onClose]);
 
-  if (!open) return null;
-
   return (
-    <div
+    <dialog
+      ref={dialogRef}
       id="mobile-navigation-panel"
-      role="dialog"
-      aria-modal="true"
       aria-label="Menú principal"
-      className="fixed inset-0 z-50 md:hidden"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-xs bg-transparent p-0 text-[var(--text-primary)] backdrop:bg-black/55 backdrop:backdrop-blur-xs"
     >
-      <div
-        className="fixed inset-0 bg-black/55 backdrop-blur-xs"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <div className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col border-l border-[var(--border-nav)] bg-[var(--bg-nav-solid)] p-6 shadow-2xl">
+      <div className="flex min-h-full w-full flex-col border-l border-[var(--border-nav)] bg-[var(--bg-nav-solid)] p-6 shadow-2xl">
         <div className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
           <Link href="/" onClick={onClose} className="rounded-md">
             <Logo />
           </Link>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Cerrar menú de navegación"
@@ -67,6 +78,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
         <nav aria-label="Navegación móvil" className="mt-6 flex flex-col gap-1">
           <Link
             href="/"
+            aria-current={pathname === '/' ? 'page' : undefined}
             onClick={onClose}
             className={cn(
               'rounded-lg px-3 py-3 text-base font-medium transition-colors',
@@ -78,11 +90,13 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
             Inicio
           </Link>
           {primaryNavigation.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const path = item.href.split('#')[0];
+            const active = path !== '/' && (pathname === path || pathname.startsWith(`${path}/`));
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? 'page' : undefined}
                 onClick={onClose}
                 className={cn(
                   'rounded-lg px-3 py-3 text-base font-medium transition-colors',
@@ -101,6 +115,6 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
           <ThemeToggle showLabel className="w-full justify-start px-3" />
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

@@ -17,15 +17,9 @@ export function HeroCopy() {
 
   return (
     <div className="flex flex-col justify-center">
-
-      {/* Eyebrow — primera en aparecer */}
       <Reveal variant="fade-up" delayMs={0}>
-        <p className="font-mono text-xs font-medium tracking-wide text-[var(--accent-tech)]">
-          {hero.eyebrow}
-        </p>
+        <p className="font-mono text-xs font-medium tracking-wide text-[var(--accent-tech)]">{hero.eyebrow}</p>
       </Reveal>
-
-      {/* H1 — línea a línea con masked-line */}
       <Reveal variant="masked-line" delayMs={100}>
         <h1 className="mt-4 font-[family-name:var(--font-display)] text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-tight text-[var(--text-primary)]">
           <span className="block">{hero.headlineLine1}</span>
@@ -34,15 +28,9 @@ export function HeroCopy() {
           </span>
         </h1>
       </Reveal>
-
-      {/* Subtítulo */}
       <Reveal variant="fade-up" delayMs={280}>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-          {hero.subtitle}
-        </p>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">{hero.subtitle}</p>
       </Reveal>
-
-      {/* CTAs — el primario con MagneticButton */}
       <Reveal variant="fade-up" delayMs={380}>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <MagneticButton
@@ -53,36 +41,21 @@ export function HeroCopy() {
             <span>{hero.primaryCta.label}</span>
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           </MagneticButton>
-          <LinkButton
-            href={hero.secondaryCta.href}
-            variant="secondary"
-            size="lg"
-            className="w-full sm:w-auto rounded-xl glass-panel"
-          >
+          <LinkButton href={hero.secondaryCta.href} variant="secondary" size="lg" className="w-full rounded-xl glass-panel sm:w-auto">
             {hero.secondaryCta.label}
           </LinkButton>
         </div>
       </Reveal>
-
-      {/* Highlights con stagger */}
       <Reveal variant="fade-up" delayMs={480}>
         <ul className="mt-6 space-y-2">
-          {HERO_HIGHLIGHTS.map((line, i) => (
-            <li
-              key={line}
-              className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm"
-              style={{ transitionDelay: `${i * 60}ms` }}
-            >
-              <CheckCircle2
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-energy)]"
-                aria-hidden="true"
-              />
+          {HERO_HIGHLIGHTS.map((line, index) => (
+            <li key={line} className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm" style={{ transitionDelay: `${index * 60}ms` }}>
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-energy)]" aria-hidden="true" />
               <span>{line}</span>
             </li>
           ))}
         </ul>
       </Reveal>
-
     </div>
   );
 }

@@ -1,0 +1,31 @@
+.dock {
+  --dock-gutter: 0.75rem;
+  position: fixed;
+  z-index: 45;
+  right: calc(var(--dock-gutter) + var(--dock-right-offset, 0px) + env(safe-area-inset-right));
+  bottom: calc(var(--dock-gutter) + var(--dock-bottom-offset, 0px) + env(safe-area-inset-bottom));
+}
+
+.panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.75rem);
+  width: min(22rem, calc(var(--dock-viewport-width, 100vw) - 2 * var(--dock-gutter) - env(safe-area-inset-right) - env(safe-area-inset-left)));
+  height: clamp(13rem, calc(var(--dock-viewport-height, 100dvh) - 10rem), 24rem);
+}
+
+.dock:not([data-dock-visible="true"]),
+.panel:not([data-panel-visible="true"]) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (min-width: 48rem) {
+  .dock {
+    --dock-gutter: 1.5rem;
+  }
+
+  .panel {
+    height: clamp(13rem, calc(var(--dock-viewport-height, 100dvh) - 14rem), 24rem);
+  }
+}

@@ -1,125 +1,11 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-}
-
-/* ==========================================================================
-   TOKENS SEMANTICOS DUALES (MODO CLARO + MODO OSCURO NEON GLASS + FOOTER OSCURO)
-   Definidos directamente en globals.css para garantizar carga en Tailwind v4
-   ========================================================================== */
-:root {
-  color-scheme: light;
-
-  /* Superficies modo claro (marfil arquitectonico + cristal nitido) */
-  --bg-canvas: #e9f0ef;
-  --bg-surface: #f7faf8;
-  --bg-surface-muted: #dce9e7;
-  --bg-surface-elevated: rgba(247, 250, 248, 0.92);
-  --bg-glass: rgba(241, 248, 246, 0.84);
-  --bg-nav-scrolled: rgba(255, 255, 255, 0.96);
-  --border-nav-scrolled: rgba(15, 23, 42, 0.14);
-  --shadow-nav-scrolled: 0 10px 30px -10px rgba(15, 23, 42, 0.14);
-  --bg-nav: rgba(247, 250, 248, 0.9);
-  --bg-nav-solid: #f7faf8;
-  --border-nav: rgba(15, 23, 42, 0.12);
-  --shadow-nav: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
-
-  /* Tipografia modo claro (WCAG AA/AAA) */
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-
-  /* Bordes, sombras y reticula blueprint */
-  --border-subtle: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.22);
-  --grid-line: rgba(15, 23, 42, 0.05);
-  --grid-line-strong: rgba(15, 23, 42, 0.1);
-  --glass-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
-  --neon-glow-tech: 0 0 0 1px rgba(14, 165, 233, 0.24), 0 10px 30px -10px rgba(14, 165, 233, 0.22);
-  --neon-glow-ai: 0 0 0 1px rgba(124, 58, 237, 0.24), 0 10px 30px -10px rgba(124, 58, 237, 0.2);
-
-  /* Acentos tecnologicos con contraste accesible */
-  --accent-tech: #0ea5e9;
-  --accent-tech-soft: rgba(14, 165, 233, 0.1);
-  --accent-cyan: #06b6d4;
-  --accent-energy: #10b981;
-  --accent-energy-soft: rgba(16, 185, 129, 0.09);
-  --accent-ai: #7c3aed;
-  --accent-ai-soft: rgba(124, 58, 237, 0.09);
-  --accent-fire: #f97316;
-  --accent-fire-soft: rgba(249, 115, 22, 0.09);
-
-  /* CTA primario */
-  --btn-primary-bg: #0f172a;
-  --btn-primary-fg: #f8fafc;
-  --btn-primary-hover: #1e293b;
-
-  /* Foco accesible */
-  --focus-ring: #0ea5e9;
-
-  /* Footer siempre oscuro (invariante en ambos modos) */
-  --footer-bg: #060911;
-  --footer-surface: #0d121f;
-  --footer-border: rgba(148, 163, 184, 0.16);
-  --footer-text: #f4f5f7;
-  --footer-text-secondary: #98a2b3;
-  --footer-text-muted: #98a2b3;
-}
-
-.dark,
-html[data-theme="dark"] {
-  color-scheme: dark;
-
-  /* Superficies modo oscuro (obsidiana tecnica + vidrio ahumado neon) */
-  --bg-canvas: #101b29;
-  --bg-surface: #192a38;
-  --bg-surface-muted: #243b46;
-  --bg-surface-elevated: rgba(32, 53, 61, 0.94);
-  --bg-glass: rgba(24, 43, 52, 0.88);
-  --bg-nav-scrolled: rgba(13, 21, 38, 0.95);
-  --border-nav-scrolled: rgba(34, 211, 238, 0.32);
-  --shadow-nav-scrolled: 0 12px 36px -8px rgba(0, 0, 0, 0.72);
-  --bg-nav: rgba(13, 21, 38, 0.88);
-  --bg-nav-solid: #0d1526;
-  --border-nav: rgba(148, 163, 184, 0.2);
-  --shadow-nav: 0 12px 36px -8px rgba(0, 0, 0, 0.72);
-
-  /* Tipografia modo oscuro con compensacion optica */
-  --text-primary: #f4f7fb;
-  --text-secondary: #c0cfce;
-  --text-muted: #a2b6b5;
-
-  /* Bordes, glassmorphism y brillo neon controlado */
-  --border-subtle: rgba(148, 163, 184, 0.15);
-  --border-strong: rgba(34, 211, 238, 0.36);
-  --grid-line: rgba(34, 211, 238, 0.07);
-  --grid-line-strong: rgba(34, 211, 238, 0.17);
-  --glass-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.65);
-  --neon-glow-tech: 0 0 0 1px rgba(34, 211, 238, 0.42), 0 0 32px -6px rgba(34, 211, 238, 0.45);
-  --neon-glow-ai: 0 0 0 1px rgba(167, 139, 250, 0.38), 0 0 32px -6px rgba(167, 139, 250, 0.4);
-
-  /* Acentos neon — cyan eléctrico, no azul corporativo */
-  --accent-tech: #22d3ee;
-  --accent-tech-soft: rgba(34, 211, 238, 0.13);
-  --accent-cyan: #00e5ff;
-  --accent-energy: #34d399;
-  --accent-energy-soft: rgba(52, 211, 153, 0.13);
-  --accent-ai: #a78bfa;
-  --accent-ai-soft: rgba(167, 139, 250, 0.13);
-  --accent-fire: #fb923c;
-  --accent-fire-soft: rgba(251, 146, 60, 0.12);
-
-  /* CTA primario */
-  --btn-primary-bg: #f4f7fb;
-  --btn-primary-fg: #060911;
-  --btn-primary-hover: #e2e8f0;
-
-  /* Foco accesible */
-  --focus-ring: #22d3ee;
 }
 
 /* Base documental y accesibilidad */
@@ -211,6 +97,29 @@ body {
 .brand-lockup-vermilion img { max-width: 180px; height: 54px; }
 .brand-band-item a:hover { color: #036b9b; }
 @keyframes brand-band-scroll { to { transform: translateX(-50%); } }
+.projects-editorial {
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(34, 211, 238, .09), transparent 42%),
+    radial-gradient(ellipse at 12% 100%, rgba(124, 58, 237, .06), transparent 40%),
+    var(--bg-canvas);
+}
+.projects-home {
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-canvas) 54%, var(--bg-surface) 100%);
+}
+.projects-index {
+  background:
+    linear-gradient(145deg, var(--bg-surface-elevated), var(--bg-surface-muted));
+  box-shadow: var(--glass-shadow);
+}
+.dark .projects-editorial {
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(34, 211, 238, .12), transparent 42%),
+    radial-gradient(ellipse at 12% 100%, rgba(167, 139, 250, .08), transparent 40%),
+    var(--bg-canvas);
+}
+.dark .projects-index {
+  background: linear-gradient(145deg, #17253a 0%, #101e34 58%, #1b263b 100%);
+}
 @media (prefers-reduced-motion: reduce) { .brand-band-track { animation: none; } .brand-band-window { overflow-x: auto; mask-image: none; } }
 .capability-color[data-capability="01"] { --capability-accent: #087b94; --capability-tint: #dff6f2; }
 .capability-color[data-capability="02"] { --capability-accent: #a14b25; --capability-tint: #ffeddb; }
@@ -396,7 +305,21 @@ header[data-scrolled="true"] {
   animation: clip-reveal 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+[data-motion-reveal]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  clip-path: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-motion-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+
   *,
   *::before,
   *::after {
