@@ -9,9 +9,9 @@ import { AboutPreview } from '@/components/home/AboutPreview';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Desarrollo web y automatización con IA en Ecuador',
+  title: 'Desarrollo web y automatización con IA',
   description:
-    'Diseño web, automatización de procesos y soluciones de inteligencia artificial para empresas en Ecuador. Cuéntanos qué quieres mejorar y definimos el alcance contigo.',
+    'Diseño web, automatización de procesos e inteligencia artificial para empresas en Ecuador. Cuéntanos qué quieres mejorar y definimos el alcance contigo.',
   path: '/',
 });
 

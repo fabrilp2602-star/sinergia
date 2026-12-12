@@ -11,7 +11,7 @@ export function Hero() {
     <section
       aria-label="Presentación de SinergIA Tech"
       data-contact-zone="hero"
-      className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[image:var(--hero-bg)] pt-24 pb-16 sm:pt-28 sm:pb-20"
+      className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[image:var(--hero-bg)] pt-24 pb-16 sm:pt-28 sm:pb-20 lg:min-h-[calc(100svh-7rem)] lg:py-24"
     >
       {/* Fondo estático para proteger LCP, estabilidad visual y métricas publicitarias. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -57,12 +57,12 @@ export function Hero() {
         </svg>
       </div>
 
-      <Container className="relative">
+      <Container size="wide" className="relative">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <HeroCopy />
           </div>
-          <div className="relative pb-8 lg:col-span-6 lg:pb-0">
+          <div className="relative pb-8 lg:col-span-5 lg:pb-0">
             <HeroShowcase />
 
             {/* Teaser entry-offer — debajo del showcase, alineado a la derecha */}

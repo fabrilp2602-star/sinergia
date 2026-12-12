@@ -69,7 +69,7 @@ function BrandTrack() {
   );
 
   return (
-    <div ref={trackRef} className="brand-band-track" style={{ animationPlayState: 'paused' }}>
+    <div ref={trackRef} className="brand-band-track [animation-play-state:paused]">
       <BrandGroup />
       <BrandGroup ariaHidden />
     </div>

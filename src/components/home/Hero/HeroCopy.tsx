@@ -20,8 +20,8 @@ export function HeroCopy() {
       <Reveal variant="fade-up" delayMs={0}>
         <p className="font-mono text-xs font-medium tracking-wide text-[var(--accent-tech)]">{hero.eyebrow}</p>
       </Reveal>
-      <Reveal variant="masked-line" delayMs={100}>
-        <h1 className="mt-4 font-[family-name:var(--font-display)] text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-tight text-[var(--text-primary)]">
+      <Reveal variant="fade-up" delayMs={100}>
+        <h1 className="mt-4 w-full pb-[0.12em] font-[family-name:var(--font-display)] text-[clamp(2rem,3.8vw,3.75rem)] font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)]">
           <span className="block">{hero.headlineLine1}</span>
           <span className="block bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 bg-clip-text text-transparent dark:from-cyan-300 dark:via-sky-400 dark:to-indigo-400">
             {hero.headlineLine2}

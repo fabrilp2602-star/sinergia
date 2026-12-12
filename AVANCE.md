@@ -450,3 +450,10 @@
 **Skills usadas/modificadas:** reglas-seguridad, registrar-avance.
 **Próximos pasos:** Obtener y validar un token de página apropiado, configurar el programador y comprobar la medición real antes de sustituir la tarea diaria existente.
 **Archivos modificados:** C:/dev/proyectos/sinergia-tech/AVANCE.md
+
+## [2026-12-12] - sinergia-tech - Codex
+**Qué se hizo:** Se consolidaron los cambios pendientes del sitio, incluido el ajuste visual del hero y la limpieza del material de trabajo local, para dejar una base versionada antes de iniciar el nuevo clon.
+**Resultado:** La base queda preparada para prueba, commit y push; no se encontraron secretos en los archivos nuevos revisados.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Ejecutar las pruebas, publicar el estado confirmado y clonar carrocerías en un directorio nuevo sin modificar los repositorios originales.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/AVANCE.md, C:/dev/proyectos/sinergia-tech/src/app/page.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/BrandBand.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/Hero/HeroCopy.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/Hero/HeroShowcase.tsx, C:/dev/proyectos/sinergia-tech/src/content/brand.ts, C:/dev/proyectos/sinergia-tech/scripts/social-publisher/, C:/dev/proyectos/sinergia-tech/.claude/launch.json
