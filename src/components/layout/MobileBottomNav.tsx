@@ -19,7 +19,7 @@ const LEFT_ITEMS = [
 
 const RIGHT_ITEMS = [
   { href: '/#oferta-inicial', label: 'Precios', icon: Tag, color: 'text-amber-700 dark:text-amber-300' },
-  { href: '/contacto#formulario-contacto', label: 'Contacto', icon: MessageSquare, color: 'text-emerald-700 dark:text-emerald-300' },
+  { href: '/contacto', label: 'Contacto', icon: MessageSquare, color: 'text-emerald-700 dark:text-emerald-300' },
 ];
 
 export function MobileBottomNav() {

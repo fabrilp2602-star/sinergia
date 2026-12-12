@@ -5,7 +5,7 @@ export const primaryNavigation: NavItem[] = [
   { label: 'Proyectos', href: '/proyectos' },
   { label: 'Precios', href: '/#oferta-inicial' },
   { label: 'Nosotros', href: '/nosotros' },
-  { label: 'Contacto', href: '/contacto#formulario-contacto' },
+  { label: 'Contacto', href: '/contacto' },
 ];
 
 export const footerNavigation = {
