@@ -11,6 +11,7 @@ import Image from 'next/image';
 import { ProjectVisualBlueprint } from '@/components/home/FeaturedProjects/ProjectVisualBlueprint';
 import { projectImages } from '../components/ProjectCard';
 import { isSafeExternalUrl } from '@/lib/utils';
+import { JarvisBrain } from '@/components/home/Hero/JarvisBrain';
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -52,9 +53,11 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
     notFound();
   }
 
+  const isElectro = project.slug === 'electroformacion';
+
   return (
-    <article className="pt-28 pb-20 sm:pt-34 sm:pb-24">
-      <Container size="narrow">
+    <article className={isElectro ? 'electro-detail pb-20 sm:pb-28' : 'pt-28 pb-20 sm:pt-34 sm:pb-24'}>
+      <Container size={isElectro ? 'wide' : 'narrow'}>
         <Link
           href="/proyectos"
           className="inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
@@ -63,7 +66,8 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           <span>Volver a proyectos</span>
         </Link>
 
-        <header data-contact-zone="hero" className="mt-8 border-b border-[var(--border-subtle)] pb-8">
+        <header data-contact-zone="hero" className={isElectro ? 'electro-hero mt-8 grid items-center gap-10 overflow-hidden rounded-[2rem] border border-white/10 px-6 py-10 shadow-2xl shadow-cyan-950/30 sm:px-10 lg:grid-cols-[1.08fr_.92fr] lg:px-14 lg:py-16' : 'mt-8 border-b border-[var(--border-subtle)] pb-8'}>
+          <div>
           <MetaLine
             accentFirst
             items={[project.relationshipLabel, project.category, project.statusLabel]}
@@ -83,9 +87,11 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               </LinkButton>
             </div>
           )}
+          </div>
+          {isElectro && <div className="hidden lg:block"><JarvisBrain /></div>}
         </header>
 
-        <div className="mt-8">
+        <div className={isElectro ? 'mt-10 rounded-[2rem] border border-white/10 bg-white/[.04] p-2 shadow-2xl shadow-black/30 sm:p-3' : 'mt-8'}>
           {projectImages[project.slug] ? (
             <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-2xl shadow-black/30">
               <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] px-4 py-2.5">
@@ -109,8 +115,8 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           )}
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
-          <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <section className={isElectro ? 'electro-panel rounded-3xl p-7 sm:p-9' : 'rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6'}>
             <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
               Contexto y reto
             </h2>
@@ -119,7 +125,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             </p>
           </section>
 
-          <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <section className={isElectro ? 'electro-panel rounded-3xl p-7 sm:p-9' : 'rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6'}>
             <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
               Enfoque arquitectónico
             </h2>
@@ -129,7 +135,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           </section>
         </div>
 
-        <section className="mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <section className={isElectro ? 'electro-panel mt-5 rounded-3xl p-7 sm:p-9' : 'mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6'}>
           <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
             Elementos destacados del enfoque
           </h2>
@@ -149,7 +155,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           </ul>
         </section>
 
-        <section className="mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-6">
+        <section className={isElectro ? 'electro-panel mt-5 rounded-3xl p-7 sm:p-9' : 'mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-6'}>
           <h2 className="font-mono text-xs font-medium text-[var(--text-primary)]">
             Tecnología y alcance
           </h2>

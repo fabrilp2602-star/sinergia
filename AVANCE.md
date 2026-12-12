@@ -457,3 +457,10 @@
 **Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
 **Próximos pasos:** Ejecutar las pruebas, publicar el estado confirmado y clonar carrocerías en un directorio nuevo sin modificar los repositorios originales.
 **Archivos modificados:** C:/dev/proyectos/sinergia-tech/AVANCE.md, C:/dev/proyectos/sinergia-tech/src/app/page.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/BrandBand.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/Hero/Hero.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/Hero/HeroCopy.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/Hero/HeroShowcase.tsx, C:/dev/proyectos/sinergia-tech/src/content/brand.ts, C:/dev/proyectos/sinergia-tech/scripts/social-publisher/, C:/dev/proyectos/sinergia-tech/.claude/launch.json
+
+## [2026-12-12] - sinergia-tech - Codex
+**Qué se hizo:** Se rediseñaron las tarjetas del portafolio para poner el contenido sobre la captura con degradado oscuro y se eliminó el CTA repetido de explorar proyecto. Electroformación recibió un detalle visual tipo app, con hero inmersivo, paneles elevados y el cerebro JARVIS interactivo que reacciona al cursor.
+**Resultado:** `npm run lint` y `npm run build` pasan correctamente; las cuatro rutas de proyectos se generan en producción.
+**Skills usadas/modificadas:** reglas-seguridad, modularidad-archivos, registrar-avance.
+**Próximos pasos:** Revisar el render final en navegador en desktop y móvil, especialmente la composición del cerebro en tamaños intermedios.
+**Archivos modificados:** C:/dev/proyectos/sinergia-tech/src/app/globals.css, C:/dev/proyectos/sinergia-tech/src/app/proyectos/[slug]/page.tsx, C:/dev/proyectos/sinergia-tech/src/app/proyectos/components/ProjectCard.tsx, C:/dev/proyectos/sinergia-tech/src/components/home/FeaturedProjects/FeaturedProjects.tsx, C:/dev/proyectos/sinergia-tech/AVANCE.md

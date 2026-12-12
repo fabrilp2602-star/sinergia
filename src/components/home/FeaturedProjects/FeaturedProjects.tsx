@@ -54,13 +54,14 @@ export function FeaturedProjects() {
                     <div className="relative aspect-[16/9] overflow-hidden bg-[var(--bg-surface-muted)]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={projectImages[project.slug]} alt={`Página de ${project.name}`} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" />
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/75 to-transparent" />
                     </div>
                   ) : <ProjectVisualBlueprint
                     variant={project.previewVariant}
                     title={project.name}
                   />}
 
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <div className="flex flex-1 flex-col px-5 pb-5 pt-1 sm:px-6 sm:pb-6 sm:pt-1">
                   <MetaLine
                     accentFirst
                     items={[project.relationshipLabel, project.statusLabel]}
@@ -74,9 +75,6 @@ export function FeaturedProjects() {
                     {project.summary}
                   </p>
 
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-tech)]">
-                    Explorar proyecto <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </span>
                 </div>
                 </article>
               </Link>
