@@ -73,8 +73,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f7f9' },
-    { media: '(prefers-color-scheme: dark)', color: '#060911' },
+    { media: '(prefers-color-scheme: light)', color: '#f8fbff' },
+    { media: '(prefers-color-scheme: dark)', color: '#020a1c' },
   ],
 };
 
@@ -108,6 +108,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${plusJakartaSans.variable} ${dmSans.variable} ${jetBrainsMono.variable}`}
     >
       <head>
+        <meta
+          property="og:image"
+          content={`${siteConfig.baseUrl}${siteConfig.ogImage}`}
+        />
+        <meta
+          property="og:image:secure_url"
+          content={`${siteConfig.baseUrl}${siteConfig.ogImage}`}
+        />
+        <meta
+          name="twitter:image"
+          content={`${siteConfig.baseUrl}${siteConfig.ogImage}`}
+        />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context" />
         {/* Script de inicialización de tema: debe correr antes del primer paint
             para evitar FOUC. Se usa <script> nativo en lugar de next/script
             porque Next 15 no permite <Script> dentro de <head> en el layout. */}

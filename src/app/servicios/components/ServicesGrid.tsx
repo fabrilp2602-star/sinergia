@@ -65,7 +65,7 @@ export function ServicesGrid() {
         </Container>
       </nav>
 
-      <Container className="mt-16 space-y-24 sm:space-y-32">
+      <Container className="mt-14 max-w-6xl space-y-20 sm:space-y-24">
         {serviceCapabilities.map((service, i) => {
           const extra = SERVICE_EXTRAS[service.id] ?? { price: 'Cotización en 24 horas', visual: 'dashboard' as const };
           const reversed = i % 2 === 1;
@@ -83,13 +83,13 @@ export function ServicesGrid() {
                   <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">{service.summary}</p>
 
                   <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl border border-red-400/20 bg-red-400/5 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-red-300">Antes</p>
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-4">
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">Antes</p>
                       <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">{service.problem}</p>
                     </div>
-                    <div className="rounded-xl border border-emerald-400/25 bg-emerald-400/5 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Con nosotros</p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">{service.deliverable}</p>
+                    <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--accent-soft)] p-4">
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[var(--accent)]">Con SinergIA</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-primary)]">{service.deliverable}</p>
                     </div>
                   </div>
 
@@ -112,7 +112,7 @@ export function ServicesGrid() {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-placement={`servicio-${service.id}`}
-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent-tech)] px-6 text-base font-semibold text-[#04121a] transition-transform hover:-translate-y-0.5"
+                      className="tactile-press inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--btn-whatsapp-bg)] px-6 text-sm font-semibold text-[var(--btn-whatsapp-fg)] hover:bg-[var(--btn-whatsapp-hover)]"
                     >
                       <MessageCircle className="h-5 w-5" aria-hidden="true" />
                       Cotizar este servicio

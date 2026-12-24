@@ -66,7 +66,7 @@ export function HeroShowcase() {
             className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-xl bg-black/55 px-3.5 py-2.5 text-white backdrop-blur-md"
           >
             <span className="min-w-0">
-              <span className="block font-mono text-[10px] uppercase tracking-wider text-cyan-300">Proyecto real</span>
+              <span className="block font-mono text-xs uppercase tracking-wider text-cyan-300">Proyecto real</span>
               <span className="block truncate text-sm font-semibold">
                 {slide.name} · <span className="font-normal text-white/80">{slide.kind}</span>
               </span>
@@ -76,7 +76,7 @@ export function HeroShowcase() {
         </div>
 
         {/* Indicadores de slide */}
-        <div className="flex items-center justify-center gap-2 py-3" role="tablist" aria-label="Proyectos destacados">
+        <div className="flex items-center justify-center gap-1 py-2" role="tablist" aria-label="Proyectos destacados">
           {SLIDES.map((item, i) => (
             <button
               key={item.slug}
@@ -85,7 +85,7 @@ export function HeroShowcase() {
               aria-selected={i === index}
               aria-label={`Ver ${item.name}`}
               onClick={() => setIndex(i)}
-              className="group flex h-8 min-w-8 items-center justify-center"
+              className="group flex h-11 min-w-11 items-center justify-center cursor-pointer"
             >
               <span
                 className={cn(

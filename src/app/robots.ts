@@ -1,60 +1,52 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/site-config';
 
-/**
- * robots.ts — generado en /robots.txt por Next.js App Router.
- * Permite el rastreo de todos los motores de búsqueda relevantes,
- * incluidos los crawlers de modelos de lenguaje (GPTBot, ClaudeBot, etc.).
- */
+const PRIVATE_PATHS = ['/admin', '/api/', '/pagos', '/login'];
+
+const AI_AND_SEARCH_AGENTS = [
+  'Googlebot',
+  'Google-Extended',
+  'Bingbot',
+  'bingbot',
+  'BraveBot',
+  'Applebot',
+  'Applebot-Extended',
+  'OAI-SearchBot',
+  'GPTBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Perplexity-User',
+  'DeepSeekBot',
+  'deepseek-ai',
+  'xAI-Bot',
+  'GrokBot',
+  'MoonshotBot',
+  'KimiBot',
+  'Meta-ExternalAgent',
+  'cohere-ai',
+];
+
 export default function robots(): MetadataRoute.Robots {
   const base = siteConfig.baseUrl;
 
   return {
     rules: [
-      // Regla general: todos los bots pueden indexar excepto /admin y /api
       {
         userAgent: '*',
-        allow: '/',
-        disallow: ['/admin', '/api/', '/pagos'],
+        allow: ['/', '/llms.txt', '/llms-full.txt'],
+        disallow: PRIVATE_PATHS,
       },
-      // Google — incluido Google Extended (Bard / Gemini data)
+      ...AI_AND_SEARCH_AGENTS.map((agent) => ({
+        userAgent: agent,
+        allow: ['/', '/llms.txt', '/llms-full.txt'],
+        disallow: PRIVATE_PATHS,
+      })),
       {
-        userAgent: 'Googlebot',
-        allow: '/',
-      },
-      // OpenAI / ChatGPT
-      {
-        userAgent: 'GPTBot',
-        allow: '/',
-      },
-      // Anthropic / Claude
-      {
-        userAgent: 'ClaudeBot',
-        allow: '/',
-      },
-      {
-        userAgent: 'anthropic-ai',
-        allow: '/',
-      },
-      // Perplexity
-      {
-        userAgent: 'PerplexityBot',
-        allow: '/',
-      },
-      // Meta AI
-      {
-        userAgent: 'Meta-ExternalAgent',
-        allow: '/',
-      },
-      // Bing / Microsoft Copilot
-      {
-        userAgent: 'bingbot',
-        allow: '/',
-      },
-      // Cohere
-      {
-        userAgent: 'cohere-ai',
-        allow: '/',
+        userAgent: ['HTTrack', 'Scrapy', 'Bytespider', 'CCBot'],
+        disallow: '/',
       },
     ],
     sitemap: `${base}/sitemap.xml`,

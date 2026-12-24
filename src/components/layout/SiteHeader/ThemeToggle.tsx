@@ -22,7 +22,7 @@ export function ThemeToggle({ className, showLabel = false }: ThemeToggleProps) 
       aria-pressed={isDark}
       title={label}
       className={cn(
-        'tactile-press inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-3 text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-muted)] cursor-pointer',
+        'tactile-press inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-3 text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-muted)] cursor-pointer',
         className
       )}
     >

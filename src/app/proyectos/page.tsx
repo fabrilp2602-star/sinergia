@@ -1,13 +1,13 @@
 import { getPublicProjects } from '@/content/projects';
 import { ProjectsHero } from './components/ProjectsHero';
 import { ProjectCatalog } from './components/ProjectCatalog';
-import { HomeContactCta } from '@/components/home/HomeContactCta';
+import { FinalCtaFlagship } from '@/components/home/flagship/FinalCtaFlagship';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Proyectos web y software en Ecuador',
+  title: 'Portafolio de Sitios Web y Sistemas IA',
   description:
-    'Sitios, plataformas de reservas y sistemas en producción para turismo, energía, formación y selección de talento. Mira el reto, la solución y la tecnología.',
+    'Explora sitios web, plataformas de reservas y sistemas empresariales en producción creados por SinergIA Tech para clientes en Ecuador y España.',
   path: '/proyectos',
 });
 
@@ -18,7 +18,7 @@ export default function ProyectosPage() {
     <>
       <ProjectsHero />
       <ProjectCatalog projects={projects} />
-      <HomeContactCta />
+      <FinalCtaFlagship />
     </>
   );
 }

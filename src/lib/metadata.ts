@@ -17,6 +17,8 @@ export function createPageMetadata({
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   const canonicalUrl =
     normalizedPath === '/' ? siteConfig.baseUrl : `${siteConfig.baseUrl}${normalizedPath}`;
+  const ogAbsoluteUrl = `${siteConfig.baseUrl}${siteConfig.ogImage}`;
+  const fullTitle = `${siteConfig.brandName} | ${title}`;
 
   return {
     title,
@@ -25,7 +27,7 @@ export function createPageMetadata({
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${title} | ${siteConfig.brandName}`,
+      title: fullTitle,
       description,
       url: canonicalUrl,
       siteName: siteConfig.brandName,
@@ -33,15 +35,31 @@ export function createPageMetadata({
       type: 'website',
       images: [
         {
-          url: siteConfig.ogImage,
+          url: ogAbsoluteUrl,
           width: 1200,
           height: 630,
           alt: `${siteConfig.brandName} — ${title}`,
         },
       ],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: fullTitle,
+      description,
+      images: [ogAbsoluteUrl],
+    },
     robots: noIndex
       ? { index: false, follow: false }
-      : { index: true, follow: true },
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+            'max-video-preview': -1,
+          },
+        },
   };
 }

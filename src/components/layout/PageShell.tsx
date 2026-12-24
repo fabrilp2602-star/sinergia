@@ -29,7 +29,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       </a>
       <ScrollProgress />
       <SiteHeader />
-      <main id="contenido-principal" className="flex-1">
+      <main id="contenido-principal" className="flex-1 overflow-x-clip">
         {children}
       </main>
       <div className="pb-0">

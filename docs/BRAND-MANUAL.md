@@ -1,6 +1,6 @@
 # Manual de marca — SinergIA Tech
 
-Versión 1.0 · 7 de diciembre de 2026
+Versión 1.1 · 18 de diciembre de 2026
 
 ## Esencia
 
@@ -36,14 +36,18 @@ La marca debe sentirse clara, técnica, humana y confiable. No debe parecer una 
 
 ### Colores principales
 
+La paleta se define a partir del símbolo oficial de SinergIA Tech: azul profundo para confianza y estructura, azul eléctrico para tecnología, y cyan/aqua para conexión, movimiento e inteligencia aplicada. Esta dirección reemplaza los acentos coral, violeta, lima, amarillo y naranja de exploraciones anteriores.
+
 | Token | Claro | Oscuro | Uso |
 | --- | --- | --- | --- |
-| `--accent-tech` | `#0284C7` | `#38BDF8` | Tecnología, enlaces, foco y CTA secundario |
-| `--accent-cyan` | `#0891B2` | `#22D3EE` | Detalles de conexión y estados activos |
-| `--accent-energy` | `#059669` | `#34D399` | Confirmación, progreso y operaciones |
-| `--accent-ai` | `#4F46E5` | `#818CF8` | IA, automatización y capacidades inteligentes |
-| `--bg-canvas` | `#E9F0EF` | `#101B29` | Fondo principal |
-| `--text-primary` | `#0F172A` | `#F4F7FB` | Texto principal |
+| `--accent-tech` | `#02317D` | `#19C1D2` | Tecnología, enlaces, foco y CTA secundario |
+| `--accent-cyan` | `#19C1D2` | `#75E8E4` | Detalles de conexión y estados activos |
+| `--accent-energy` | `#0A65C7` | `#5AA9FF` | Confirmación, progreso y operaciones |
+| `--accent-ai` | `#0B7F9D` | `#19C1D2` | IA, automatización y capacidades inteligentes |
+| `--bg-canvas` | `#F3F8FA` | `#011A46` | Fondo principal |
+| `--text-primary` | `#011A46` | `#F2FBFD` | Texto principal |
+
+Colores de referencia del símbolo: `#011A46` navy, `#02317D` azul profundo, `#0A65C7` azul eléctrico, `#19C1D2` cyan y `#75E8E4` aqua. El blanco de soporte es `#F2FBFD`.
 
 Los tokens viven en `src/app/globals.css`. Los componentes deben preferir tokens CSS sobre colores aislados.
 
@@ -57,9 +61,11 @@ Los tokens viven en `src/app/globals.css`. Los componentes deben preferir tokens
 
 - Las capturas de proyectos deben mostrar desktop y móvil cuando existan.
 - El recorte debe preservar la interfaz completa y no forzar proporciones.
-- El hero institucional usa el dashboard de SinergIA Tech, no una captura de NVIDIA ni de otro proveedor.
+- El hero institucional usa visuales abstractos de sistemas, automatización e IA propios de la identidad; no usa capturas de un cliente como si fueran la identidad institucional.
+- Las imágenes abstractas de portada deben respetar exclusivamente la paleta de marca: navy, azul eléctrico, cyan, aqua y blanco. No usar coral, violeta, lima, amarillo, naranja o rojo como acentos de marca.
+- Las capturas reales de proyectos se reservan para sus páginas de detalle y deben estar rotuladas como proyectos independientes o relacionados.
 - Las animaciones deben ser sutiles: hover, brillo controlado, desplazamiento corto y respeto de `prefers-reduced-motion`.
-- Todo asset nuevo debe tener nombre semántico, alt text y una ruta estable bajo `public/images/`.
+- Todo asset nuevo debe tener nombre semántico, alt text y una ruta estable bajo `public/images/brand/` o la carpeta del proyecto correspondiente.
 
 ## Accesibilidad y producto
 

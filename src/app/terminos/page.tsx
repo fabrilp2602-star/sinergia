@@ -4,9 +4,9 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Términos de Uso',
+  title: 'Términos y Condiciones de Uso del Sitio',
   description:
-    'Términos de uso del sitio y de los servicios de SinergIA Tech.',
+    'Términos y condiciones generales de uso del sitio web y contratación de servicios tecnológicos, desarrollo web y automatización de SinergIA Tech.',
   path: '/terminos',
 });
 

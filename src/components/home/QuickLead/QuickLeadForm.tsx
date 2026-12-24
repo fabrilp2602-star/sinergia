@@ -82,7 +82,7 @@ export function QuickLeadForm({ source = 'inicio', defaultNeed = 'presencia-inic
     'mt-1.5 block w-full rounded-xl border bg-[var(--bg-canvas)]/70 px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-[border-color,box-shadow] focus:border-[var(--accent-tech)] focus:outline-none focus:ring-4 focus:ring-[var(--accent-tech)]/15';
 
   return (
-    <div className="relative rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-6 shadow-2xl shadow-black/20 backdrop-blur sm:p-8">
+    <div className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6 sm:p-7">
       <AnimatePresence mode="wait" initial={false}>
         {status === 'done' ? (
           <motion.div
@@ -239,7 +239,7 @@ export function QuickLeadForm({ source = 'inicio', defaultNeed = 'presencia-inic
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="group mt-6 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent-tech)] to-[var(--accent-ai)] px-6 py-3.5 text-base font-semibold text-[#04121a] shadow-lg shadow-[var(--accent-tech)]/25 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-70"
+              className="group tactile-press mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--btn-primary-bg)] px-6 py-3 text-base font-semibold text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] disabled:opacity-70 cursor-pointer"
             >
               {status === 'sending' ? (
                 <>

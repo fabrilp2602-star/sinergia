@@ -1,34 +1,56 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import {
-  Briefcase,
-  Tag,
-  FolderKanban,
-  MessageSquare,
-} from 'lucide-react';
+import { Briefcase, MessageSquare, Tag } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/lib/site-config';
 
-const LEFT_ITEMS = [
-  { href: '/servicios', label: 'Servicios', icon: Briefcase, color: 'text-cyan-600 dark:text-cyan-300' },
-  { href: '/proyectos', label: 'Proyectos', icon: FolderKanban, color: 'text-violet-600 dark:text-violet-300' },
-];
-
 const RIGHT_ITEMS = [
-  { href: '/#oferta-inicial', label: 'Precios', icon: Tag, color: 'text-amber-700 dark:text-amber-300' },
-  { href: '/contacto#formulario-contacto', label: 'Contacto', icon: MessageSquare, color: 'text-emerald-700 dark:text-emerald-300' },
+  { href: '/#precios', label: 'Precios', icon: Tag, color: 'text-[var(--accent-tech)]' },
+  {
+    href: '/contacto#formulario-contacto',
+    label: 'Contacto',
+    icon: MessageSquare,
+    color: 'text-[var(--accent-ai)]',
+  },
 ];
 
 export function MobileBottomNav() {
   const pathname = usePathname() ?? '/';
+  const [chatOpen, setChatOpen] = useState(false);
 
-  const renderTab = (item: { href: string; label: string; icon: typeof Briefcase; color: string }) => {
+  useEffect(() => {
+    const onState = (e: Event) => {
+      const detail = (e as CustomEvent<{ open?: boolean }>).detail;
+      if (typeof detail?.open === 'boolean') {
+        setChatOpen(detail.open);
+      }
+    };
+    window.addEventListener('sinergia:chat-state', onState);
+    return () => window.removeEventListener('sinergia:chat-state', onState);
+  }, []);
+
+  const toggleAiChat = () => {
+    window.dispatchEvent(new CustomEvent('sinergia:toggle-chat'));
+  };
+
+  const renderTab = (item: {
+    href: string;
+    label: string;
+    icon: typeof Briefcase;
+    color: string;
+  }) => {
     const Icon = item.icon;
     const itemPath = item.href.split('#')[0];
-    const active = pathname === itemPath || (itemPath !== '/' && pathname.startsWith(`${itemPath}/`));
+    const isHashLink = item.href.includes('#');
+    const active =
+      !isHashLink &&
+      (pathname === itemPath || (itemPath !== '/' && pathname.startsWith(`${itemPath}/`)));
+
     return (
       <Link
         key={item.href}
@@ -41,8 +63,12 @@ export function MobileBottomNav() {
             : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
         )}
       >
-        <Icon className={cn('h-[20px] w-[20px] shrink-0', item.color)} strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
-        <span className="text-[10px] font-medium tracking-tight leading-none whitespace-nowrap">
+        <Icon
+          className={cn('h-[20px] w-[20px] shrink-0', item.color)}
+          strokeWidth={active ? 2.2 : 1.8}
+          aria-hidden="true"
+        />
+        <span className="text-[10px] leading-none font-medium tracking-tight whitespace-nowrap">
           {item.label}
         </span>
         {active && (
@@ -56,28 +82,63 @@ export function MobileBottomNav() {
     );
   };
 
+  const serviciosActive = pathname === '/servicios' || pathname.startsWith('/servicios/');
+
   return (
     <nav
       aria-label="Barra de navegación móvil"
       className="fixed inset-x-0 bottom-0 z-40 md:hidden"
     >
-      <div className="relative mx-auto max-w-lg rounded-t-[26px] border-t border-[var(--border-strong)] bg-[var(--bg-nav-scrolled)] px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-10px_36px_rgba(0,0,0,0.22)] backdrop-blur-xl dark:shadow-[0_-12px_40px_rgba(0,0,0,0.72)]">
+      <div className="relative mx-auto max-w-lg rounded-t-[26px] border-t border-[var(--border-strong)] bg-[var(--bg-nav-scrolled)] px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-10px_36px_rgba(0,0,0,0.22)] backdrop-blur-xl dark:shadow-[0_-12px_40px_rgba(0,0,0,0.78)]">
         <div className="flex items-end justify-between gap-1">
-          {/* Tabs izquierda */}
-          <div className="grid grid-cols-2 flex-1">
-            {LEFT_ITEMS.map(renderTab)}
+          {/* Izquierda: Servicios + Botón IA con miniatura real del Bot */}
+          <div className="grid flex-1 grid-cols-2">
+            {renderTab({
+              href: '/servicios',
+              label: 'Servicios',
+              icon: Briefcase,
+              color: 'text-[var(--accent-cyan)]',
+            })}
+
+            <button
+              type="button"
+              onClick={toggleAiChat}
+              aria-label="Abrir Asistente de Inteligencia Artificial"
+              aria-pressed={chatOpen}
+              className={cn(
+                'tactile-press relative flex min-h-[52px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 transition-colors',
+                chatOpen || (!serviciosActive && chatOpen)
+                  ? 'text-[var(--accent-tech)]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              )}
+            >
+              <span className="relative flex h-6 w-6 items-center justify-center overflow-hidden rounded-full border border-[#19c1d2]/60 bg-white shadow-2xs">
+                <Image
+                  src="/images/brand/sinergia-bot-mini.png"
+                  alt=""
+                  width={24}
+                  height={24}
+                  className="h-full w-full object-contain"
+                />
+              </span>
+              <span className="text-[10px] leading-none font-semibold tracking-tight whitespace-nowrap text-[var(--accent-tech)]">
+                Bot IA
+              </span>
+              {chatOpen && (
+                <span className="absolute bottom-0.5 h-[3px] w-5 rounded-full bg-[var(--accent-tech)]" />
+              )}
+            </button>
           </div>
 
           {/* Botón central WhatsApp */}
-          <div className="flex flex-col items-center pb-1 -mt-5 px-1">
+          <div className="-mt-5 flex flex-col items-center px-1 pb-1">
             <Link
               href={siteConfig.contactChannels.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Contactar por WhatsApp"
-              className="tactile-press flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg shadow-[#25D366]/40 transition-transform active:scale-95 hover:scale-105"
+              className="tactile-press flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg shadow-[#25D366]/40 transition-transform hover:scale-105 active:scale-95"
             >
-              {/* SVG de WhatsApp */}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -91,10 +152,8 @@ export function MobileBottomNav() {
             <span className="mt-1 text-[9px] font-semibold text-[#25D366]">WhatsApp</span>
           </div>
 
-          {/* Tabs derecha */}
-          <div className="grid grid-cols-2 flex-1">
-            {RIGHT_ITEMS.map(renderTab)}
-          </div>
+          {/* Derecha: Precios + Contacto */}
+          <div className="grid flex-1 grid-cols-2">{RIGHT_ITEMS.map(renderTab)}</div>
         </div>
       </div>
     </nav>

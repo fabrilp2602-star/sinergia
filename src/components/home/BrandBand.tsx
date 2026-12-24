@@ -54,10 +54,10 @@ function BrandTrack() {
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={ariaHidden ? -1 : undefined}
-            aria-label={`Visitar ${brand.style === 'electro' ? 'Electro Formación' : brand.name} (abre en una nueva pestaña)`}
+            aria-label={brand.style === 'vermilion' ? 'Vermilion Routes (abre en una nueva pestaña)' : undefined}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={brand.image} alt="" loading="lazy" />
+            <img src={brand.image} alt="" width={96} height={32} loading="lazy" />
             {brand.style === 'nexo' ? <span><strong>NEXO</strong> <b>TALENTO</b><small>Contactamos talento con oportunidades</small></span> :
               brand.style === 'modulares' ? <span>MODULARES GM<small>Diseño · Construcción · Mobiliario</small></span> :
               brand.style === 'electro' ? <span>ELECTRO <b>FORMACIÓN</b></span> :
@@ -69,7 +69,7 @@ function BrandTrack() {
   );
 
   return (
-    <div ref={trackRef} className="brand-band-track" style={{ animationPlayState: 'paused' }}>
+    <div ref={trackRef} className="brand-band-track [animation-play-state:paused]">
       <BrandGroup />
       <BrandGroup ariaHidden />
     </div>

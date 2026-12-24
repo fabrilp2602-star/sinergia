@@ -3,7 +3,7 @@ import type { NavItem } from '@/types/content';
 export const primaryNavigation: NavItem[] = [
   { label: 'Servicios', href: '/servicios' },
   { label: 'Proyectos', href: '/proyectos' },
-  { label: 'Precios', href: '/#oferta-inicial' },
+  { label: 'Precios', href: '/#precios' },
   { label: 'Nosotros', href: '/nosotros' },
   { label: 'Contacto', href: '/contacto#formulario-contacto' },
 ];

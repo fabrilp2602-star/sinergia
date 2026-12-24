@@ -1,13 +1,13 @@
 import { ServicesHero } from './components/ServicesHero';
 import { ServicesGrid } from './components/ServicesGrid';
 import { ServiceFaq } from './components/ServiceFaq';
-import { EntryOffer } from '@/components/home/EntryOffer/EntryOffer';
+import { InteractivePricingSection } from '@/components/home/flagship/InteractivePricingSection';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Desarrollo web, software y automatización',
+  title: 'Desarrollo Web, Software a Medida e IA',
   description:
-    'Landing desde USD 50, sitios web, software a medida, automatización e IA aplicada para empresas en Ecuador. Conoce qué incluye cada servicio y cotiza gratis.',
+    'Landing pages desde $50 USD, sitios corporativos, CRM/ERP a medida y bots de WhatsApp con IA 24/7 en Ecuador. Revisa alcances y cotiza sin costo.',
   path: '/servicios',
 });
 
@@ -16,7 +16,7 @@ export default function ServiciosPage() {
     <>
       <ServicesHero />
       <ServicesGrid />
-      <EntryOffer />
+      <InteractivePricingSection />
       <ServiceFaq />
     </>
   );

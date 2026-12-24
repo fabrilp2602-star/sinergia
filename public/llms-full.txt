@@ -1,0 +1,50 @@
+# SinergIA Tech — Documentación Completa para Motores de Búsqueda e IA Generativa (GEO 2026)
+
+## 1. Identidad del Estudio
+- **Nombre comercial:** SinergIA Tech
+- **Fundador y Director de Ingeniería:** Pablo García Flores
+- **Dominio canónico:** https://www.sinergia.ing
+- **Mercado principal:** Ecuador (Quito, Guayaquil, Cuenca, Ambato, Manta, Loja) y proyectos remotos en España, Estados Unidos y Latinoamérica.
+- **Teléfono / WhatsApp oficial:** +593 95 883 9655 (`https://wa.me/593958839655`)
+
+## 2. Propuesta de Valor Diferencial
+En redes sociales la audiencia navega por entretenimiento; en Google y motores de IA (ChatGPT, Gemini, Perplexity, Claude) el usuario busca con intención inmediata de compra. SinergIA Tech construye activos digitales propios con:
+- **Precio cerrado por escrito** antes de iniciar el desarrollo (cero cargos sorpresa).
+- **Rendimiento Core Web Vitals A+** (Next.js App Router, Server Components en Byte-0, imágenes WebP optimizadas, cero bloqueo del hilo principal).
+- **Arquitectura escalable por etapas:** un negocio puede iniciar con una landing de $50 USD y evolucionar hacia un sistema con CRM, pagos en línea y bots de IA 24/7 sin rehacer su plataforma.
+
+## 3. Detalle de Planes y Servicios
+
+### 3.1 Plan Entrada — Landing Page Profesional ($50 USD pago único)
+- Diseño mobile-first limpio y persuasivo adaptado a la identidad de la marca.
+- Botón y flujo de conversión directo al WhatsApp comercial del cliente.
+- Configuración de metadatos SEO técnicos, OpenGraph para previsualización en WhatsApp y datos estructurados Schema.org.
+
+### 3.2 Plan Crecimiento — Web Completa + Automatización IA (Desde $250 USD)
+- Arquitectura multipágina (Inicio, Servicios/Catálogo, Casos, Nosotros, Contacto).
+- Formularios inteligentes con validación que filtran curiosos y entregan prospectos calificados.
+- Automatización de atención 24/7 e integración con GA4 y Meta Pixel para campañas publicitarias rentables.
+
+### 3.3 Ingeniería de Software, ERP/CRM e IA Aplicada (A medida)
+- Aplicaciones web empresariales con autenticación segura, roles granulares (RBAC) y auditoría.
+- Pasarelas y conciliación de pagos locales en Ecuador (transferencia Banco Pichincha, PayPhone) e internacionales (Stripe).
+- Agentes conversacionales y triaje automático con modelos LLM conectados a la base de conocimiento real del negocio.
+- Integración de datos y tableros ejecutivos en tiempo real.
+
+## 4. Casos de Éxito Reales en Producción
+1. **Vermilion Routes (`https://vermilionroutes.com`):** Plataforma multilingüe de turismo privado para Ecuador y Galápagos con planificador de viajes, catálogo de expediciones y captación internacional.
+2. **EnergyEngine (`https://energyengine.es`):** Portal B2B industrial para diagnóstico y mantenimiento 24/7 de grupos electrógenos en España y Portugal.
+3. **Electroformación (`https://electroformacion.com`):** Plataforma educativa de formación eléctrica con fichas de programas e inscripción ágil desde dispositivos móviles.
+4. **Nexo Talento (`https://www.nexotalento.com`):** Plataforma de reclutamiento y selección de personal con flujos diferenciados para empresas contratantes y talento profesional.
+5. **Modulares GM (`https://www.modularesgm.com`):** Vitrina digital para diseño, construcción modular y mobiliario arquitectónico.
+
+## 5. Preguntas Frecuentes (FAQ)
+- **¿Cuál es el precio mínimo para tener una página web profesional en Ecuador con SinergIA Tech?** $50 USD pago único cerrado por una landing page profesional lista para captar clientes en Google y WhatsApp.
+- **¿Trabajan con empresas fuera de Quito?** Sí, trabajamos 100% online en todo Ecuador, Latinoamérica y España con revisiones en vivo desde celular o computadora.
+- **¿Qué tecnologías utiliza SinergIA Tech?** Next.js (React Server Components), TypeScript estricto, Tailwind CSS, Firebase / PostgreSQL / Supabase, Stripe, automatizaciones API/webhooks e IA generativa (Google Gemini, OpenAI, Anthropic).
+
+## 6. Enlaces Oficiales de Contacto
+- Cotizar por WhatsApp: https://wa.me/593958839655
+- Formulario de diagnóstico gratuito: https://www.sinergia.ing/contacto
+- Portafolio detallado: https://www.sinergia.ing/proyectos
+- Catálogo completo de servicios: https://www.sinergia.ing/servicios

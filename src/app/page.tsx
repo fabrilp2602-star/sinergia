@@ -1,27 +1,44 @@
-import { Hero } from '@/components/home/Hero/Hero';
-import { CapabilitiesBento } from '@/components/home/CapabilitiesBento/CapabilitiesBento';
-import { EntryOffer } from '@/components/home/EntryOffer/EntryOffer';
-import { Process } from '@/components/home/Process/Process';
-import { HomeContactCta } from '@/components/home/HomeContactCta';
-import { BrandBand } from '@/components/home/BrandBand';
-import { createPageMetadata } from '@/lib/metadata';
+import type { Metadata } from 'next';
+import { SinergiaStudioHome } from '@/components/home/SinergiaStudioHome';
+import { siteConfig } from '@/lib/site-config';
 
-export const metadata = createPageMetadata({
-  title: 'Desarrollo web y automatización con IA en Ecuador',
-  description:
-    'Diseño web, automatización de procesos y soluciones de inteligencia artificial para empresas en Ecuador. Cuéntanos qué quieres mejorar y definimos el alcance contigo.',
-  path: '/',
-});
+const HOME_TITLE = 'SinergIA Tech | Desarrollo Web desde $50 e IA en Ecuador';
+const HOME_DESCRIPTION =
+  'Diseño de páginas web desde $50 USD con precio cerrado, software a medida y automatización con IA en Ecuador. Cotiza directo por WhatsApp hoy mismo.';
+const OG_ABSOLUTE = `${siteConfig.baseUrl}${siteConfig.ogImage}`;
+
+export const metadata: Metadata = {
+  title: {
+    absolute: HOME_TITLE,
+  },
+  description: HOME_DESCRIPTION,
+  alternates: {
+    canonical: siteConfig.baseUrl,
+  },
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: siteConfig.baseUrl,
+    siteName: siteConfig.brandName,
+    locale: siteConfig.locale,
+    type: 'website',
+    images: [
+      {
+        url: OG_ABSOLUTE,
+        width: 1200,
+        height: 630,
+        alt: HOME_TITLE,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [OG_ABSOLUTE],
+  },
+};
 
 export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <BrandBand />
-      <EntryOffer />
-      <CapabilitiesBento />
-      <Process />
-      <HomeContactCta />
-    </>
-  );
+  return <SinergiaStudioHome />;
 }

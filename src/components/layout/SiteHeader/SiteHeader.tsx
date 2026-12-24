@@ -63,8 +63,6 @@ export function SiteHeader() {
     };
   }, [pathname]);
 
-  const darkHero = pathname === '/nosotros' && darkTheme;
-
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
@@ -80,10 +78,8 @@ export function SiteHeader() {
         data-scrolled={scrolled ? 'true' : 'false'}
         className={cn(
           'fixed inset-x-0 top-0 z-[60] border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,padding,box-shadow] duration-200 ease-out',
-          darkHero
-            ? 'border-white/10 bg-[#09131f]/90 text-white shadow-[0_12px_34px_rgba(0,0,0,0.16)]'
-            : 'border-[var(--border-nav)] bg-[var(--bg-nav)]',
-          scrolled ? 'py-2.5 shadow-[var(--shadow-nav)]' : 'py-3.5'
+          'border-[var(--border-nav)] bg-[var(--bg-nav)] text-[var(--text-primary)]',
+          scrolled ? 'py-2.5 shadow-[var(--shadow-nav-scrolled)]' : 'py-3.5'
         )}
       >
         <Container className="flex min-h-10 min-w-0 items-center justify-between gap-3 sm:gap-6">
@@ -93,7 +89,7 @@ export function SiteHeader() {
             aria-label="SinergIA Tech — Ir al inicio"
             className="shrink-0 rounded-md py-1 focus-visible:outline-offset-4"
           >
-            <Logo tone={darkHero ? 'dark-surface' : 'auto'} />
+            <Logo tone={darkTheme ? 'dark-surface' : 'auto'} />
           </Link>
 
           {/* Zona 2: Enlaces principales concisos */}
@@ -103,8 +99,10 @@ export function SiteHeader() {
           >
             {primaryNavigation.map((item) => {
               const itemPath = item.href.split('#')[0] || '/';
+              const isHashLink = item.href.includes('#');
               const active =
-                pathname === itemPath || (itemPath !== '/' && pathname.startsWith(`${itemPath}/`));
+                !isHashLink &&
+                (pathname === itemPath || (itemPath !== '/' && pathname.startsWith(`${itemPath}/`)));
               return (
                 <Link
                   key={item.href}
@@ -112,13 +110,9 @@ export function SiteHeader() {
                   aria-current={active ? 'page' : undefined}
                   className={cn(
                     'relative shrink-0 whitespace-nowrap rounded-md px-1 py-1.5 text-sm font-medium transition-colors duration-150',
-                    darkHero
-                      ? active
-                        ? 'text-white'
-                        : 'text-white/70 hover:text-white'
-                      : active
-                        ? 'text-[var(--text-primary)]'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    active
+                      ? 'text-[var(--text-primary)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   )}
                 >
                   {item.label}
@@ -135,19 +129,23 @@ export function SiteHeader() {
 
           {/* Zona 3: Selector de tema siempre activo + CTA principal */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <ThemeToggle
-              className={darkHero ? 'border-white/15 bg-white/10 text-white hover:border-white/25 hover:bg-white/15' : undefined}
-            />
+            <ThemeToggle />
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-panel"
               aria-label="Abrir menú de navegación"
-              className="tactile-press inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 text-[var(--text-primary)] md:hidden cursor-pointer"
+              className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 text-[var(--text-primary)] md:hidden cursor-pointer"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
+            <Link
+              href="/contacto#formulario-contacto"
+              className="tactile-press hidden min-h-11 items-center rounded-full bg-[var(--btn-primary-bg)] px-5 text-sm font-semibold text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] lg:inline-flex"
+            >
+              Hablemos
+            </Link>
           </div>
         </Container>
       </header>

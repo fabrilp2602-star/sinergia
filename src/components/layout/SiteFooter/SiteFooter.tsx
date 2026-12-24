@@ -9,8 +9,9 @@ import { brandContent } from '@/content/brand';
 import { siteConfig } from '@/lib/site-config';
 
 /**
- * Footer siempre oscuro en ambos modos (claro y oscuro).
- * Calcula el año en servidor para evitar desajustes de hidratación.
+ * Footer oscuro invariante:
+ * - Móvil: parte final más alta (pb-28) para quedar 100% libre sobre MobileBottomNav.
+ * - Escritorio: más delgadito y compacto (lg:py-6).
  */
 export function SiteFooter() {
   const currentYear = new Date().getFullYear();
@@ -21,35 +22,40 @@ export function SiteFooter() {
       data-contact-zone="footer"
       className="border-t border-[var(--footer-border)] bg-[var(--footer-bg)] text-[var(--footer-text)]"
     >
-      <Container className="py-9 sm:py-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <Container className="pt-9 pb-28 md:py-7 lg:py-6">
+        <div className="grid grid-cols-1 gap-9 lg:grid-cols-12 lg:items-start lg:gap-8">
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex rounded-md">
               <Logo tone="dark-surface" />
             </Link>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--footer-text-secondary)]">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--footer-text-secondary)] lg:mt-2 lg:text-xs">
               {brandContent.positioning}
             </p>
-            {siteConfig.contactChannels.phone && (
-              <a href="tel:+593958839655" className="mt-2 inline-block text-sm text-[var(--footer-text-secondary)] hover:text-white">
-                {siteConfig.contactChannels.phone}
-              </a>
-            )}
-            <div className="mt-3 flex flex-wrap gap-3 text-xs font-medium">
-              <a href="tel:+593958839655" className="text-[#cbd5e1] underline-offset-4 hover:text-white hover:underline">
-                Llamar ahora
-              </a>
-              <a href={siteConfig.contactChannels.whatsapp} target="_blank" rel="noopener noreferrer" className="text-[#cbd5e1] underline-offset-4 hover:text-white hover:underline">
-                WhatsApp
+            <div className="mt-3 flex flex-wrap items-center gap-4 text-xs font-medium">
+              {siteConfig.contactChannels.phone && (
+                <a
+                  href="tel:+593958839655"
+                  className="text-[#cbd5e1] transition-colors hover:text-white"
+                >
+                  {siteConfig.contactChannels.phone}
+                </a>
+              )}
+              <a
+                href={siteConfig.contactChannels.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#75e8e4] underline-offset-4 hover:text-white hover:underline"
+              >
+                WhatsApp directo
               </a>
             </div>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3 lg:mt-3.5">
               <LinkButton href="/contacto#formulario-contacto" variant="dark-primary" size="sm">
                 <span>Iniciar conversación</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </LinkButton>
               <Link
-                href="/#oferta-inicial"
+                href="/#precios"
                 className="text-xs font-medium text-[#cbd5e1] underline-offset-4 hover:text-white hover:underline"
               >
                 Opción inicial desde USD 50
@@ -62,8 +68,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-[var(--footer-border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[var(--footer-text-muted)]">
+        {/* Parte final: más alta y espaciosa en móvil, delgadita en escritorio */}
+        <div className="mt-8 flex flex-col gap-4 border-t border-[var(--footer-border)] pt-6 pb-4 sm:flex-row sm:items-center sm:justify-between md:mt-5 md:pt-3 md:pb-0">
+          <p className="text-xs leading-relaxed text-[var(--footer-text-secondary)]">
             © {currentYear} {siteConfig.brandName}. Desarrollo web, software y automatización con IA · Ecuador.
           </p>
           <div className="flex flex-wrap items-center gap-5">
@@ -71,7 +78,7 @@ export function SiteFooter() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-xs text-[var(--footer-text-secondary)] transition-colors hover:text-white"
+                className="text-xs font-medium text-[#cbd5e1] transition-colors hover:text-white"
               >
                 {item.label}
               </Link>

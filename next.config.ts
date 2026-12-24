@@ -34,14 +34,23 @@ const firebaseAuthConnectHosts = [
   'https://identitytoolkit.googleapis.com',
   'https://securetoken.googleapis.com',
 ];
-const connectHosts = [...analyticsConnectHosts, ...firebaseAuthConnectHosts];
+const splineConnectHosts = [
+  'https://prod.spline.design',
+  'https://*.spline.design',
+  'https://unpkg.com',
+  'blob:',
+  'data:',
+];
+const connectHosts = [...analyticsConnectHosts, ...firebaseAuthConnectHosts, ...splineConnectHosts];
 
 const cspDirectives = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${firebaseAuthScriptHosts.join(' ')} ${analyticsScriptHosts.join(' ')}`,
+  `script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' ${firebaseAuthScriptHosts.join(' ')} ${analyticsScriptHosts.join(' ')} https://unpkg.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
+  "media-src 'self' data: blob:",
   "font-src 'self' data:",
+  "worker-src 'self' blob:",
   isProd
     ? `connect-src 'self' ${connectHosts.join(' ')}`
     : `connect-src 'self' ws: wss: ${connectHosts.join(' ')}`,

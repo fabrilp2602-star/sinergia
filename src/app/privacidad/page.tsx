@@ -4,9 +4,9 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { createPageMetadata } from '@/lib/metadata';
 
 export const metadata = createPageMetadata({
-  title: 'Política de Privacidad',
+  title: 'Política de Privacidad y Datos Personales',
   description:
-    'Política de privacidad de SinergIA Tech para consultas, contacto y medición de conversiones.',
+    'Política de privacidad y protección de datos personales de SinergIA Tech para consultas comerciales, formularios de contacto y medición de sitio.',
   path: '/privacidad',
 });
 

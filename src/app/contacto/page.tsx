@@ -1,14 +1,14 @@
+import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { ContactHero } from './components/ContactHero';
 import { ContactForm } from './components/ContactForm';
 import { entryOfferContent } from '@/content/pricing';
 import { createPageMetadata } from '@/lib/metadata';
-import Link from 'next/link';
 
 export const metadata = createPageMetadata({
-  title: 'Cotiza tu web o automatización en Ecuador',
+  title: 'Cotiza tu Página Web o Sistema IA Hoy',
   description:
-    'Cuéntanos qué necesitas para tu sitio web, software o automatización. Revisamos tu idea y te orientamos sobre un primer paso claro.',
+    'Solicita diagnóstico gratuito para tu página web desde $50 USD, software a medida o automatización con IA en Ecuador. Respuesta rápida por WhatsApp.',
   path: '/contacto',
 });
 
@@ -23,41 +23,52 @@ export default async function ContactoPage({ searchParams }: ContactoPageProps) 
     <>
       <ContactHero />
 
-      <section id="formulario-contacto" aria-label="Formulario y contexto de contacto" className="scroll-mt-[4.5rem] py-5 sm:py-8">
-        <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <section
+        id="formulario-contacto"
+        aria-label="Formulario y contexto de contacto"
+        className="scroll-mt-[4.5rem] py-8 sm:py-12"
+      >
+        <Container className="max-w-6xl">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <ContactForm initialInterest={params.interes} />
             </div>
 
-            <aside className="space-y-6 lg:col-span-4">
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-                <p className="font-mono text-xs text-[var(--accent-energy)]">
+            <aside className="space-y-5 lg:col-span-4">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--card-shadow)] card-lift">
+                <p className="font-mono text-[11px] font-semibold tracking-wider text-[var(--accent)] uppercase">
                   Opción de entrada
                 </p>
-                <h2 className="mt-2 font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
+                <h2 className="mt-2 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
                   {entryOfferContent.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {entryOfferContent.summary}
                 </p>
                 <Link
-                  href="/#oferta-inicial"
-                  className="mt-4 inline-block text-xs font-medium text-[var(--accent-tech)] hover:underline"
+                  href="/#precios"
+                  className="mt-4 inline-block text-xs font-semibold text-[var(--accent)] hover:underline"
                 >
-                  Revisar alcance incluido y exclusiones
+                  Revisar planes y precios cerrados →
                 </Link>
               </div>
 
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-                <p className="font-mono text-xs text-[var(--text-muted)]">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--card-shadow)] card-lift">
+                <p className="font-mono text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
                   Canales directos
                 </p>
-                <h2 className="mt-2 font-[family-name:var(--font-display)] text-base font-semibold text-[var(--text-primary)]">
+                <h2 className="mt-2 font-[family-name:var(--font-display)] text-base font-bold text-[var(--text-primary)]">
                   ¿Prefieres hablar directo?
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Escríbenos por WhatsApp o llámanos. Atendemos de lunes a viernes.</p>
-                <a href="tel:+593958839655" className="mt-3 inline-block font-mono text-sm text-[var(--accent-tech)] hover:underline">+593 95 883 9655</a>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Escríbenos por WhatsApp o llámanos. Atendemos con respuesta ágil y alcance claro.
+                </p>
+                <a
+                  href="tel:+593958839655"
+                  className="mt-3 inline-block font-mono text-sm font-semibold text-[var(--accent)] hover:underline"
+                >
+                  +593 95 883 9655
+                </a>
               </div>
             </aside>
           </div>
