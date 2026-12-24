@@ -12,5 +12,7 @@ coverage/
 reportes-seo/
 public/assets/aistudio/
 .vercel/
+.open-next/
+.wrangler/
 
 .vercel

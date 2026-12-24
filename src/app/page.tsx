@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/site-config';
 
 const HOME_TITLE = 'SinergIA Tech | Desarrollo Web desde $50 e IA en Ecuador';
 const HOME_DESCRIPTION =
-  'Diseño de páginas web desde $50 USD con precio cerrado, software a medida y automatización con IA en Ecuador. Cotiza directo por WhatsApp hoy mismo.';
+  'Desarrollo de páginas web en Ecuador desde $50 USD con precio cerrado, software a medida, CRM y bots de WhatsApp con IA 24/7. Cotiza hoy sin compromiso.';
 const OG_ABSOLUTE = `${siteConfig.baseUrl}${siteConfig.ogImage}`;
 
 export const metadata: Metadata = {

@@ -8,7 +8,7 @@ import { createPageMetadata } from '@/lib/metadata';
 export const metadata = createPageMetadata({
   title: 'Cotiza tu Página Web o Sistema IA Hoy',
   description:
-    'Solicita diagnóstico gratuito para tu página web desde $50 USD, software a medida o automatización con IA en Ecuador. Respuesta rápida por WhatsApp.',
+    'Solicita diagnóstico gratuito para tu página web desde $50 USD, software a medida o automatización de WhatsApp con IA en Ecuador. Atención inmediata.',
   path: '/contacto',
 });
 

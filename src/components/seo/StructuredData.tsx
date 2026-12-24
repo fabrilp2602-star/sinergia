@@ -43,6 +43,17 @@ export function StructuredData() {
       publisher: { '@id': `${siteConfig.baseUrl}/#organization` },
     },
     {
+      '@type': 'BreadcrumbList',
+      '@id': `${siteConfig.baseUrl}/#breadcrumbs`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteConfig.baseUrl },
+        { '@type': 'ListItem', position: 2, name: 'Servicios', item: `${siteConfig.baseUrl}/servicios` },
+        { '@type': 'ListItem', position: 3, name: 'Proyectos', item: `${siteConfig.baseUrl}/proyectos` },
+        { '@type': 'ListItem', position: 4, name: 'Nosotros', item: `${siteConfig.baseUrl}/nosotros` },
+        { '@type': 'ListItem', position: 5, name: 'Contacto', item: `${siteConfig.baseUrl}/contacto` },
+      ],
+    },
+    {
       '@type': 'Service',
       '@id': `${siteConfig.baseUrl}/#services`,
       name: 'Desarrollo Web, Software a Medida y Automatización IA',

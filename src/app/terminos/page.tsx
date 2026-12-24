@@ -6,7 +6,7 @@ import { createPageMetadata } from '@/lib/metadata';
 export const metadata = createPageMetadata({
   title: 'Términos y Condiciones de Uso del Sitio',
   description:
-    'Términos y condiciones generales de uso del sitio web y contratación de servicios tecnológicos, desarrollo web y automatización de SinergIA Tech.',
+    'Términos y condiciones generales de uso del sitio web y contratación de servicios de desarrollo web, software a medida e IA aplicada de SinergIA Tech.',
   path: '/terminos',
 });
 

@@ -8,37 +8,33 @@ import { ServiceVisual, type ServiceVisualKind } from './ServiceVisual';
 
 const WHATSAPP_NUMBER = '593958839655';
 
-/** Presentación comercial por servicio: precio de entrada, visual y ejemplo real. */
+/** Presentación comercial por servicio: precio claro, visual exclusivo (cero imágenes repetidas) y caso relacionado. */
 const SERVICE_EXTRAS: Record<
   string,
   {
     price: string;
     visual: ServiceVisualKind;
-    image?: { src: string; alt: string; domain: string };
     example?: { label: string; href: string };
   }
 > = {
   'experiencias-digitales': {
-    price: 'Landing desde USD 50 · sitios completos a cotizar',
-    visual: 'browser',
-    image: { src: '/images/projects/vermilion-desktop.webp', alt: 'Sitio de Vermilion desarrollado por SinergIA Tech', domain: 'vermilionroutes.com' },
-    example: { label: 'Ver caso Vermilion', href: '/proyectos/vermilion' },
+    price: 'Landing desde USD 50 · sitios corporativos con precio cerrado',
+    visual: 'web',
+    example: { label: 'Explorar caso Vermilion', href: '/proyectos/vermilion' },
   },
-  automatizacion: { price: 'Cotización en 24 horas', visual: 'flow' },
+  automatizacion: { price: 'Diagnóstico gratuito · cotización en 24 horas', visual: 'flow' },
   'software-a-medida': {
-    price: 'Cotización por fases',
-    visual: 'browser',
-    image: { src: '/images/projects/nexo-desktop.webp', alt: 'Sitio de Nexo Talento desarrollado por SinergIA Tech', domain: 'nexotalento.com' },
-    example: { label: 'Ver caso Nexo Talento', href: '/proyectos/nexo-talento' },
+    price: 'Arquitectura modular · entrega por etapas',
+    visual: 'software',
+    example: { label: 'Explorar caso Nexo Talento', href: '/proyectos/nexo-talento' },
   },
-  'ia-aplicada': { price: 'WhatsApp con IA · cotización en 24 horas', visual: 'chat' },
+  'ia-aplicada': { price: 'Bots de WhatsApp y web con IA · atención 24/7', visual: 'chat' },
   'diseno-producto': {
-    price: 'Incluido en cada proyecto o por separado',
-    visual: 'browser',
-    image: { src: '/images/projects/electro-desktop.webp', alt: 'Sitio de Electroformación desarrollado por SinergIA Tech', domain: 'electroformacion.com' },
-    example: { label: 'Ver caso Electroformación', href: '/proyectos/electroformacion' },
+    price: 'Incluido en cada desarrollo o auditoría UX dedicada',
+    visual: 'ux',
+    example: { label: 'Explorar caso Electroformación', href: '/proyectos/electroformacion' },
   },
-  'analitica-integracion': { price: 'Cotización en 24 horas', visual: 'dashboard' },
+  'analitica-integracion': { price: 'Integración GA4, Meta, APIs y tableros en vivo', visual: 'dashboard' },
 };
 
 export function ServicesGrid() {
@@ -131,7 +127,7 @@ export function ServicesGrid() {
                 </Reveal>
 
                 <Reveal delayMs={120} className={cn(reversed && 'lg:order-1')}>
-                  <ServiceVisual kind={extra.visual} image={extra.image} />
+                  <ServiceVisual kind={extra.visual} />
                 </Reveal>
               </div>
             </article>

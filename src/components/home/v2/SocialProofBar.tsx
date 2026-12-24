@@ -10,7 +10,7 @@ const CLIENTS = [
 
 const METRICS = [
   { value: '$50', label: 'Entrada cerrada USD' },
-  { value: '4+', label: 'Plataformas en producción' },
+  { value: '5+', label: 'Plataformas en producción' },
   { value: '24/7', label: 'Atención automatizada IA' },
 ] as const;
 

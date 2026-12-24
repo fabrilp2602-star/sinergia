@@ -6,7 +6,7 @@ import { createPageMetadata } from '@/lib/metadata';
 export const metadata = createPageMetadata({
   title: 'Política de Privacidad y Datos Personales',
   description:
-    'Política de privacidad y protección de datos personales de SinergIA Tech para consultas comerciales, formularios de contacto y medición de sitio.',
+    'Política oficial de privacidad y tratamiento de datos personales de SinergIA Tech en Ecuador para formularios web, consultas por WhatsApp y analítica.',
   path: '/privacidad',
 });
 

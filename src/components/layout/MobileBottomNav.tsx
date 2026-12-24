@@ -112,12 +112,12 @@ export function MobileBottomNav() {
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               )}
             >
-              <span className="relative flex h-6 w-6 items-center justify-center overflow-hidden rounded-full border border-[#19c1d2]/60 bg-white shadow-2xs">
+              <span className="relative flex h-6 w-6 items-center justify-center overflow-hidden rounded-full border border-[#19c1d2]/70 bg-white p-0.5 shadow-2xs">
                 <Image
-                  src="/images/brand/sinergia-bot-mini.png"
+                  src="/images/brand/sinergia-bot-head.png"
                   alt=""
-                  width={24}
-                  height={24}
+                  width={22}
+                  height={22}
                   className="h-full w-full object-contain"
                 />
               </span>

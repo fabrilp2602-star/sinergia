@@ -7,7 +7,7 @@ import { createPageMetadata } from '@/lib/metadata';
 export const metadata = createPageMetadata({
   title: 'Portafolio de Sitios Web y Sistemas IA',
   description:
-    'Explora sitios web, plataformas de reservas y sistemas empresariales en producción creados por SinergIA Tech para clientes en Ecuador y España.',
+    'Portafolio real de páginas web, plataformas de reservas y sistemas empresariales desarrollados por SinergIA Tech en producción para Ecuador y España.',
   path: '/proyectos',
 });
 

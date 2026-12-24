@@ -37,9 +37,15 @@ export async function generateMetadata({
     });
   }
 
+  const rawDesc = `${project.summary} Caso real desarrollado por SinergIA Tech.`;
+  const seoDesc =
+    rawDesc.length <= 158
+      ? rawDesc
+      : `${rawDesc.slice(0, rawDesc.lastIndexOf(' ', 155)).replace(/[,.;:]+$/, '')}.`;
+
   return createPageMetadata({
     title: `Caso ${project.name}: ${project.category.toLowerCase()}`,
-    description: project.summary,
+    description: seoDesc,
     path: `/proyectos/${project.slug}`,
   });
 }
@@ -87,20 +93,21 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
         <div className="mt-8">
           {projectImages[project.slug] ? (
-            <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-2xl shadow-black/30">
-              <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] px-4 py-2.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" aria-hidden="true" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" aria-hidden="true" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" aria-hidden="true" />
+            <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#040e24] shadow-[var(--card-shadow-hover)]">
+              <div className="flex items-center justify-between border-b border-white/10 bg-[#071636] px-4 py-2.5">
+                <span className="font-mono text-xs text-[#bdd4ec]">{project.name}</span>
+                <span className="font-mono text-[10px] font-semibold text-[#75e8e4] uppercase">
+                  {project.statusLabel}
+                </span>
               </div>
               <div className="relative aspect-[16/10]">
                 <Image
                   src={projectImages[project.slug]}
-                  alt={`Sitio de ${project.name} desarrollado por SinergIA Tech`}
+                  alt={`Captura completa del sitio web ${project.name} desarrollado por SinergIA Tech`}
                   fill
                   priority
                   sizes="(min-width: 1024px) 960px, 100vw"
-                  className="object-cover object-top"
+                  className="object-contain"
                 />
               </div>
             </div>
