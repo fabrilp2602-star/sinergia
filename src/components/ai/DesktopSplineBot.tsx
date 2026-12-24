@@ -183,7 +183,7 @@ export function DesktopSplineBot({ chatOpen, onToggleChat }: DesktopSplineBotPro
             : 'Haz clic para conversar con SinergIA Bot'
         }
         className={cn(
-          'group fixed top-0 left-0 hidden h-[495px] w-[500px] origin-top-left cursor-pointer outline-none will-change-transform lg:block',
+          'group fixed top-0 left-0 hidden h-[495px] w-[500px] origin-top-left cursor-pointer opacity-0 outline-none will-change-transform lg:block',
           chatOpen ? 'z-[75]' : 'z-50'
         )}
       >

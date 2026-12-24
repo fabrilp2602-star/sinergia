@@ -23,7 +23,7 @@ export function ProjectsHero() {
             </p>
             <h1 className="mt-4 text-3xl font-bold leading-[1.05] tracking-[-0.035em] text-[var(--text-primary)] sm:text-4xl lg:text-[3rem]">
               Ingeniería web en vivo.
-              <span className="block bg-gradient-to-r from-[#0a65c7] via-[#19c1d2] to-[#75e8e4] bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-[#0a65c7] via-[#19c1d2] to-[#75e8e4] bg-clip-text pb-[0.14em] -mb-[0.14em] text-transparent">
                 Resultados comprobables.
               </span>
             </h1>

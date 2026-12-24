@@ -68,8 +68,8 @@ export function Reveal({
   delayMs = 0,
   yOffset,
   variant = 'fade-up',
-  threshold = 0.3,
-  once = true,
+  threshold = 0.15,
+  once = false,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once, amount: threshold });

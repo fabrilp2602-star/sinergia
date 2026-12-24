@@ -38,8 +38,8 @@ export function ScrollReveal({
           : { opacity: 0, x: offset.x, y: offset.y, scale: 0.96 }
       }
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.16, margin: '0px 0px -40px 0px' }}
-      transition={{ duration: 0.52, delay, ease: EASE_OUT }}
+      viewport={{ once: false, amount: 0.14, margin: '0px 0px -30px 0px' }}
+      transition={{ duration: 0.45, delay, ease: EASE_OUT }}
       className={className}
     >
       {children}

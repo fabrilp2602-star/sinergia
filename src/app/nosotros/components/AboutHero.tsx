@@ -20,7 +20,7 @@ export function AboutHero() {
             </p>
             <h1 className="mt-4 max-w-2xl font-[family-name:var(--font-display)] text-3xl font-bold leading-[1.04] tracking-[-0.04em] text-[var(--text-primary)] sm:text-4xl lg:text-[3.2rem]">
               Tecnología con criterio.
-              <span className="mt-1 block bg-gradient-to-r from-[#0a65c7] via-[#19c1d2] to-[#75e8e4] bg-clip-text text-transparent">
+              <span className="mt-1 block bg-gradient-to-r from-[#0a65c7] via-[#19c1d2] to-[#75e8e4] bg-clip-text pb-[0.14em] -mb-[0.14em] text-transparent">
                 Diseño con intención.
               </span>
             </h1>

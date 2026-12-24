@@ -98,7 +98,7 @@ function FlowVisual() {
             key={label}
             initial={reduce ? false : { opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
+            viewport={{ once: false, amount: 0.35 }}
             transition={{ duration: 0.45, delay: i * 0.08, ease }}
             className="relative flex items-center gap-3.5"
           >
@@ -188,7 +188,7 @@ function ChatVisual() {
             key={m.text}
             initial={reduce ? false : { opacity: 0, y: 10, scale: 0.96 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
+            viewport={{ once: false, amount: 0.35 }}
             transition={{ duration: 0.38, delay: 0.1 + i * 0.16, ease }}
             className={
               m.from === 'client'
@@ -264,7 +264,7 @@ function DashboardVisual() {
             <motion.div
               initial={reduce ? false : { scaleY: 0 }}
               whileInView={{ scaleY: 1 }}
-              viewport={{ once: true, amount: 0.5 }}
+              viewport={{ once: false, amount: 0.35 }}
               transition={{ duration: 0.6, delay: i * 0.06, ease }}
               className={`w-full origin-bottom rounded-t-md bg-gradient-to-t from-[#0a65c7]/45 to-[#19c1d2] ${heights[i]}`}
             />
