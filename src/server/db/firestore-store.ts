@@ -5,7 +5,7 @@ import type {
   Firestore,
   QuerySnapshot,
   Transaction,
-} from 'firebase-admin/firestore';
+} from '@/server/firebase-rest/firestore';
 import { getFirebaseFirestore } from './firebase-admin';
 import type { PlatformDatabase } from '@/types/platform';
 import { DEFAULT_MEDIA_ASSETS } from './platform-defaults';
@@ -27,8 +27,8 @@ const COLLECTION_SPECS = [
 
 type CollectionKey = (typeof COLLECTION_SPECS)[number]['key'];
 type QueryReader = (
-  query: CollectionReference<DocumentData>
-) => Promise<QuerySnapshot<DocumentData>>;
+  query: CollectionReference
+) => Promise<QuerySnapshot>;
 type StoredDocument = { path: string; data: DocumentData };
 
 export interface PlatformStateShape {
@@ -143,7 +143,7 @@ async function loadState(db: Firestore, readQuery: QueryReader): Promise<{
 }> {
   const state = emptyState();
   const documents = new Map<string, DocumentData>();
-  const snapshots = new Map<CollectionKey, QuerySnapshot<DocumentData>>();
+  const snapshots = new Map<CollectionKey, QuerySnapshot>();
 
   for (const spec of COLLECTION_SPECS) {
     const snapshot = await readQuery(db.collection(spec.name));
@@ -163,7 +163,7 @@ async function loadState(db: Firestore, readQuery: QueryReader): Promise<{
     }
     if (spec.key === 'processedWebhookEvents') {
       state.processedWebhookEvents = snapshot.docs
-        .map((doc) => doc.get('eventId'))
+        .map((doc) => doc.data().eventId)
         .filter((value): value is string => typeof value === 'string');
       continue;
     }
