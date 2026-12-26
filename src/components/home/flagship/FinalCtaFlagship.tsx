@@ -7,6 +7,7 @@ import { QuickLeadForm } from '@/components/home/QuickLead/QuickLeadForm';
 import { DigitalBrainCircuitBg } from '@/components/home/flagship/DigitalBrainCircuitBg';
 import { ScrollReveal } from '@/components/home/flagship/ScrollReveal';
 import { siteConfig } from '@/lib/site-config';
+import { ContactPresence } from '@/components/home/flagship/ContactPresence';
 
 const WA_URL = siteConfig.contactChannels.whatsapp;
 
@@ -37,6 +38,7 @@ export function FinalCtaFlagship() {
                 </a>
               </LiquidButton>
             </div>
+            <ContactPresence />
           </ScrollReveal>
 
           <ScrollReveal direction="right" delay={0.08} className="lg:col-span-6">

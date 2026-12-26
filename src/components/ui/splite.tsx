@@ -2,12 +2,15 @@
 
 import { Component, Suspense, lazy, useEffect, useRef, type ReactNode } from 'react';
 import Image from 'next/image';
+import type { Application } from '@splinetool/runtime';
+import { attachGaze, type BotGaze, type Pointer } from '@/components/ui/spline-gaze';
 
 const Spline = lazy(() => import('@splinetool/react-spline'));
 
 interface SplineSceneProps {
   scene: string;
   className?: string;
+  gaze?: BotGaze;
 }
 
 interface BoundaryState {
@@ -47,8 +50,14 @@ function SplineFallbackImage() {
   );
 }
 
-export function SplineScene({ scene, className }: SplineSceneProps) {
+export function SplineScene({ scene, className, gaze = 'free' }: SplineSceneProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const gazeRef = useRef<BotGaze>(gaze);
+  const pointerRef = useRef<Pointer>({ x: 0.5, y: 0.5 });
+
+  useEffect(() => {
+    gazeRef.current = gaze;
+  }, [gaze]);
 
   // Reenvía la posición global del mouse mapeada al rect actual del <canvas>
   // para que la cabeza y brazos del Bot 3D sigan el puntero en TODA la pantalla (incluso en miniatura 82x82px)
@@ -96,6 +105,10 @@ export function SplineScene({ scene, className }: SplineSceneProps) {
       if ((e as unknown as { __sinergiaForwarded?: boolean }).__sinergiaForwarded) return;
       lastX = e.clientX;
       lastY = e.clientY;
+      pointerRef.current = {
+        x: Math.max(0, Math.min(1, lastX / Math.max(1, window.innerWidth))),
+        y: Math.max(0, Math.min(1, lastY / Math.max(1, window.innerHeight))),
+      };
       if (!rafId) {
         rafId = window.requestAnimationFrame(forwardPointer);
       }
@@ -118,7 +131,11 @@ export function SplineScene({ scene, className }: SplineSceneProps) {
             </div>
           }
         >
-          <Spline scene={scene} className={className} />
+          <Spline
+            scene={scene}
+            className={className}
+            onLoad={(app: Application) => attachGaze(app, gazeRef, pointerRef)}
+          />
         </Suspense>
       </SplineErrorBoundary>
     </div>

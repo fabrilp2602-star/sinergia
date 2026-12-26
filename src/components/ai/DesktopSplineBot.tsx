@@ -204,6 +204,7 @@ export function DesktopSplineBot({ chatOpen, onToggleChat }: DesktopSplineBotPro
         <SplineScene
           scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
           className="relative z-10 h-full w-full brightness-110 contrast-105"
+          gaze={chatOpen ? 'chat' : mode === 'mini' ? 'widget' : 'free'}
         />
 
         {/* Etiqueta inferior en el Hero */}

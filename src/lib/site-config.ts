@@ -18,7 +18,11 @@ export const siteConfig = {
     phone: '+593 95 883 9655' as string | null,
     whatsapp: 'https://wa.me/593958839655?text=Hola%20SinergIA%20Tech%2C%20quiero%20consultar%20mi%20proyecto',
     location: null as string | null,
-    social: [] as Array<{ label: string; href: string }>,
+    // Solo cuentas verificadas como propias
+    social: [
+      { label: 'Facebook', href: 'https://www.facebook.com/people/Sinergia-Tech/61597567251249/' },
+      { label: 'Instagram', href: 'https://www.instagram.com/sinergia_tech_ing/' },
+    ] as ReadonlyArray<{ label: 'Facebook' | 'Instagram'; href: string }>,
   },
   /**
    * Estado actual del formulario de contacto.

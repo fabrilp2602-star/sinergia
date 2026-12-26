@@ -55,7 +55,7 @@ const cspDirectives = [
     ? `connect-src 'self' ${connectHosts.join(' ')}`
     : `connect-src 'self' ws: wss: ${connectHosts.join(' ')}`,
   // Firebase Auth usa un iframe en {projectId}.firebaseapp.com para gestionar tokens cross-origin
-  "frame-src 'self' https://apis.google.com https://*.firebaseapp.com https://www.googletagmanager.com https://www.facebook.com",
+  "frame-src 'self' https://apis.google.com https://*.firebaseapp.com https://www.googletagmanager.com https://www.facebook.com https://www.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
